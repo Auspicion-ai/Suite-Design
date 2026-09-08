@@ -1,0 +1,34 @@
+{
+  "reportId": "zodiac-non-local-documentation-data",
+  "title": "Zodiac: Non-Local Documentation Data as a Product",
+  "angle": "Zodiac is the suite's backend/remote RAG companion to Astrographer — a graphical RAG engine integrated with web crawlers that fetches non-local information (dependency packages, current web data), pre-graphs and vector-embeds it, and replies to Astrographer queries with that data. Docs-as-product principles apply in two directions: (1) the crawled data itself becomes a documentation product (web-crawled docs, dependency-package docs, RAG over external docs) with freshness, accuracy, and agent reachability; and (2) Zodiac's own docs must be agent-reachable (llms.txt, MCP). Web-grounded: web-crawled documentation data, dependency-package docs, RAG over external docs, llms.txt, MCP, robots.txt.",
+  "keyFindings": [
+    "Docs-as-product centers on ownership, and for Zodiac the 'doc' is the crawled RAG store: the crawl-pipeline owner owns infrastructure/crawler auth/freshness, and the data-accuracy owner owns pre-graph + embedding correctness. Because agents lack outside context, a stale or mis-graphed crawl becomes a bad action downstream.",
+    "AI/agent traffic now rivals or exceeds human traffic (Gitbook ~48.2% human). Zodiac's entire consumer is an agent (Astrographer, and via Solomon other instances) with no human reading loop, so the quality of the pre-graph and freshness of embeddings directly determine agent action quality.",
+    "Agent-first reachability has concrete standards: llms.txt/llms-full.txt for corpus discovery and MCP for exposing tool surfaces. Zodiac's own docs should expose llms.txt/llms-full.txt, and its PROVISIONAL MCP surface (§4.5) is the agent-facing reachability layer.",
+    "Crawling is governed by the Robots Exclusion Protocol (RFC 9309). Zodiac's crawler must honor it; the spec already pins the blocked-crawler fail-state (§6.1 FS-1). Compliance is both a legal/ethical obligation and a data-quality concern — a crawler that ignores robots.txt risks being blocked, degrading RAG coverage.",
+    "Dependency-package docs are structured, registry-served data (e.g. npm registry API returns package metadata/READMEs as JSON), not arbitrary web pages. Zodiac's pre-graphing (§4.2) should normalize this structured data rather than parse arbitrary HTML, raising the accuracy bar for the dependency-package source type.",
+    "RAG over web data goes stale; freshness is a first-class product concern. Zodiac's spec already encodes this: STALE/REFRESHING states (§4.2), stale:true flag (§4.3.2, §6.11), and refresh re-trigger (§4.1.2). The STALE flag is the 'what is not fresh' feedback signal that drives the refresh schedule.",
+    "Zodiac's own docs must be agent-reachable: the MCP surface (§4.5) is the reachability layer, and the tool signatures + RAG store schema must be self-describing because an agent has no other context. D4 parity already implements 'make it reachable'; the security carve-out (crawler auth, credentials, schedule) correctly keeps credentials out of the agent surface."
+  ],
+  "suiteApplication": "Zodiac is the suite's non-local documentation engine — the component that turns web-crawled and dependency-package documentation into a queryable, agent-reachable RAG product. Mapping: docs owner → crawl-pipeline owner (infrastructure/crawler auth/freshness) + data-accuracy owner (pre-graph + embedding); sole source of truth → RAG store for a target is canonical, STALE/REFRESHING states (§4.2) keep it truthful, Zodiac's own docs should expose llms.txt/llms-full.txt; agent-first reachability → PROVISIONAL MCP surface (§4.5) + markdown-consumable crawled data; feedback loop → STALE flag (§4.3.2, §6.11) is the 'what is not fresh' signal, refresh re-trigger (§4.1.2) is the 'ship it' action, query-driven crawl (§4.1.1) is the 'what is not found' trigger; CI tooling → crawl idempotency (§4.1.2) + RAG store state machine (§4.2) + embedding-failure gate (§6.4); bad docs become bad actions → Zodiac's only consumer is an agent with no human fallback. The query-reply surface (§4.3) is the agent-facing read path; each result carries type/itemId/snippet/sourceCrawlId/stale so the data is self-describing. Freshness is the product: a web-crawled RAG store that returns stale data is a documentation product that has gone bad. D4 MCP-GUI parity already implements 'make it reachable'; the security carve-out (crawler auth, credentials, schedule config) correctly keeps credentials out of the agent surface (§4.5, §6.7).",
+  "recommendationTier": "MUST",
+  "urls": [
+    "https://llmstxt.org/",
+    "https://llmtxt.info/llms-txt-format/",
+    "https://github.com/AnswerDotAI/llms-txt",
+    "https://vercel.com/academy/agent-friendly-apis/add-llms-txt",
+    "https://modelcontextprotocol.io/specification/2025-11-25/index",
+    "https://modelcontextprotocol.io/docs/2025-11-25/getting-started/intro",
+    "https://gitbook.com/docs/getting-started/llm-ready-docs",
+    "https://documentation.ai/solutions/ai-ready-documentation",
+    "https://www.rfc-editor.org/rfc/rfc9309.html",
+    "https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec",
+    "https://use-apify.com/docs/apify-use-cases/data-for-ai-rag",
+    "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md",
+    "https://github.com/npm/registry/blob/main/docs/responses/package-metadata.md",
+    "https://www.commityourcode.com/sessions/documentation-in-the-age-of-ai-why-docs-are-a-product-kuteeiof80z1ega2nt",
+    "https://pagecrawl.io/blog/keep-rag-pipelines-fresh-web-monitoring",
+    "https://www.joinmassive.com/blog/building-a-rag-pipeline-on-live-web-data-without-stale-indexes"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "reportId": "astral-docs-hosting-reachability",
+  "title": "Astral: Documentation Hosting + Reachability",
+  "angle": "How the 'docs as a product' principles apply to Astral specifically — the suite's locally-runnable webhost that hosts documentation as wiki pages (receives Provident-graph pushes from Astrographer, serves them to an internal network). Web-grounded: self-hosted documentation hosting, llms.txt on hosted docs, MCP for hosted content. Applied to Astral: how the notes' 'make it reachable' (llms.txt, MCP, markdown-copyable pages) maps to Astral's serving model and its MCP surface.",
+  "keyFindings": [
+    "llms.txt is the de-facto standard for agent reachability (a discovery index at the site root with a companion llms-full.txt), but an Ahrefs study of 137K sites found 97% of llms.txt files are never read and adoption is low — so it is a discovery file, not a substitute for MCP or markdown-copyable pages.",
+    "Markdown-copyable pages are the content layer llms.txt points at: the industry pattern (Vercel, Gitbook, docsalot) is a clean, plain-markdown representation of each page at a stable URL, free of navigation chrome, as a first-class agent-facing output.",
+    "MCP is the strongest reachability mechanism for hosted content and is already Astral's native surface: mcpdoc and llms-txt-mcp show a docs server exposing read tools an agent calls on demand, complementing llms.txt.",
+    "Self-hosted wiki/documentation platforms (BookStack, Wiki.js, Docmost) are converging on AI-readability (markdown as canonical form, stable per-page URLs, agent/export surfaces) — a self-hosted doc host without a markdown/agent surface is now the exception.",
+    "Docs-as-a-product is an ownership + CI + feedback discipline (Cherryleaf, single-source-of-truth framing), not just a serving format: the host should expose the reachability surface and, where feasible, usage/feedback signals.",
+    "Astral is already well-positioned for the notes' 'make it reachable' triad because it is built on Provident-SSR, which already has a server-side markdown (for agent use) adapter, and it already has a provisional MCP surface."
+  ],
+  "suiteApplication": "Map the notes' 'make it reachable' triad onto Astral's serving model and MCP surface. (A1, MUST) Serve GET /llms.txt and GET /llms-full.txt at the site root, derived from PUBLISHED units — the notes' 'sole source of truth' access paths; treat as a serving concern, not the DEFERRED SEO item. (A2, MUST) Serve each PUBLISHED unit as clean markdown at a stable URL (e.g. GET /<slug>.md) via the existing Provident-SSR markdown-for-agents adapter — the content layer llms.txt points at. (A3, SHOULD) Ensure the MCP surface returns hosted docs in agent-consumable markdown form (astral_get_unit returns markdown, or a read-only astral_get_unit_markdown tool) for D4 parity with the markdown page; reconcile at implementation since the MCP surface is PROVISIONAL. (A4, NICE) Note that llms.txt + MCP + markdown pages partially fill the agent-discovery gap while Solomon cross-instance search is DEFERRED. (A5, PARKED) Park the docs-as-product usage/feedback/analytics loop until analytics lands (currently DEFERRED), then include agent-reachability signals (llms.txt fetches, markdown fetches, MCP read calls).",
+  "recommendationTier": "MUST",
+  "urls": [
+    "https://llmstxt.org/",
+    "https://github.com/AnswerDotAI/llms-txt",
+    "https://llmtxt.info/llms-txt-format/",
+    "https://llmtxt.info/llms-txt-adoption/",
+    "https://ahrefs.com/blog/llmstxt-study/",
+    "https://www.mintlify.com/blog/what-is-llms-txt",
+    "https://vercel.com/kb/guide/make-your-documentation-readable-by-ai-agents",
+    "https://vercel.com/docs/agent-resources/markdown-access",
+    "https://gitbook.com/docs/getting-started/llm-ready-docs",
+    "https://docsalot.dev/blog/how-to-make-your-docs-ai-readable",
+    "https://geodocs.dev/ai-agents/agent-ready-documentation-checklist",
+    "https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts",
+    "https://github.com/modelcontextprotocol/servers",
+    "https://github.com/langchain-ai/mcpdoc",
+    "https://github.com/tenequm/llms-txt-mcp",
+    "https://documentation.ai/solutions/ai-ready-documentation",
+    "https://www.commityourcode.com/sessions/documentation-in-the-age-of-ai-why-docs-are-a-product-kuteeiof80z1ega2nt",
+    "https://www.cherryleaf.com/2025/10/documentation-product-management-why-the-ai-era-demands-a-new-discipline/",
+    "https://f1technicalauthoring.co.uk/2026/05/12/documentation-as-a-single-source-of-truth/",
+    "https://www.github.com/BookStackApp/BookStack",
+    "https://github.com/requarks/wiki",
+    "https://github.com/docmost/docmost/"
+  ]
+}

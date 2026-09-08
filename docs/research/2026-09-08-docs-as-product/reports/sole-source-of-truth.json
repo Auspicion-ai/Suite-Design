@@ -1,0 +1,32 @@
+{
+  "reportId": "sole-source-of-truth",
+  "title": "Sole Source of Truth / Canonical Documentation",
+  "angle": "Research the notes' 'Sole Source of Truth' claim: canonical documentation, access paths llms.txt and llms-full.txt. Web-grounded: single-source-of-truth documentation, canonical docs, llms.txt/llms-full.txt. Apply to the Auspicion Suite: how this maps to Astrographer's single-source-of-truth fact model (docs/specs/astrographer.md §4.2, cross-link/embed consistency), and the suite's docs/specs/*.md as canonical contracts.",
+  "keyFindings": [
+    "The notes' 'Sole Source of Truth' is the established SSOT (Single Source of Truth) practice: a fact is defined once in one canonical location and referenced, not duplicated, everywhere it is needed.",
+    "llms.txt / llms-full.txt are the emerging agent-facing access paths: a small curated index plus a full concatenated corpus, specified by AnswerDotAI/llms-txt and llmstxt.org.",
+    "Agents read only the docs and act directly on them, so canonical docs are the product surface; bad docs become bad actions (dual human/agent audience).",
+    "Adoption is real but maturing: a 137K-site study found 97% of llms.txt files are never read because they are empty, malformed, or stale — the index must be curated and maintained, not merely present.",
+    "Canonical docs require a named owner, CI validation (linting, contract accuracy), and feedback loops to prevent drift between docs and code."
+  ],
+  "suiteApplication": "Astrographer's §4.2 fact/embed/link model is already a principled SSOT mechanism at the data level: a fact node holds the canonical value, links resolve live, embeds snapshot and re-sync, and the publishDocument gate (UnresolvedReference) enforces consistency. The suite's docs/specs/*.md are already canonical contracts (one authoritative spec per concern, stable section numbers, referenced not duplicated). The missing piece is the machine access path the notes name: an llms.txt / llms-full.txt at the repo root, maintained by the existing archival loop and validated in CI, to serve the suite's D4 AI/MCP-first users and its own agents.",
+  "recommendationTier": "SHOULD",
+  "urls": [
+    "https://llmtxt.info/llms-txt-format/",
+    "https://llmstxt.org/index.html",
+    "https://llmstxt.org/?featured_on=pythonbytes",
+    "https://github.com/AnswerDotAI/llms-txt",
+    "https://vercel.com/academy/agent-friendly-apis/add-llms-txt",
+    "https://llmtxt.info/llms-txt-adoption/",
+    "https://ahrefs.com/blog/llmstxt-study/",
+    "https://presenc.ai/research/state-of-llms-txt-2026",
+    "https://ahrefs.com/blog/what-is-llms-txt/",
+    "https://falconer.com/guides/consolidate-documentation/",
+    "https://www.docsie.io/blog/glossary/single-source-of-truth-ssot/",
+    "https://paligo.net/blog/content-reuse/what-is-single-source-of-truth-ssot/",
+    "https://tianpan.co/blog/2026-04-27-docs-for-agents-vs-humans-dual-audience",
+    "https://doccupine.com/blog/documentation-is-the-new-sdk",
+    "https://ekline.io/blog/docs-as-code-engineering-teams",
+    "http://cogito.susnjar.net/blog/documentation-product"
+  ]
+}

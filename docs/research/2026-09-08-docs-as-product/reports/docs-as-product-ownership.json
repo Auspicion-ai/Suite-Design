@@ -1,0 +1,32 @@
+{
+  "reportId": "docs-as-product-ownership",
+  "title": "Docs-as-Product Ownership Model",
+  "angle": "Docs-as-product ownership model — the 'documentation must have an owner' model from the source notes: a Doc Product owner creates the infrastructure, the agenting tooling, and the discovery/usability systems; Feature PMs and Engineers own accuracy, initial drafts, and maintenance; and combined analytics drive fixes for user-reported documentation gaps. Web-grounded against how modern teams structure documentation ownership (docs-as-code, doc owners, PM/eng ownership), then applied to the Auspicion Suite's AGENTS.md role model, spec gate, and documentation-review gate.",
+  "keyFindings": [
+    "'Documentation must have an owner' is the consensus model, but the split varies: a dedicated doc owner is the norm, the PM/eng split (engineers own technical accuracy, PM owns narrative/discoverability) is the dominant structure, and a governance/platform layer sits above the split — matching the notes' Doc Product owner.",
+    "Docs-as-code is the enabling workflow and a CI discipline, not a writing style: docs live in git, go through the same review pipeline as code, and are validated by CI (link checks, tone linting, API-contract verification). This makes the owner role enforceable and is exactly the suite's spec gate and documentation-review gate generalized to a CI rule.",
+    "The reader is now an agent, and reachability is a first-class requirement: llms.txt/llms-full.txt is the canonical machine-readable index standard, and MCP (e.g. mcpdoc, ReadMe AI-discoverability) is the second reachability surface. Because an agent reads only the docs and lacks outside context, a stale or ambiguous doc becomes a wrong action — raising the bar on the truth-owner role.",
+    "Analytics and user-reported gaps are the feedback loop that keeps docs alive: usage analytics (what is searched/found/not found) identify where docs fail, and user-reported gaps (in-doc feedback) feed a maintenance roadmap. Without an owner, analytics produce findings nobody owns.",
+    "Diátaxis (tutorials/how-to/reference/explanation) is the dominant content-structure model and pairs naturally with the ownership split: reference and how-to are engineer-owned (accuracy), tutorials and explanation are PM/UX-owned (narrative). GitLab's technical writing handbook is a concrete large-scale example of a named doc-owner team."
+  ],
+  "suiteApplication": "The Auspicion Suite's AGENTS.md already implements a large fraction of the docs-as-product ownership model. The Architect role maps to the Doc Product owner (contracts + decisions) but lacks explicit ownership of discovery/usability systems (llms.txt, MCP doc surface, search) and agenting tooling. SpecWriter/Implementer/Proofreader map strongly to the Feature PM/Engineer accuracy+maintenance role. The spec gate (gate 2) enforces 'docs must have an owner' by gating code on an existing, reviewed spec, but nothing verifies spec API signatures match implemented code. The documentation-review gate (gate 8) is the internal maintenance loop (spec vs build) but has no external user-reported-gap/analytics loop. Concrete recommendations: (1) add a Doc Product owner responsibility to the Architect role; (2) add a CI doc-lint/API-accuracy step to the trio gate; (3) add an llms.txt/llms-full.txt index and agent-readable MCP doc surface consistent with D4; (4) add an external feedback/analytics loop to the documentation-review gate feeding the maintenance roadmap; (5) keep the existing role split, which already matches the PM/eng ownership model.",
+  "recommendationTier": "SHOULD",
+  "urls": [
+    "https://www.happysupport.ai/en/blog/who-owns-documentation-saas-company",
+    "https://ekline.io/blog/docs-as-code-engineering-teams",
+    "https://doc.holiday/blog/splitting-documentation-responsibilities-engineering-product",
+    "https://docsio.co/blog/documentation-governance",
+    "https://umaku.ai/resources/documentation-as-code-the-future-of-engineering",
+    "https://bardglobal.com/documentation-ownership/",
+    "https://github.com/langchain-ai/mcpdoc",
+    "https://www.diataxis.fr/",
+    "https://www.stateofdocs.com/2026/docs-team-structure",
+    "https://handbook.gitlab.com/handbook/product/ux/technical-writing/",
+    "https://llmstxt.org/",
+    "https://llmtxt.info/llms-txt-format/",
+    "https://pushfeedback.com/blog/complete-guide-documentation-feedback-collection-analysis",
+    "https://docs.inkeep.com/cloud/analytics/content-gaps",
+    "https://www.mintlify.com/library/what-is-docs-as-code",
+    "https://docs.readme.com/main/docs/ai-discoverability"
+  ]
+}

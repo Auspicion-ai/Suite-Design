@@ -1,0 +1,33 @@
+{
+  "reportId": "general-development-process",
+  "title": "General Auspicion Suite Development Process — Research Report",
+  "angle": "How the notes' principles (docs owner, CI tooling for doc publish, feedback loop, sole source of truth, agent-first reachability) validate or refine the Auspicion Suite's own development process: the gate topology, the active trackers, and the archival loop.",
+  "keyFindings": [
+    "The suite already implements the ownership half of 'docs as a product' (document-archival loop, five active trackers, spec gate); the gap is tooling, not ownership — there is no CI lint/validation gate over the docs themselves.",
+    "The gate topology is a strong form of documentation-driven development; the notes validate it and suggest one missing gate: a doc-publish/CI gate that lints docs and cross-checks spec contracts against code, analogous to the existing trio gate.",
+    "The 'sole source of truth' principle is already the suite's constitution (D1-D4, the spec gate, the archival loop); the notes add a canonical access path (llms.txt / llms-full.txt) the suite lacks.",
+    "Agent-first reachability is the biggest unaddressed principle: D4 guarantees feature parity between GUI and MCP but nothing guarantees documentation parity or machine-discoverable agent access.",
+    "The feedback loop is the least-developed principle: the suite has defect and review loops but no usage/outcome loop over the docs themselves.",
+    "The notes' 'docs owner' role maps onto the suite's role table; the refinement is to name a docs-as-product owner (the Architect/this repo) and make 'a change that adds no doc update' a review finding."
+  ],
+  "suiteApplication": "Adopt four additive refinements: (1) a doc-publish/CI gate extending the trio to lint the docs tree and cross-check spec contracts against code; (2) a canonical agent access path — an llms.txt / llms-full.txt manifest indexing AGENTS.md, architecture-overview, specs, and the active trackers; (3) a named docs-as-product owner (Architect/this repo for top-level docs, each tool repo for its own accuracy); (4) a seeded doc feedback loop recording which spec sections agents/reviewers repeatedly misread, fed into defects.md/HANDOFF.md. The gate topology, five active trackers, and archival loop are validated and need no structural change.",
+  "recommendationTier": "SHOULD",
+  "urls": [
+    "https://sourcegraph.com/blog/documentation-as-code",
+    "https://www.mintlify.com/library/what-is-docs-as-code",
+    "https://unmarkdown.com/blog/docs-as-code-2026",
+    "https://dev.to/ekline/docs-as-code-the-complete-cicd-workflow-from-git-to-production-89b",
+    "https://vonng.com/en/ai/sdd/",
+    "https://book.st-hakky.com/en/column/document-driven-development-practice",
+    "https://github.com/rysweet/amplihack/blob/main/docs/document_driven_development/overview.md",
+    "https://llmtxt.info/llms-txt-format/",
+    "https://github.com/AnswerDotAI/llms-txt",
+    "https://vercel.com/academy/agent-friendly-apis/add-llms-txt",
+    "https://llmtxt.info/blog/llms-full-txt-guide/",
+    "https://gitbook.com/docs/getting-started/llm-ready-docs",
+    "https://neuronfeed.com/docs/agent-readiness",
+    "https://pushfeedback.com/blog/complete-guide-documentation-feedback-collection-analysis",
+    "https://www.mintlify.com/blog/how-claude-code-docs-team-uses-mintlify",
+    "https://f1technicalauthoring.co.uk/2026/05/12/documentation-as-a-single-source-of-truth/"
+  ]
+}

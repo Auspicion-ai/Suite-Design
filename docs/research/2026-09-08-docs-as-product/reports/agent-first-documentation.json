@@ -1,0 +1,31 @@
+{
+  "reportId": "agent-first-documentation",
+  "title": "Agent-First Documentation: llms.txt, MCP, and Markdown-Copyable Pages",
+  "angle": "Agent-first documentation (llms.txt, MCP, markdown-copyable)",
+  "keyFindings": [
+    "llms.txt is a lightweight, de-facto-standard discovery file (not a formal spec): a root-level plain-text index of the most important docs pages with one-line descriptions, plus an optional /llms-full.txt concatenation. It is the 'find' step of the agent loop, but adoption does not equal readership — an Ahrefs study of 137K sites found ~97% of published llms.txt files are never fetched.",
+    "MCP is the structured, tool-level documentation-and-action surface: resources are the agent-facing 'read docs' half, tools are the 'act on docs' half. This makes the source notes' agent loop (find → read → act) concrete: llms.txt = find, MCP resources = read, MCP tools = act.",
+    "Agent-friendly docs are a distinct discipline: markdown-first copyable pages, parity between human and agent surfaces, self-contained low-context pages (agents lack outside context), and ownership + CI validation (tone linting, accuracy verification against API contracts).",
+    "The agent loop is observable and testable: track what is searched/found/not-found, and run an LLM against the docs to verify it can find, read, and act — which maps directly onto the suite's blind-greens and live-scenario gates."
+  ],
+  "suiteApplication": "Publish /llms.txt + /llms-full.txt at the top-level docs root and each tool's docs root indexing the per-concern specs, architecture overview, integration matrix, and active decisions. Add an MCP resources surface alongside the provisional MCP tools in astrographer.md §4.5, astral.md §4.5, and zodiac.md §4.5 so the 'read docs' half of the agent loop is first-class and D4 parity is strengthened. Serve published docs as markdown-copyable pages via Astral (edge #2) so an agent can fetch a published Astrographer document as clean markdown. Make the live-scenario gate start from the llms.txt index to prove an agent can discover the right docs, not just read a doc it was handed. Add a docs-accuracy lint to the trio/CI gate verifying cross-references resolve, section numbers exist, and the llms.txt index points only at existing files.",
+  "recommendationTier": "SHOULD",
+  "urls": [
+    "https://llmstxt.org/",
+    "https://github.com/AnswerDotAI/llms-txt",
+    "https://llmtxt.info/llms-txt-format/",
+    "https://llmtxt.info/how-it-works/",
+    "https://modelcontextprotocol.io/specification/2024-11-05/server/resources",
+    "https://modelcontextprotocol.io/docs/2025-11-25/learn/server-concepts",
+    "https://modelcontextprotocol.io/specification/2025-11-25",
+    "https://modelcontextprotocol.io/specification/2025-06-18/server/tools.md",
+    "https://www.prisma.io/blog/make-your-docs-agent-ready",
+    "https://github.com/agent-ecosystem/agent-docs-spec",
+    "https://geodocs.dev/ai-agents/agent-ready-documentation-checklist",
+    "https://ahrefs.com/blog/llmstxt-study/",
+    "https://documentation.ai/solutions/ai-ready-documentation",
+    "https://llmscentral.com/blog/llms-txt-adoption-report-2025",
+    "https://gitbook.com/docs/getting-started/llm-ready-docs",
+    "https://frank.sauerburger.io/2025/09/03/llms-txt-adoption.html"
+  ]
+}

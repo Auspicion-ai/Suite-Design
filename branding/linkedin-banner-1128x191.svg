@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Auspicion Suite — LinkedIn company-page banner (1128x191).
+  Sci-fi / blue-orange / dark-blue starry-night theme.
+  AMENDED 2026-09-02: NO in-banner logo — LinkedIn superimposes the
+  uploaded company logo over the banner's left edge (keep-clear zone
+  x in [0,300]); text cluster at x=340; descriptor TWO lines (baselines
+  y=118/136, name block raised to y=64/98); both pickers = closed chips
+  in the tagline row with open menus DIRECTLY ATTACHED above (noun
+  717..897 y=44..140, verb 954..1024 y=78..140; menu bottom = chip top
+  y=140) so ALL options are displayed in line with the sentence.
+  Interconnection motif (D3): the constellation polyline on the right half.
+  Face assignment (pinned): Exoplanetaria for the company name + picker values
+  (full ASCII coverage verified via fc-query); Lato for connective words and
+  the descriptor. Caret + check mark are drawn shapes, not font glyphs.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1128" height="191" viewBox="0 0 1128 191">
+  <defs id="bn-defs">
+    <linearGradient id="bn-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060b16"/>
+      <stop offset="1" stop-color="#0b1526"/>
+    </linearGradient>
+    <linearGradient id="bn-name" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffe87f"/>
+      <stop offset="0.55" stop-color="#ffae50"/>
+      <stop offset="1" stop-color="#e3542d"/>
+    </linearGradient>
+    <linearGradient id="bn-future" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e3542d"/>
+      <stop offset="1" stop-color="#ffae50"/>
+    </linearGradient>
+    <radialGradient id="bn-nebula" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1b5165" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#1b5165" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bn-nebula-warm" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e3542d" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#e3542d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background: full-bleed vertical gradient (corner P2 = #060b16/#0b1526) -->
+  <rect width="1128" height="191" fill="url(#bn-bg)"/>
+
+  <!-- Nebula glows (interior; attenuated and repositioned so they fade out
+       before the 4px border — the border shows only background + starfield) -->
+  <circle cx="700" cy="80" r="200" fill="url(#bn-nebula)"/>
+  <circle cx="360" cy="100" r="200" fill="url(#bn-nebula)"/>
+  <circle cx="960" cy="80" r="90" fill="url(#bn-nebula-warm)"/>
+
+  <!-- Starfield: 2 depth layers, all stars >=6px from edges -->
+<circle cx="916.28" cy="114.68" r="1.02" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="920.93" cy="178.08" r="0.56" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="606.75" cy="169.96" r="0.93" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="505.71" cy="90.73" r="0.99" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="812.50" cy="156.38" r="1.20" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="227.59" cy="118.59" r="0.99" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="199.02" cy="177.92" r="0.55" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="1119.09" cy="171.11" r="0.74" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="428.23" cy="91.26" r="0.92" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="783.03" cy="63.34" r="1.04" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="276.65" cy="159.59" r="1.01" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="410.63" cy="13.81" r="0.62" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="647.70" cy="117.32" r="0.77" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="767.11" cy="44.97" r="1.13" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="49.63" cy="45.83" r="1.16" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="685.61" cy="21.83" r="0.90" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="640.42" cy="52.37" r="0.90" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="564.37" cy="37.61" r="0.62" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="328.58" cy="30.75" r="0.59" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="913.20" cy="22.13" r="0.96" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="340.79" cy="138.78" r="0.55" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="309.33" cy="92.79" r="0.76" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="801.00" cy="88.96" r="1.10" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="527.26" cy="48.86" r="0.51" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="656.54" cy="8.13" r="0.91" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="548.66" cy="77.30" r="0.66" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="18.30" cy="49.03" r="0.73" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="416.48" cy="29.81" r="1.00" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="144.73" cy="43.03" r="0.56" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="590.27" cy="176.88" r="0.68" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="664.73" cy="161.11" r="1.05" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="374.32" cy="131.57" r="1.14" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="593.15" cy="122.05" r="0.78" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="149.81" cy="125.82" r="0.78" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="530.64" cy="131.95" r="0.77" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="149.80" cy="10.31" r="1.16" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="315.71" cy="52.67" r="0.75" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="240.49" cy="102.56" r="0.92" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="780.41" cy="75.02" r="0.56" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="437.95" cy="134.54" r="1.19" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="361.28" cy="65.56" r="0.56" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="423.13" cy="162.78" r="1.04" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="633.54" cy="114.11" r="0.68" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="389.64" cy="124.16" r="0.80" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="673.34" cy="181.35" r="0.50" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="65.06" cy="90.98" r="0.61" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="59.89" cy="135.16" r="0.61" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="967.31" cy="45.45" r="1.00" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="978.63" cy="178.92" r="0.77" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="149.50" cy="28.75" r="1.07" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="477.65" cy="18.43" r="1.00" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="584.29" cy="38.00" r="1.03" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="541.36" cy="131.17" r="0.60" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="633.94" cy="57.46" r="0.79" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="212.50" cy="161.61" r="0.93" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="304.33" cy="158.71" r="0.85" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="366.08" cy="79.90" r="0.95" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="565.36" cy="138.59" r="1.13" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="661.63" cy="89.00" r="0.82" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="596.09" cy="50.64" r="1.04" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="485.76" cy="90.22" r="0.65" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="205.55" cy="127.07" r="1.06" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="133.86" cy="169.92" r="0.68" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="1028.35" cy="27.85" r="0.67" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="175.44" cy="157.73" r="0.51" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="612.25" cy="90.96" r="1.16" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="221.91" cy="23.24" r="1.07" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="845.48" cy="149.31" r="0.98" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="894.23" cy="175.47" r="0.68" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="668.67" cy="151.01" r="0.65" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="661.84" cy="27.97" r="1.05" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="253.82" cy="15.54" r="0.76" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="703.19" cy="40.99" r="0.69" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="91.84" cy="123.58" r="1.07" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="788.69" cy="64.44" r="0.81" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="896.92" cy="14.19" r="0.63" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="557.73" cy="135.98" r="0.90" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="265.13" cy="116.04" r="0.83" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="570.20" cy="91.83" r="0.88" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="179.42" cy="50.86" r="1.04" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="867.69" cy="56.41" r="0.65" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="345.66" cy="126.71" r="1.19" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="268.85" cy="173.10" r="0.77" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="424.71" cy="113.95" r="0.90" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="675.46" cy="81.78" r="0.97" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="1047.14" cy="61.33" r="1.09" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="813.91" cy="175.31" r="0.65" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="220.02" cy="77.10" r="0.68" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="218.24" cy="82.18" r="1.02" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="1006.18" cy="42.34" r="1.06" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="311.82" cy="48.79" r="0.71" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="101.31" cy="100.90" r="0.70" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="269.91" cy="83.07" r="0.92" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="606.55" cy="153.83" r="0.98" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="12.46" cy="42.79" r="0.69" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="678.68" cy="64.13" r="0.81" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="713.80" cy="53.78" r="1.07" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="407.41" cy="49.65" r="0.87" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="370.36" cy="173.29" r="0.78" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="668.94" cy="155.80" r="0.78" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="892.01" cy="125.75" r="0.63" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="141.41" cy="135.60" r="0.52" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="263.97" cy="17.99" r="0.62" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="57.67" cy="62.22" r="0.69" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="271.13" cy="37.59" r="0.74" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="1050.17" cy="78.28" r="0.84" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="916.74" cy="48.42" r="1.10" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="335.74" cy="112.04" r="1.18" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="1009.71" cy="14.30" r="0.80" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="1021.97" cy="22.41" r="0.78" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="752.60" cy="92.51" r="0.70" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="512.29" cy="140.04" r="0.55" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="408.94" cy="155.38" r="0.56" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="245.70" cy="74.37" r="0.96" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="260.56" cy="58.51" r="0.53" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="239.64" cy="143.27" r="0.57" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="863.05" cy="115.05" r="0.80" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="1058.86" cy="18.02" r="0.78" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="580.65" cy="138.97" r="0.51" fill="#cfe4f6" opacity="0.5"/>
+<circle cx="583.12" cy="72.57" r="0.79" fill="#e8f1fa" opacity="0.5"/>
+<circle cx="421.20" cy="142.43" r="2.14" fill="#e8f1fa" opacity="1"/>
+<circle cx="1084.44" cy="162.32" r="1.98" fill="#e8f1fa" opacity="1"/>
+<circle cx="1070.86" cy="155.01" r="2.24" fill="#ffffff" opacity="1"/>
+<circle cx="278.75" cy="41.94" r="2.35" fill="#ffffff" opacity="1"/>
+<circle cx="657.72" cy="46.75" r="2.37" fill="#ffffff" opacity="1"/>
+<circle cx="640.59" cy="172.37" r="2.39" fill="#ffffff" opacity="1"/>
+<circle cx="706.73" cy="70.01" r="1.96" fill="#ffe87f" opacity="1"/>
+<circle cx="564.48" cy="55.64" r="1.93" fill="#ffe87f" opacity="1"/>
+<circle cx="289.45" cy="156.93" r="2.26" fill="#e8f1fa" opacity="1"/>
+<circle cx="455.68" cy="51.62" r="2.22" fill="#e8f1fa" opacity="1"/>
+<circle cx="74.18" cy="134.35" r="2.06" fill="#ffffff" opacity="1"/>
+<circle cx="596.17" cy="132.94" r="2.30" fill="#e8f1fa" opacity="1"/>
+<circle cx="550.15" cy="14.39" r="2.32" fill="#ffffff" opacity="1"/>
+<circle cx="955.14" cy="11.69" r="1.96" fill="#ffffff" opacity="1"/>
+<circle cx="679.80" cy="36.52" r="2.26" fill="#e8f1fa" opacity="1"/>
+<circle cx="128.63" cy="132.60" r="2.22" fill="#ffffff" opacity="1"/>
+<circle cx="676.04" cy="110.23" r="1.94" fill="#e8f1fa" opacity="1"/>
+<circle cx="414.16" cy="127.64" r="2.00" fill="#ffe87f" opacity="1"/>
+<circle cx="667.35" cy="135.64" r="2.12" fill="#ffe87f" opacity="1"/>
+<circle cx="258.66" cy="182.17" r="2.25" fill="#ffffff" opacity="1"/>
+<circle cx="702.01" cy="153.09" r="2.04" fill="#ffe87f" opacity="1"/>
+<circle cx="255.16" cy="29.68" r="1.93" fill="#e8f1fa" opacity="1"/>
+<circle cx="533.21" cy="147.04" r="2.11" fill="#ffe87f" opacity="1"/>
+<circle cx="1068.27" cy="97.64" r="2.19" fill="#e8f1fa" opacity="1"/>
+<circle cx="827.84" cy="180.70" r="2.08" fill="#ffffff" opacity="1"/>
+<circle cx="441.95" cy="22.34" r="2.15" fill="#e8f1fa" opacity="1"/>
+<circle cx="1045.11" cy="17.78" r="2.13" fill="#ffe87f" opacity="1"/>
+<circle cx="393.38" cy="86.40" r="2.05" fill="#e8f1fa" opacity="1"/>
+<circle cx="553.47" cy="23.56" r="2.18" fill="#ffe87f" opacity="1"/>
+<circle cx="510.98" cy="32.99" r="2.23" fill="#ffffff" opacity="1"/>
+<circle cx="371.89" cy="44.13" r="2.18" fill="#e8f1fa" opacity="1"/>
+<circle cx="222.59" cy="141.19" r="2.00" fill="#e8f1fa" opacity="1"/>
+<circle cx="945.59" cy="172.91" r="2.15" fill="#e8f1fa" opacity="1"/>
+<circle cx="63.24" cy="122.57" r="2.06" fill="#ffe87f" opacity="1"/>
+<circle cx="356.28" cy="175.85" r="2.10" fill="#ffe87f" opacity="1"/>
+<circle cx="1049.75" cy="44.41" r="1.99" fill="#ffe87f" opacity="1"/>
+<circle cx="709.28" cy="22.98" r="1.99" fill="#ffffff" opacity="1"/>
+<circle cx="712.87" cy="45.40" r="2.16" fill="#ffffff" opacity="1"/>
+<circle cx="504.88" cy="154.85" r="2.33" fill="#e8f1fa" opacity="1"/>
+<circle cx="39.33" cy="129.15" r="2.08" fill="#e8f1fa" opacity="1"/>
+<circle cx="565.70" cy="150.21" r="1.90" fill="#ffffff" opacity="1"/>
+<circle cx="1065.29" cy="141.30" r="2.04" fill="#e8f1fa" opacity="1"/>
+<circle cx="802.19" cy="180.07" r="2.31" fill="#e8f1fa" opacity="1"/>
+<circle cx="667.79" cy="25.94" r="2.21" fill="#ffffff" opacity="1"/>
+<circle cx="947.62" cy="14.54" r="2.35" fill="#e8f1fa" opacity="1"/>
+<circle cx="634.11" cy="132.78" r="1.98" fill="#ffe87f" opacity="1"/>
+<circle cx="182.54" cy="54.64" r="2.22" fill="#e8f1fa" opacity="1"/>
+<circle cx="762.44" cy="177.39" r="2.31" fill="#ffffff" opacity="1"/>
+
+  <!-- Constellation (interconnection motif, D3) -->
+<polyline points="640,40 720,70 820,55 900,95 1000,80 1080,120" fill="none" stroke="#2e6f8e" stroke-width="1" opacity="0.7"/>
+<circle cx="640" cy="40" r="2.6" fill="#ffae50"/>
+<circle cx="720" cy="70" r="2.6" fill="#ffae50"/>
+<circle cx="820" cy="55" r="2.6" fill="#ffae50"/>
+<circle cx="900" cy="95" r="2.6" fill="#ffae50"/>
+<circle cx="1000" cy="80" r="2.6" fill="#ffae50"/>
+<circle cx="1080" cy="120" r="2.6" fill="#ffae50"/>
+
+  <!-- ================= LEFT ZONE (LinkedIn overlay keep-clear) ================= -->
+  <!-- LinkedIn overlay keep-clear zone: x in [0,300], all y. LinkedIn
+       superimposes the uploaded company logo over the banner's left edge
+       (observed on the live page: it covered out to the T of SUITE in the old
+       x=200 layout), so NOTHING is authored here — background starfield/nebula
+       only. The in-banner logo badge (tile + inlined verbatim Logo.svg) was
+       REMOVED 2026-09-02 per spec amendment (docs/specs/linkedin-banner.md
+       §4.3/§6.4, check A7 inverted). -->
+
+  <!-- Company name (re-typeset; Exoplanetaria display face) — anchored at
+       x=340, right of the LinkedIn logo-overlay keep-clear zone x<=300;
+       block raised (baselines 64/98) to make room for the two-line descriptor -->
+  <text x="340" y="64" font-family="Exoplanetaria" font-size="44" fill="url(#bn-name)">AUSPICION</text>
+  <text x="340" y="98" font-family="Exoplanetaria" font-size="24" letter-spacing="6" fill="#cfe4f6">SUITE</text>
+  <!-- Descriptor (exact string, TWO lines; Lato). Line 1 + " " + line 2
+       reproduces the pinned verbatim string, which is also carried
+       machine-checkably in data-descriptor (spec §4.4). -->
+  <g data-descriptor="Self-hostable, interoperable business tools — local-first · AGPL-3.0 · MCP-native">
+    <text x="340" y="118" font-family="Lato" font-size="13" fill="#e8f1fa">Self-hostable, interoperable business tools —</text>
+    <text x="340" y="136" font-family="Lato" font-size="13" fill="#e8f1fa">local-first · AGPL-3.0 · MCP-native</text>
+  </g>
+
+  <!-- ================= RIGHT CLUSTER ================= -->
+  <!-- Both pickers render as closed chips IN the tagline row with their OPEN
+       menus DIRECTLY ATTACHED above them (menu bottom = chip top y=140, no
+       float gap), centered on their chips, so the sentence reads in-line:
+       "Build the ⟨future ▾⟩ you want to ⟨live ▾⟩ in".
+       NOUN menu (5 rows) x=717..897 y=44..140; VERB menu (3 rows, ALL options
+       displayed) x=954..1024 y=78..140. -->
+  <!-- NOUN picker: open menu (5 rows, "future" selected), attached to its chip -->
+  <rect x="717" y="44" width="180" height="96" rx="8" fill="#0e2036" opacity="0.88" stroke="#2e6f8e" stroke-width="1.5"/>
+  <text x="727" y="56" font-family="Exoplanetaria" font-size="14" fill="#cfe4f6">application</text>
+  <text x="727" y="75" font-family="Exoplanetaria" font-size="14" fill="#cfe4f6">business</text>
+  <text x="727" y="94" font-family="Exoplanetaria" font-size="14" fill="#cfe4f6">internet</text>
+  <text x="727" y="113" font-family="Exoplanetaria" font-size="14" fill="#cfe4f6">world</text>
+  <!-- selected "future" row: orange gradient, dark ink, drawn check mark + caret -->
+  <rect x="721" y="120" width="172" height="16" rx="4" fill="url(#bn-future)"/>
+  <polyline points="727,128 732,132 740,124" fill="none" stroke="#0a000d" stroke-width="2"/>
+  <text x="745" y="132" font-family="Exoplanetaria" font-size="14" fill="#0a000d">future</text>
+  <path d="M869 123 L877 123 L873 130 Z" fill="#0a000d"/>
+
+  <!-- Tagline row (bottom): connective words in Lato -->
+  <text x="688" y="158" font-family="Lato" font-size="16" fill="#e8f1fa">Build the</text>
+  <!-- NOUN chip (closed, in-row): "future" + drawn caret -->
+  <rect x="772" y="140" width="70" height="30" rx="6" fill="#0e2036" stroke="#2e6f8e" stroke-width="1.5"/>
+  <text x="780" y="158" font-family="Exoplanetaria" font-size="14" fill="#ffae50">future</text>
+  <path d="M828 151 L836 151 L832 158 Z" fill="#ffae50"/>
+  <text x="854" y="158" font-family="Lato" font-size="16" fill="#e8f1fa">you want to</text>
+  <!-- VERB picker: open menu above, DIRECTLY ATTACHED to its chip (3 rows,
+       "live" selected; ALL options displayed) + closed in-row chip; options
+       also discoverable via data-options -->
+  <g data-options="play,work,live">
+    <rect x="954" y="78" width="70" height="62" rx="8" fill="#0e2036" opacity="0.88" stroke="#2e6f8e" stroke-width="1.5"/>
+    <text x="961" y="94" font-family="Exoplanetaria" font-size="14" fill="#cfe4f6">play</text>
+    <text x="961" y="113" font-family="Exoplanetaria" font-size="14" fill="#cfe4f6">work</text>
+    <rect x="958" y="120" width="62" height="16" rx="4" fill="url(#bn-future)"/>
+    <polyline points="961,128 966,132 974,124" fill="none" stroke="#0a000d" stroke-width="2"/>
+    <text x="979" y="132" font-family="Exoplanetaria" font-size="14" fill="#0a000d">live</text>
+    <path d="M1006 125 L1014 125 L1010 132 Z" fill="#0a000d"/>
+    <!-- VERB chip (closed, in-row): "live" + drawn caret -->
+    <rect x="954" y="140" width="70" height="30" rx="6" fill="#0e2036" stroke="#2e6f8e" stroke-width="1.5"/>
+    <text x="962" y="158" font-family="Exoplanetaria" font-size="14" fill="#ffae50">live</text>
+    <path d="M1006 151 L1014 151 L1010 158 Z" fill="#ffae50"/>
+  </g>
+  <text x="1036" y="158" font-family="Lato" font-size="16" fill="#e8f1fa">in</text>
+</svg>

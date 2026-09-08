@@ -1,0 +1,34 @@
+{
+  "reportId": "efficient-drafting-hitl-agent-drafting",
+  "title": "Efficient Drafting: Human-in-the-Loop (HitL) Agent Drafting",
+  "angle": "Efficient drafting (HitL agent drafting)",
+  "keyFindings": [
+    "The 'model drafts, human signs' pattern is the dominant, validated workflow: AI produces the first-pass doc draft and the human truth owner verifies it against the code — the human's job is decisions, not prose.",
+    "Review quality, not generation quality, is the binding constraint: reviewers must be calibrated to distrust AI output, or they rubber-stamp errors that agents then act on ('bad docs become bad actions').",
+    "Risk-tiered review scales HitL drafting: contract-critical docs (API contracts, security-relevant behavior, anything an agent acts on) get deep deterministic review; low-risk prose gets light review.",
+    "Docs are now a dual-audience product (humans AND agents); because agents lack outside context, docs must be self-contained and unambiguous for the agent loop.",
+    "CI doc-publish tooling (lint, contract-diff, code-representation accuracy) runs deterministic checks automatically and reserves human review for what automation cannot judge.",
+    "Reachability (llms.txt, MCP, markdown-copy) is part of the doc product and maps to the suite's D4 MCP-GUI parity constraint.",
+    "Docs-first / docs-as-contract is a proven methodology that matches the suite's docs/specs/*.md compile-horizon-review contracts and the research-note → spec pipeline."
+  ],
+  "suiteApplication": "The suite already implements the core of HitL drafting: the SpecWriter role is the 'AI drafts' step producing docs/specs/*.md, and the review gates (proposal-review, adversarial, blind-test, proofreader, documentation-review) are the 'human signs' step where the Architect as truth owner verifies the spec against the actual code. The research-note → spec pipeline is a clean HitL loop: research notes (AI draft) → spec (human-signed contract) → implementation → review gates (human verification against code). Three refinements are recommended: (1) make risk-tiered review explicit (contract-critical specs get the full gate chain, low-risk prose lighter review); (2) calibrate reviewers to distrust AI drafts so the 'empty list' gate is genuinely adversarial; (3) add CI doc-publish tooling (lint + contract-diff + code-representation accuracy) and reachability (llms.txt + MCP) for the suite's own docs, consistent with D4. All increments are D1/D2/D3/D4-compliant; the drafting model and CI tooling must be local (D2).",
+  "recommendationTier": "SHOULD",
+  "urls": [
+    "https://dev.to/github_7727/draft-with-a-model-sign-with-a-human-a-documentation-ownership-workflow-4dll",
+    "https://dev.to/github_7727/model-draft-human-sign-a-two-party-documentation-workflow-1ei5",
+    "https://dev.to/github_7727/ai-drafted-the-docs-your-job-is-decisions-not-prose-3di6",
+    "https://dev.to/github_7727/the-draft-boundary-a-risk-tiered-review-workflow-for-generated-docs-4bml",
+    "https://dev.to/github_7727/calibrate-your-doc-reviewers-before-trusting-ai-generated-text-55k",
+    "https://www.sitepoint.com/ai-assisted-technical-writing-needs-better-review-not-better-guessing/",
+    "https://ekline.io/blog/ai-documentation-assistant",
+    "https://arxiv.org/html/2601.20171",
+    "https://erepo.uef.fi/server/api/core/bitstreams/bdde689f-8fcd-447a-987e-df3e9fa5ba07/content",
+    "https://handbook.reopt.ai/en/books/agentic-documentation",
+    "https://tianpan.co/blog/2026-04-27-docs-for-agents-vs-humans-dual-audience",
+    "https://www.author-it.com/resources/documentation-for-ai-agents",
+    "https://maintainable.software/docs-first-product-development/",
+    "https://docsio.co/blog/documentation-review-process",
+    "https://github.com/langchain-ai/mcpdoc",
+    "https://github.com/tenequm/llms-txt-mcp"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "reportId": "ci-tooling-doc-publish",
+  "title": "CI Tooling for Doc Publish — Research Report",
+  "angle": "CI tooling for doc publish (tone linting, accuracy verification)",
+  "keyFindings": [
+    "Docs-as-code CI is a staged pipeline (lint → build → verify → publish), not a single tool; the suite's gate topology already matches this structure.",
+    "Tone linting is mature and cheap: Vale (declarative prose linter) + proselint (style/grammar) + markdownlint (structural) all run in CI; GitLab documents a production Vale-in-CI reference.",
+    "API-contract accuracy verification is the strongest, most actionable half: SpecShield, Redocly CLI, and MockServer AI verification check the documented OpenAPI contract against the live implementation.",
+    "LLM-based doc testing is emerging and directly validates the 'test with LLM' refinement: LangChain's 'docs test themselves' and zero-context validation tools test docs from an agent with no prior context.",
+    "The unifying principle is 'docs-as-tests' — code examples and claims are validated so they never lie to the reader, which is exactly what the suite's blind-greens and proofreader gates already do manually."
+  ],
+  "suiteApplication": "Maps onto the suite's existing gates: (1) add a docs-lint stage (markdownlint + Vale/proselint + spec cross-reference resolution) to the trio gate (npm test/typecheck/build); (2) add API-contract accuracy verification to the documentation-review gate for tools with HTTP/MCP boundaries (Incanter, Astral, MCP surface); (3) add an LLM doc-accuracy pass to the blind-greens/live-scenario gates (zero-context agent verifies claims hold); (4) keep the compile-horizon-review spec format and add a machine-readable contract fragment per spec so contract verification can be automated.",
+  "recommendationTier": "MUST (deterministic linting + API-contract verification) with SHOULD (LLM-based doc testing)",
+  "urls": [
+    "https://vale.sh/",
+    "https://docs.vale.sh/",
+    "https://github.com/vale-cli/vale",
+    "https://www.github.com/amperser/proselint",
+    "https://docs.gitlab.com/development/documentation/testing/vale/",
+    "https://github.com/marketplace/actions/markdownlint-cli2-action",
+    "https://github.com/DavidAnson/markdownlint-cli2/blob/d86fbe5cd8e0c85531ea470fb91cf0feb3062ff3/README.md",
+    "https://github.com/DavidAnson/markdownlint/blob/master/README.md",
+    "https://dmarcoux.com/posts/ci-with-markdownlint/",
+    "https://github.com/specshield-io/specshield-cli",
+    "https://www.npmjs.com/package/@redocly/cli",
+    "https://www.mock-server.com/mock_server/ai_verification.html",
+    "https://www.apideck.com/blog/openapi-testing",
+    "https://qaskills.sh/blog/openapi-3-1-contract-testing-guide-2026",
+    "https://github.com/studio-design/openapi-contract-testing",
+    "https://www.langchain.com/blog/our-docs-test-themselves",
+    "https://github.com/rjmurillo/ai-agents/blob/main/src/copilot-cli/skills/doc-accuracy/SKILL.md",
+    "https://github.com/microsoft/apm/blob/main/.agents/skills/docs-grounding-verifier/SKILL.md",
+    "https://geodocs.dev/ai-agents/agent-ready-documentation-checklist",
+    "https://github.com/whykusanagi/zero-context-validation",
+    "https://dev.to/ekline/docs-as-code-the-complete-cicd-workflow-from-git-to-production-89b",
+    "https://unmarkdown.com/blog/docs-as-code-2026",
+    "https://kindatechnical.com/software-engineering/documentation-as-code.html",
+    "https://daily.jovis.ai/technical-writing/docs-as-tests-validating-your-code-examples-so-they-never-lie-to-the-reader/"
+  ]
+}

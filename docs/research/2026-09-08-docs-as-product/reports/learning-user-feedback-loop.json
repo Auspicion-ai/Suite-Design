@@ -1,0 +1,34 @@
+{
+  "reportId": "learning-user-feedback-loop",
+  "title": "Learning and User Feedback Loop — Research Report",
+  "angle": "Research the notes' 'Learning and user feedback' claim: track usage and outcomes, what is searched/found/not found, capture feedback and ship it, credit the community, attribution in changelogs, maintenance roadmap. Web-grounded on documentation analytics, feedback loops, and community attribution in changelogs. Apply to the Auspicion Suite: how this maps to the defect catalogue (docs/defects.md, docs/HANDOFF.md), the archival loop, and the documentation-review gate.",
+  "keyFindings": [
+    "Documentation analytics is a first-class product surface: platforms (Mintlify, Document360, Documentation.AI, HolyDocs) ship search/feedback dashboards, and the Docsio Five Signals Framework ties analytics to reader outcomes rather than vanity page views.",
+    "No-result searches are a direct, self-reporting documentation gap: a query that returns zero results (or a high 'not found' click-through) is a bug report written by the user, and is even more severe for agent consumers who act on the gap without outside context.",
+    "Feedback must be captured at the point of friction and routed into the product backlog; 'capture feedback and ship it' requires a closed loop, or collected-but-unacted feedback signals that user input is ignored.",
+    "Community attribution in changelogs is an established open-source norm (WordPress 'Props', GitHub gh-aw multi-tier attribution) and functions as a validation mechanism that tells contributors their feedback was received and shipped.",
+    "A maintenance roadmap (Docsio maintenance/lifecycle, Mintlify maintenance) is the anti-burnout discipline that keeps the doc backlog sized, prioritized, and scheduled so the feedback loop does not collapse.",
+    "Docs-as-product ownership is the prerequisite for the whole loop: the AI era makes documentation product management a distinct discipline because agents consume docs without outside context.",
+    "Agent reachability (llms.txt, MCP, markdown-copyable pages) is the channel the feedback loop must also instrument, since AI traffic now exceeds human traffic."
+  ],
+  "suiteApplication": "The Auspicion Suite already has the machinery of a docs-as-product feedback loop (defect catalogue, HANDOFF rounds, archival loop, documentation-review gate) but lacks the instrumentation and closed-loop routing of user/agent feedback into it. The defect catalogue (docs/defects.md, docs/HANDOFF.md) is the natural feedback sink: a user/agent 'not found' signal or confusing doc is exactly the shape of a GAP-<n> row, and each HANDOFF round is a changelog-visible 'ship it' mechanism that should credit the reporter. The archival loop is the maintenance-roadmap mechanism (merge, archive, repoint) and should gain a feedback-driven trigger that records who reported a resolved gap and when. The documentation-review gate is the 'capture feedback and ship it' enforcement point and should also verify that open user/agent-reported gaps for the unit were addressed and that attribution is present. Concrete steps: (1) instrument the docs with self-hostable search/feedback analytics (consistent with D2 local-first); (2) add a feedback intake path that lands user/agent-reported gaps as candidate GAP-<n> rows; (3) close the loop in the trackers by recording reporter + disposition on every GAP row and HANDOFF round and crediting contributors in next-steps DONE rows; (4) extend the documentation-review gate to check feedback was shipped; (5) publish an llms.txt for agent discoverability and treat agent 'not found' signals as first-class feedback.",
+  "recommendationTier": "MUST",
+  "urls": [
+    "https://docsio.co/blog/documentation-analytics",
+    "https://docs.document360.com/help/docs/analytics-search",
+    "https://mintlify.mintlify.dev/docs/optimize/analytics",
+    "https://www.helpdocs.io/learn/no-result-searches/",
+    "https://moonpool.ai/resources/blog/knowledge-management/internal-search-queries-reveal-documentation-gaps",
+    "https://pushfeedback.com/blog/complete-guide-documentation-feedback-collection-analysis",
+    "https://froala.com/blog/general/strategic-documentation-feedback-widget-product-decisions/",
+    "https://make.wordpress.org/core/handbook/best-practices/contributor-attribution-props/",
+    "https://github.com/github/gh-aw/pull/22140",
+    "https://docsio.co/blog/documentation-maintenance",
+    "https://docsio.co/blog/documentation-lifecycle",
+    "https://www.mintlify.com/docs/guides/maintenance",
+    "https://naiduharshini428.medium.com/docs-as-product-a-comprehensive-study-on-adopting-product-mindset-in-documentation-22eb9ad40ceb",
+    "https://www.cherryleaf.com/2025/10/documentation-product-management-why-the-ai-era-demands-a-new-discipline/",
+    "https://llmstxt.org/",
+    "https://github.com/AnswerDotAI/llms-txt"
+  ]
+}

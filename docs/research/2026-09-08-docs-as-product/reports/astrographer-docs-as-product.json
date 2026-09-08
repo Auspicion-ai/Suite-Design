@@ -1,0 +1,33 @@
+{
+  "reportId": "astrographer-docs-as-product",
+  "title": "Astrographer: Docs-as-Product Is Its Core",
+  "angle": "Astrographer is the suite's documentation/wiki app (graphical RAG engine + document store/wiki, cross-link/data-embed consistency, single source of truth). Docs-as-product principles (docs owner, sole source of truth, agent-first reachability, feedback loop) are not optional for Astrographer — they are its core contract. Web-grounded: documentation-as-a-product, wiki apps, single-source-of-truth authoring, llms.txt, MCP.",
+  "keyFindings": [
+    "Docs-as-product is a recognized discipline centered on ownership: a doc product owner owns infrastructure/tooling/discovery, while feature PMs and engineers own content accuracy. Astrographer is the infrastructure layer; suite engineers are the content-accuracy owners.",
+    "AI/agent traffic now rivals or exceeds human traffic (Gitbook ~48.2% human; AI traffic greater than human). Agents lack outside context, so bad docs become bad actions — Astrographer's RAG surface is exactly how agents retrieve and act on docs, so graph quality and fact consistency determine agent action quality.",
+    "Agent-first reachability has concrete standards: llms.txt/llms-full.txt for corpus discovery and MCP for exposing tool surfaces. The suite's D4 MCP-GUI parity already aligns with this; Astrographer's MCP tool set (§4.5.1) is its agent-facing reachability layer.",
+    "Single source of truth is the conceptual heart of docs-as-product, and it is Astrographer's defining feature: fact nodes are canonical, embed/link consistency is enforced (§4.2.3), and the publish gate blocks BROKEN/STALE references.",
+    "Feedback loops are documented practice (search analytics, feedback management, 'internal search queries reveal documentation gaps'). Astrographer's getConsistencyReport (§4.2.3) is a native machine-readable 'what is not consistent' feedback signal that can drive the maintenance roadmap.",
+    "Docs-as-code and CI validation (linting, accuracy verification) are the tooling layer docs-as-product needs; Astrographer's consistency invariant + publish gate and the provident-graph/1 contentHash idempotency (§4.4) are the CI-style validation and integrity check."
+  ],
+  "suiteApplication": "Astrographer is the suite's concrete implementation of docs-as-product, not merely informed by it. Mapping: docs owner → Astrographer is authoring infrastructure + suite engineers own accuracy; sole source of truth → fact nodes + embed/link consistency + publish gate; agent-first reachability → MCP tool set (§4.5.1) + llms.txt/llms-full.txt on the Astral-published wiki (edge #2); feedback loop → getConsistencyReport surfaces BROKEN/STALE drift + search/RAG analytics; CI tooling → consistency invariant + provident-graph/1 contentHash idempotency. RAG surface (§4.3) is the agent-facing read path; the single-source-of-truth invariant must hold across local/incanter/zodiac sources so an agent never receives a stale or contradictory fact. D4 MCP-GUI parity already implements 'make it reachable'; the security-configuration carve-out (§4.5.4) correctly keeps credentials out of the agent surface.",
+  "recommendationTier": "MUST",
+  "urls": [
+    "https://blog.helpdocs.io/documentation-as-a-product/",
+    "https://doc.holiday/blog/splitting-documentation-responsibilities-engineering-product",
+    "https://llmstxt.org/",
+    "https://llmtxt.info/llms-txt-format/",
+    "https://github.com/AnswerDotAI/llms-txt",
+    "https://vercel.com/academy/agent-friendly-apis/add-llms-txt",
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic/index",
+    "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
+    "https://agentsfirst.dev/principles/contract-first/",
+    "https://agentsfirst.dev/principles/",
+    "https://www.gitbook.com/blog/ai-docs-data-2025",
+    "https://gitbook.com/docs/getting-started/llm-ready-docs",
+    "https://gitbook.com/docs/analytics",
+    "https://moonpool.ai/resources/blog/knowledge-management/internal-search-queries-reveal-documentation-gaps",
+    "https://docs.document360.com/docs/feedback-management",
+    "https://sourcegraph.com/blog/documentation-as-code"
+  ]
+}
