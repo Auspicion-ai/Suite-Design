@@ -247,9 +247,10 @@ through both GUI (§4.6) and MCP (§4.5).
 
 | Operation | Signature | Return shape | Throw / fail-state |
 | --- | --- | --- | --- |
-| `ragQuery` | `(query, {wikiId?, topK?, filters?}) → RagResult` | `{query, results: [{documentId, nodeId, score, snippet, source: 'local'|'incanter'|'zodiac'}], engine: 'incanter'}` | `EngineUnavailable` if Incanter is not `CONNECTED`; `ValidationError` if `query` empty or `topK < 1` or `topK > 50`; `EngineError` if Incanter returns a non-2xx or malformed response |
-| `ragStream` | `(query, {wikiId?, topK?, filters?}) → AsyncIterable<RagChunk>` | Stream of `RagChunk` (`{type: 'result'|'done'|'error', ...}`) over SSE | `EngineUnavailable` if not `CONNECTED`; `EngineError` on mid-stream failure (emitted as a `type: 'error'` chunk, then the stream closes) |
+| `ragQuery` | `(query, {wikiId?, topK?, filters?, mode?: 'flat'|'graph', maxHops?, expand?: 'none'|'parent', maxParentContext?}) → RagResult` | `{query, results: [{documentId, nodeId, score, snippet, source: 'local'|'incanter'|'zodiac', parent?}], engine: 'incanter', citations: [{documentId, nodeId}], trace, blockedBy?}` | `EngineUnavailable` if Incanter is not `CONNECTED`; `ValidationError` if `query` empty or `topK < 1` or `topK > 50`, or `mode` invalid, or `maxHops` out of range, or `filters` malformed; `EngineError` if Incanter returns a non-2xx or malformed response; `TraceUnavailable` if the engine returns results without a `trace`; `HopLimitExceeded` if a graph traversal exceeds `maxHops`; `CycleDetected` if a graph traversal detects a `reference`→`fact` cycle |
+| `ragStream` | `(query, {wikiId?, topK?, filters?, mode?, maxHops?, expand?, maxParentContext?}) → AsyncIterable<RagChunk>` | Stream of `RagChunk` (`{type: 'result'|'done'|'error', ...}`) over SSE; each `result` chunk carries the full `RagResult` (with `citations`/`trace`) | `EngineUnavailable` if not `CONNECTED`; `EngineError` on mid-stream failure (emitted as a `type: 'error'` chunk, then the stream closes); `TraceUnavailable`/`HopLimitExceeded`/`CycleDetected` emitted as a `type: 'error'` chunk, then the stream closes |
 | `getEngineStatus` | `() → {state, baseUrl, lastError?}` | Engine connection state | — |
+| `getQueryAuditLog` | `() → QueryAuditEntry[]` | `[{query, filters, mode, resultCount, timestamp, requester}]` | — |
 
 **Note (provisional):** `'zodiac'` is a second RAG source alongside Incanter
 (§5.7). The `source` union is provisional pending the Zodiac integration; when
@@ -261,6 +262,70 @@ health-check failure). `EngineError` is raised when the engine is reachable but
 returns an error (non-2xx, malformed JSON, or an SSE error event). The GUI
 must surface these distinctly (§4.6.3); the MCP surface must return them as
 structured errors (§4.5.3).
+
+**4.3.4 Result-level provenance (A1).** Every `RagResult` carries answer-level
+provenance so a caller can source and trace the result set — the
+explainability/governance surface (`docs/research/2026-09-08-graph-rag-when-
+vectors/reports/explainability-governance.md` §2).
+
+- **`citations`** — `[{documentId, nodeId}]`, the **deduplicated grounding set**
+  of the result set: the nodes a caller would cite for the answer. For the
+  retrieval-only surface this is the deduped set of result nodes (by
+  `(documentId, nodeId)`). In `mode: 'graph'` (§4.3.5) it is the deduped set of
+  resolved target nodes the traversal reached. Order is by first appearance in
+  the result set; duplicates are removed.
+- **`trace`** — per-mode:
+  - **flat mode:** `{mode: 'flat', engine, topK, source}` — a descriptor of the
+    retrieval call (`engine` = `'incanter'`; `source` = the RAG source
+    `'local'|'incanter'|'zodiac'`; `topK` = the requested top-K).
+  - **graph mode (§4.3.5):** `[{from: {documentId, nodeId}, to: {documentId,
+    nodeId}, edge: 'link'|'embed', state: 'FRESH'|'RESOLVED'|'STALE'|'BROKEN'}]`
+    — the ordered `reference`→`fact` path walked, in traversal order.
+- **`getQueryAuditLog`** — `() → [{query, filters, mode, resultCount, timestamp,
+  requester}]`. Returns the RAG query audit log: every `ragQuery`/`ragStream`
+  call with the `query` text, the `filters` used (or `null`), the `mode`
+  (`'flat'`/`'graph'`), the `resultCount` returned, the `timestamp` (ISO-8601
+  UTC), and the `requester` (the GUI user id or the MCP caller identity). This
+  is the auditability axis of governance (D4: exposed via both GUI §4.6.2 and
+  MCP `get_query_audit_log` §4.5.1).
+- **Fail-state `TraceUnavailable`:** if the engine returns results without a
+  `trace`, `ragQuery`/`ragStream` fail with `TraceUnavailable` (§6 FS-16). A
+  result set without a trace is not a valid `RagResult`.
+
+**4.3.5 Multi-hop traversal + relationship filtering + parent-context (A2).**
+The RAG surface gains a deterministic, hop-limited graph walk over the
+`reference`→`fact` graph (GAP-7, re-scoped to Astrographer — NOT an Incanter
+change). This is a **local, deterministic walk** over the Provident graph (D2):
+no graph database, no query language, no external service.
+
+- **`mode: 'graph'`** — a deterministic, hop-limited walk over the
+  `reference`→`fact` graph. `maxHops` is 1–5, default 3. The walk resolves
+  through `FRESH`/`RESOLVED` references and **surfaces** `BROKEN`/`STALE` in the
+  trace (never silently traverses a stale embed) — honoring the §4.2.3
+  consistency invariant. A traversal that resolves no target returns an empty
+  result (`results: []`, `citations: []`) with `blockedBy: [{documentId, nodeId,
+  state}]` listing the `BROKEN`/`STALE` nodes that blocked the walk. This is a
+  **valid state, not an error** (consistent with Zodiac's empty-result pattern).
+- **`filters?` shape (pinned; previously undefined):**
+  `{nodeKind?: 'content'|'fact'|'reference', edgeType?: 'link'|'embed', target?:
+  {documentId, nodeId}, state?: 'FRESH'|'RESOLVED'|'STALE'|'BROKEN'}`. `wikiId`
+  is already a top-level param. Filters restrict which nodes/edges the walk
+  (or flat retrieval) considers.
+- **`expand: 'parent'`** — parent-context return: return the parent Document (or
+  node-cluster) for a retrieved child. Capped by `maxParentContext` (default 5
+  expanded hits): the top `maxParentContext` results by `score` carry a `parent`
+  field; results beyond the cap are returned without one. **Stale-propagating:**
+  a `STALE` embed's parent carries `stale: true` so the generator does not trust
+  stale content.
+- **Result item shape with `expand: 'parent':`** each result gains
+  `parent?: {documentId, title, snippet, stale}` (present only for the capped
+  expanded hits).
+- **Fail-states:** `HopLimitExceeded` when the walk exceeds `maxHops` without
+  resolving a target (§6 FS-17); `CycleDetected` when the walk detects a
+  `reference`→`fact` cycle (a node already on the current path; DAG-RAG pitfall
+  3, `docs/research/dag-rag-research-notes.md` §5) (§6 FS-18); `ValidationError`
+  extended for invalid `mode`, `maxHops` out of range, or malformed `filters`
+  (§6 FS-3).
 
 ### 4.4 Provident-graph push format to Astral (edge #2)
 
@@ -342,17 +407,26 @@ provisional set:
 | `list_wikis` | `listWikis` | `() → {wikis: [{wikiId, name}]}` |
 | `get_wiki` | `getWiki` | `(wikiId) → {wikiId, name}` |
 | `get_consistency_report` | `getConsistencyReport` | `(wikiId) → {references: [{documentId, nodeId, kind, state, target, crossWiki}]}` |
-| `rag_query` | `ragQuery` | `(query, wikiId?, topK?, filters?) → {query, results, engine}` |
-| `rag_stream` | `ragStream` | `(query, wikiId?, topK?, filters?) → stream of RagChunk` |
+| `rag_query` | `ragQuery` | `(query, wikiId?, topK?, filters?, mode?, maxHops?, expand?, maxParentContext?) → {query, results, engine, citations, trace, blockedBy?}` |
+| `rag_stream` | `ragStream` | `(query, wikiId?, topK?, filters?, mode?, maxHops?, expand?, maxParentContext?) → stream of RagChunk` |
+| `get_query_audit_log` | `getQueryAuditLog` | `() → {entries: [{query, filters, mode, resultCount, timestamp, requester}]}` |
 | `push_to_astral` | `pushToAstral` | `(documentId, astralBaseUrl, authToken?) → {accepted, astralPageId, astralRevision}` |
 | `get_push_status` | `getPushStatus` | `(documentId) → {lastPushedAt?, lastAstralPageId?, lastAstralRevision?, lastError?}` |
 | `get_engine_status` | `getEngineStatus` | `() → {state, baseUrl, lastError?}` |
 
+**Note (PROVISIONAL — decision MCP-SURFACE-DEFERRED):** the new RAG params on
+`rag_query`/`rag_stream` (`mode`, `maxHops`, `expand`, `maxParentContext`,
+`filters`) and the `get_query_audit_log` tool are **provisional** and are
+finalized by Astrographer's implementation pass, per `docs/decisions.md`
+MCP-SURFACE-DEFERRED. They are enumerated here for D4 parity (§4.6.2) and
+flagged, not locked.
+
 **4.5.2 MCP error mapping.** Every MCP tool returns a structured error on
-fail-state, mapping the store/engine/push errors (§4.1.3, §4.3.3, §4.4.4) to
-MCP error codes: `DocumentNotFound`, `WikiNotFound`, `ValidationError`,
-`ConflictError`, `DocumentInUse`, `InvalidState`, `UnresolvedReference`,
-`EngineUnavailable`, `EngineError`, `PushRejected`, `AstralUnavailable`,
+fail-state, mapping the store/engine/push errors (§4.1.3, §4.3.3, §4.3.4,
+§4.3.5, §4.4.4) to MCP error codes: `DocumentNotFound`, `WikiNotFound`,
+`ValidationError`, `ConflictError`, `DocumentInUse`, `InvalidState`,
+`UnresolvedReference`, `EngineUnavailable`, `EngineError`, `TraceUnavailable`,
+`HopLimitExceeded`, `CycleDetected`, `PushRejected`, `AstralUnavailable`,
 `SchemaMismatch`.
 
 **4.5.3 MCP-GUI parity rule (D4).** Every feature in §4.6 that is NOT a
@@ -385,18 +459,30 @@ GUI-only). The GUI is the Provident-Electron shell rendering Provident graphs.
 **4.6.2 GUI parity mapping.** Each GUI screen maps 1:1 to an MCP tool
 (§4.5.1): document editor ↔ `update_document`/`get_document`; wiki browser ↔
 `list_documents`/`list_wikis`; consistency panel ↔ `get_consistency_report`;
-RAG query panel ↔ `rag_query`/`rag_stream`; publish/push panel ↔
-`push_to_astral`; engine status ↔ `get_engine_status`. The GUI additionally
-exposes the security-configuration screens (engine credentials, Astral push
-credentials, TLS/secret management, Firmament bridge auth) that have NO MCP
-counterpart (§4.5.4).
+RAG query panel ↔ `rag_query`/`rag_stream`; RAG audit panel ↔
+`get_query_audit_log`; publish/push panel ↔ `push_to_astral`; engine status ↔
+`get_engine_status`. The GUI additionally exposes the security-configuration
+screens (engine credentials, Astral push credentials, TLS/secret management,
+Firmament bridge auth) that have NO MCP counterpart (§4.5.4).
+
+The RAG query panel carries the new RAG params (§4.3.2, §4.3.5): `mode`
+(`'flat'`/`'graph'`), `maxHops`, `expand` (`'none'`/`'parent'`),
+`maxParentContext`, and the `filters` shape (`nodeKind`, `edgeType`, `target`,
+`state`). It surfaces the result-level provenance (§4.3.4): `citations`,
+`trace` (the walked `reference`→`fact` path in graph mode), and `blockedBy`
+when a graph traversal resolves no target. The RAG audit panel renders the
+`getQueryAuditLog` entries (`query`, `filters`, `mode`, `resultCount`,
+`timestamp`, `requester`).
 
 **4.6.3 GUI fail-state presentation.** The GUI must surface fail-states
 distinctly: `EngineUnavailable` vs `EngineError` (§4.3.3) shown as different
-states in the RAG panel; `PushRejected` vs `AstralUnavailable` (§4.4.4) shown
-as different states in the publish panel; `ConflictError` (§4.1.4) shown as a
-reload-and-retry prompt; `UnresolvedReference` (§4.2.3) shown with the list of
-`BROKEN`/`STALE` references blocking publish.
+states in the RAG panel; `TraceUnavailable` (§4.3.4) shown as a provenance
+failure in the RAG panel; `HopLimitExceeded` and `CycleDetected` (§4.3.5) shown
+as distinct graph-traversal failures in the RAG panel; `PushRejected` vs
+`AstralUnavailable` (§4.4.4) shown as different states in the publish panel;
+`ConflictError` (§4.1.4) shown as a reload-and-retry prompt;
+`UnresolvedReference` (§4.2.3) shown with the list of `BROKEN`/`STALE`
+references blocking publish.
 
 ---
 
@@ -514,7 +600,7 @@ observable behavior a TestWriter asserts.
 | --- | --- | --- | --- |
 | FS-1 | `DocumentNotFound` | §4.1.3 | `getDocument`/`updateDocument`/`deleteDocument`/`publishDocument`/`unpublishDocument`/`archiveDocument`/`getPushStatus` on unknown `documentId` |
 | FS-2 | `WikiNotFound` | §4.1.3 | `createDocument`/`listDocuments`/`getWiki`/`getConsistencyReport` on unknown `wikiId` |
-| FS-3 | `ValidationError` | §4.1.3, §4.3.2 | empty/overlong `title`/`name`; invalid `graph`; `page < 1`; `pageSize < 1` or `> 100`; empty `query`; `topK < 1` or `> 50` |
+| FS-3 | `ValidationError` | §4.1.3, §4.3.2, §4.3.5 | empty/overlong `title`/`name`; invalid `graph`; `page < 1`; `pageSize < 1` or `> 100`; empty `query`; `topK < 1` or `> 50`; invalid `mode` (not `'flat'`/`'graph'`); `maxHops` out of range (not 1–5); malformed `filters` (invalid enum value, missing `target` fields, invalid `state`) |
 | FS-4 | `ConflictError` | §4.1.4 | `updateDocument` with stale base `revision` (HTTP 409 / MCP error) |
 | FS-5 | `DocumentInUse` | §4.2.4 | `deleteDocument` when another document references the target |
 | FS-6 | `InvalidState` | §4.1.3 | `unpublishDocument` on non-`PUBLISHED`; `archiveDocument` on `ARCHIVED`; `pushToAstral` on non-`PUBLISHED` |
@@ -527,6 +613,9 @@ observable behavior a TestWriter asserts.
 | FS-13 | Peer auth failure | §5.2 | Solomon peer join/search fails; peer auth is GUI-only (security carve-out) |
 | FS-14 | Bridge auth failure / unreachable | §5.6 | Firmament bridge fails; bridge credentials are GUI-only |
 | FS-15 | Zodiac unreachable | §5.7 | Zodiac query returns local-only results (not an error); crawler auth is GUI-only |
+| FS-16 | `TraceUnavailable` | §4.3.4 | `ragQuery`/`ragStream` when the engine returns results without a `trace` |
+| FS-17 | `HopLimitExceeded` | §4.3.5 | `ragQuery`/`ragStream` in `mode: 'graph'` when the traversal exceeds `maxHops` without resolving a target |
+| FS-18 | `CycleDetected` | §4.3.5 | `ragQuery`/`ragStream` in `mode: 'graph'` when the traversal detects a `reference`→`fact` cycle |
 
 **Fail-state completeness rule:** a TestWriter must be able to derive every
 state and fail-state from this catalogue plus the operation tables in §4.1.3,
@@ -592,6 +681,22 @@ D4-CARVEOUT-SCOPE)
   shapes.
 - **Benefit:** makes the event backbone (edges #5/#6) testable; enables
   automatic propagation of Astrographer changes.
+
+### 7.6 GAP-7 — multi-hop traversal — RESOLVED (this change)
+
+- **Status:** the graph-RAG research gap GAP-7 (`docs/research/graph-rag-when-
+  vectors-arent-enough-research-notes.md` §5) — "Astrographer RAG surface has
+  no multi-hop / dynamic graph query mode" — is **resolved** by this change.
+  The multi-hop traversal is **re-scoped to Astrographer** (NOT an Incanter
+  change): `mode: 'graph'` is a deterministic, hop-limited local walk over the
+  `reference`→`fact` graph (§4.3.5), with no graph DB and no query language
+  (D2). The original GAP-7 proposed fix shape (an Incanter-repo change surfaced
+  through `ragQuery`) is superseded by the Astrographer-local walk.
+- **Remaining work:** none for the traversal itself; the MCP surface for the new
+  params stays PROVISIONAL per MCP-SURFACE-DEFERRED (§4.5.1).
+- **Benefit:** makes the wiki's relationship data queryable (multi-hop
+  questions, relationship filtering, parent-context return), completing the
+  graph-RAG retrieval surface over the existing Provident substrate.
 
 ---
 

@@ -147,15 +147,18 @@ root cause → proposed fix shape (owned by the tool's own repo).
     reference fact X, and what do they say about it") should traverse the
     `reference`→`fact` graph, not just return top-K by similarity.
   - **Suspected root cause:** the RAG surface is a flat top-K client contract;
-    graph traversal is not an engine capability.
-  - **Proposed fix shape (owned by Incanter, surfaced through Astrographer):**
-    add a multi-hop/graph-traversal query mode to Incanter's `POST /v1/query`
-    (returning a subgraph path rather than flat chunks), following the GAP-1/
-    GAP-2 engine-boundary precedent; Astrographer's `ragQuery` passes the mode
-    through unchanged. **Spec change** to `astrographer.md` §4.3.2 + an
-    Incanter-repo handoff.
-  - **Consumer workaround:** none in place yet — the traversal mode is a proposed
-    spec change (Pass 13).
+    graph traversal is not a retrieval capability.
+  - **Proposed fix shape (owned by Astrographer — corrected 2026-09-08 by the
+    proposal-review gate):** add a multi-hop/traversal mode to Astrographer's
+    `ragQuery`/`ragStream` (§4.3.2) that deterministically walks the
+    `reference`→`fact` graph (hop-limited, `maxHops` 1–5, default 3), resolving
+    through `FRESH`/`RESOLVED` and surfacing `BROKEN`/`STALE` (§4.2.3). **NOT an
+    Incanter change** — Incanter's graph is a token-transition multigraph
+    (`incanter.md` §4.4), not the semantic `reference`→`fact` graph; the
+    semantic relationship layer lives in Astrographer/Zodiac. **Spec change**
+    to `astrographer.md` §4.3.2 (landed as Unit A, slice A2).
+  - **Consumer workaround:** none in place yet — the traversal mode is a spec
+    change (Pass 13, Unit A2).
   - **Source:** `docs/research/graph-rag-when-vectors-arent-enough-research-notes.md` §5.
 
 - **GAP-8 — Zodiac `mode: graph` is a static subgraph dump, not dynamic graph query generation.**
