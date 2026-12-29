@@ -745,8 +745,9 @@ D19).
 **Refusal:** `admin-origin-required`; `settings-malformed` (Provident-Electron);
 `settings-frame-invalid` / `settings-handler-unknown` / `settings-handler-ambiguous`
 (Provident-Node / realm-runtime). **Checkable:**
-no MCP tool resolves into the record store — nor into the catalog store, the
-vault or the alias map; the foundation packages contain no
+no MCP tool resolves into the record store — nor into the catalog **approval** store, the
+vault or the alias map (the catalog's allowed content is the **UDG-L17** exception: a read-only
+projection tool — F-10); the foundation packages contain no
 level/LLM token (grep → 0); the catalog's two store documents are the only
 contents of `ctx.storage('catalog')`.
 
@@ -1967,7 +1968,7 @@ or is dismissed here. **Two** dismissals (CPC-22; CMC-27 → GAP-39) plus **one 
   Phase-3 mandatory-for-new-specs is itself deferred (`docs/pending.md` D11). The register
   is by choice here; **the gate-8 register↔spec↔test mapping check is vacuous until the
   per-app units land**, which is why every row carries a `home`.
-- **CAT-M1 + CAT-M2 + CAT-M3 landed (2026-12-29):** the **fourteen rows whose `home` names the package** (`test/**` cites fifteen register rows — those fourteen plus UDR-46's reason enum) have their **catalog-side halves** exercised by `Provident Modules/provident-model-catalog/test/**` (**367 green**, 16 files, 28 `dist/` files, 30 pack paths — **CAT-M3 landed**: `src/approval.ts` + `src/store.ts`, the store + the import-approval machine; exports `.` + `./manifest|./digest|./alias|./build|./document`; the CAT-M3 commit is owed — DR-11) — the digest binding, the alias field, the sweeps, the role refusal, the tier-default closure. **Not yet covered:** UDR-52/UDR-53's **host** halves and UDR-54's foundation grep await `CAT-F-E1a`/`CAT-F-N1`; the app/audit halves of UDR-39/44/58/64 await `CAT-A-R1a`/`CAT-A-E1`; the **status column stays `intent/parked`** until the repo of record's **CAT-M4** lands (CAT-M1 + CAT-M2 are committed at `7635fab`; CAT-M3 landed 2026-12-29) (DR-19). The alias **grammar** shipped with `CAT-M1` (`src/alias.ts`); `CAT-M2` exercises it as a document field (DR-15).
+- **CAT-M1 + CAT-M2 + CAT-M3 + CAT-M4 landed (2026-12-29):** the **fourteen rows whose `home` names the package** have their **catalog-side halves** exercised by `Provident Modules/provident-model-catalog/test/**` (**458 green**, 21 files, **40 `dist/` files**, **42 pack paths**, **eleven exports keys** — `.` + `./manifest|./digest|./alias|./build|./document|./approval|./store|./projection|./settings|./module`, F-16 discharged): **CAT-M4 = the module runtime** — `src/{projection,module,settings}.ts` + the `ELECTRON_ENTRY` upgrade (the bus projection `module:model-catalog.projection` with `quiet: true`, the read-only `publicTools` leaf `read`, the two host-shaped settings sections, the identity-keyed emit rule). `test/**` cites **sixteen** register rows: **12** of those fourteen plus UDR-42, UDR-46, UDR-52 and UDR-53; **UDR-40 and UDR-45** are exercised through their candidates (M-03 and the settings section) rather than by row id. **Not yet covered:** UDR-52/UDR-53's **host** halves and UDR-54's foundation grep await `CAT-F-E1a`/`CAT-F-N1`; the app/audit halves of UDR-39/44/58/64 await `CAT-A-R1a`/`CAT-A-E1`; the **status column stays `intent/parked`** until the CAT-M4 commit (CAT-M1 + CAT-M2 committed at `7635fab`, CAT-M3 at `6041d11`; **CAT-M4 committed `abde375`**) (DR-19/DR-38/DR-47). **UDR-50 is recovered** — the five FIND-3 tests (`store.test.ts`), the property P9 and the ring clause in `assertStoreInvariants` settle the same-revision/different-digest refusal (DR-46). The alias **grammar** shipped with `CAT-M1` (`src/alias.ts`); `CAT-M2` exercises it as a document field (DR-15).
 - **No `FS-n` duplication.** Where a refusal is reused (`ConflictError`,
   `OversizeInput`, `ValidationError`, `NotAuthorized`, the foundation and
   `admin-*` names), the row cites the owning contract (§6.1) rather than
@@ -2088,7 +2089,7 @@ no-MCP-path record extension point, conditional) — see §1.3 for the table and
 §3.3 for the dependency graph.
 
 **Catalog deferred units (`MODEL-CATALOG-001`, review §5 unit table — re-prefixed
-`CAT-` per C-9 so §1.3 stays one table):** `CAT-M1..M4` (**CAT-M1 + CAT-M2 + CAT-M3 landed 2026-12-29**; `CAT-M4` owed) (new repo
+`CAT-` per C-9 so §1.3 stays one table):** `CAT-M1..M4` (**CAT-M1 + CAT-M2 + CAT-M3 + CAT-M4 landed 2026-12-29**; CAT-M4 committed `abde375` — the package lives in this repo's `Provident Modules/` subfolder, `PROVIDENT-MODULES-HOME`) (new package
 `@auspicion/provident-model-catalog` — package + per-host manifest emitters, schema
 + digest + alias grammar, store + approval machine, bus projection + settings
 sections), `CAT-F-E1a` / `CAT-F-E1b` (`../Provident-Electron`, **GAP-37** — the

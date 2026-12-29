@@ -264,6 +264,25 @@ Five handoff rows filed by the gate-2 prose unit `docs/specs/unified-design-guid
 unfunded `CAT-F4` and `CAT-ALT`) are this repo's own follow-on work or parked decisions
 (`docs/pending.md` D18/D19), not handoffs. No tool source was touched by this pass.
 
+## Round 11 — the catalog landing: GAP-41 and GAP-42 (2026-12-29)
+
+- **`../Provident-Electron` — GAP-42 (MUST; owned by the host): the settings control's bodyless handler resolution.**
+  `docs/guides/modules.md` §4 (D-505/D-507) documents `ctx.action(name, fn)` for a settings control's bodyless
+  handler, but `MainHalfCtx` (`src/shared/module-contract.ts`) at **0.7.0** has **no `action` member**. A module
+  authoring a settings section with bodyless named controls has no documented way to register the handlers.
+  Fix shape: add the `action` member to `MainHalfCtx` (or document the actual handler-resolution path) and pin it
+  with a host test. The catalog module pins the section **content** only (the four bodyless controls, the
+  `settings-*` ids) and leaves the plumbing to the host; the module-side seam is `invokeSettingsAction`.
+  Not a blocker (the read alias and the operator actions work through the store).
+
+- **`../Provident-Node` + twin `../Provident-Electron` — GAP-41 (the host-grammar gaps the package adapted around).**
+  The Node host's `validateExports` admits only `{addresses, storageRoots}` (so no `exports: {allowed, digest}`)
+  and the Electron `ModuleCapabilities` has no `events` member (so no `capabilities.events`). The catalog module
+  carries **no `exports` datum** on Node (the read rides `eventSubscriptions: ['module:model-catalog.projection']`)
+  and **no `capabilities.events`** on Electron (the projection is emitted at runtime). Optional host follow-up
+  (recorded, not owed): a typed read-only data export / an event-declaration capability.
+
+
 ## Handoff mechanics
 
 - The owning project receives these as issues (symptom / reproduction / root

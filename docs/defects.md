@@ -889,6 +889,14 @@ running any suite; no "green" claim in this block has been executed.
 - **Resolution (L0 ruling, 2026-12-29 — the design adapts, the hosts do not change in v1):** the Node manifest carries **no `exports` datum** for the allowed scope (`eventSubscriptions: ['module:model-catalog.projection']` is the declared read channel, plus the runtime read-only `publicTools` alias); the Electron manifest carries **no `capabilities.events`** member (the projection is emitted at runtime — unit M4). The `model-catalog` tests assert both negatives. **Optional host follow-up (recorded, not owed):** if the hosts later want a typed read-only data export or an event-declaration capability, that is a Provident-Node/Provident-Electron extension — no catalog contract change is needed for v1.
 - **Note:** filed 2026-12-29 from the `CAT-M1` TestWriter's deviations; recorded in `docs/pending.md` S3 and `docs/next-steps.md` Pass 26. Not a blocker — the design routes the read over the bus.
 
+### GAP-42 — Provident-Electron: `modules.md` §4 documents `ctx.action(name, fn)` for a settings control's bodyless handler, but `MainHalfCtx` at 0.7.0 has no `action` member
+
+- **Observed (2026-12-29, the `CAT-M4` red set):** `Provident-Electron/docs/guides/modules.md` §4 (D-505/D-507) says a settings control's control-body handler is registered via `ctx.action(name, fn)`; `MainHalfCtx` (`src/shared/module-contract.ts:346`) has **eleven keys and no `action`** at this head. A module authoring a settings section with bodyless named controls has no documented way to register the handlers.
+- **Reproduction:** compile a module entry that calls `ctx.action('catalog.import', fn)` against the published `MainHalfCtx` type → a type error; at runtime the member is `undefined`.
+- **Suspected root cause:** the settings-section control contract (bodyless named handlers, `settings-*` frames/regions/status ids, the `ctx.graph` fill) was documented ahead of the ctx surface, or the handler resolves by another mechanism (a registry keyed by the control name).
+- **Proposed fix shape (owned by `../Provident-Electron`):** add the `action` member to `MainHalfCtx` (or document the actual handler-resolution path), and pin it with a host test. Not a blocker for the catalog module: `CAT-M4` pins the section **content** (the four bodyless named controls, the `settings-*` ids) and leaves the host plumbing to the host; the catalog's `invokeSettingsAction(module, action, request)` is the module-side seam the host calls.
+- **Note:** filed 2026-12-29 from the `CAT-M4` TestWriter's flag; recorded in `docs/pending.md` S3 and `docs/next-steps.md` Pass 67.
+
 ## RESOLVED
 
 _(Resolved rows are marked inline in the OPEN block: **GAP-36** (Node `D-11`/`gap-36-settings-capability`, 2026-12-28) and **GAP-40** (Node `D-12`/`gap-40-vault-ref-grammar`, 2026-12-29), plus the inline-RESOLVED rows inside the GAP-17..GAP-30 block.)_
