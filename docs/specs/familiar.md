@@ -262,11 +262,27 @@ DISMISSED→OPEN. Any other transition is invalid and rejected (§6.8).
 
 #### 4.1.3 The memory store — a facts table
 
-The **memory store** is a small local store of assistant-scoped facts/notes. It
-is **distinct from knowledge memory**: knowledge memory delegates to
-Astrographer's document store (F1, §4.3.1); the document store is NOT the
-memory store (MUST-2). The memory store holds small, non-document facts that
-the assistant uses for context (e.g. user preferences, short notes).
+The **memory store** is a store of assistant-scoped facts/notes. It is
+**distinct from knowledge memory**: knowledge memory delegates to Astrographer's
+document store (F1, §4.3.1). The memory store holds small, non-document facts
+that the assistant uses for context (e.g. user preferences, short notes).
+
+**Two backing modes (decision FAMILIAR-MEMORY-STORE-INTEGRATION).** The memory
+store has **two backing modes**:
+- **Local (default).** A small local facts table inside Familiar (the default,
+  D2 local-first). The local store is the default and works fully standalone.
+- **Astrographer/Gnosis (optional).** Familiar can **optionally** use
+  **Astrographer's document store** (backed by **Gnosis**) as the memory store.
+  When enabled, the facts table maps to Gnosis's `fact` nodes (§4.3.1), the
+  profile summary to Gnosis's derived profile summary (§4.5.4), the
+  candidate-fact pipeline to Gnosis's candidate-fact + deterministic validation
+  (§4.3.2a), and vector search over memory to Gnosis's RAG `vector` mode
+  (§4.5.1). This is an **opt-in integration** (edge #42); the local store
+  remains the default. This **supersedes the MUST-2 "NOT delegated to
+  Astrographer/Incanter" clause** (decision FAMILIAR-ASSISTANT-CORE-SCOPE): the
+  memory store is no longer *required* to stay local — it may be *optionally*
+  delegated to Astrographer/Gnosis, while the local store remains the default
+  and the delegation is opt-in (D2 preserved).
 
 The memory store is a **facts table**: a set of **individually addressable fact
 records** (the "facts as first-class objects" pattern, `memory-facts-table`).
@@ -753,6 +769,22 @@ cross-reference the behavior contract (§4).
 | F6 | Familiar→Augur | `AUGUR` | §4.3.4 coordination | Augur broker creds GUI-only |
 | F7a | Familiar→Solomon | `SOLOMON` | §4.3.5 search | Solomon peer auth GUI-only |
 | F7b | Solomon→Familiar | `SOLOMON` | §4.3.5 search | Solomon peer auth GUI-only |
+| F10 | Familiar→Astrographer (memory store) | `MCP`/`AUGUR` | §4.1.3 memory (optional) | Astrographer push creds GUI-only |
+
+### 5.8 F10 — Familiar → Astrographer (memory store, optional, backed by Gnosis)
+
+- **Mechanism:** `MCP`/`AUGUR` — Familiar can **optionally** use Astrographer's
+  document store (backed by **Gnosis**) as its memory store (edge #42, decision
+  FAMILIAR-MEMORY-STORE-INTEGRATION). When enabled, Familiar's memory operations
+  (§4.1.3) proxy to Gnosis's agent-memory surface (§4.5.4) via Astrographer.
+- **Value:** the assistant gains a scalable, graph-backed memory store with
+  Gnosis's fact/citation/consistency/retrieval machinery, while the local store
+  remains the default (D2).
+- **Contract refs:** §4.1.3 (the two backing modes), `docs/specs/gnosis.md`
+  §4.3.1 (fact nodes), §4.3.2a (candidate-fact + deterministic validation),
+  §4.5.4 (agent-memory surface), §4.5.1 (vector mode).
+- **Fail-states:** §6 (Astrographer unreachable → the memory store falls back to
+  the local default, not an error; the assistant core continues to work, D2).
 
 ---
 

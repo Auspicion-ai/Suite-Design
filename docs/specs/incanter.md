@@ -1,6 +1,19 @@
 # Incanter — Per-Component Behavior Contract (Compile-Horizon Review)
 
-- **Status:** DRAFT — per-component contract, 2026-08-31.
+> **ARCHIVED — 2026-12-28.** Superseded by decision **GNOSIS-ENGINE**
+> (`docs/decisions.md`, 2026-09-08): **Gnosis** is the production graph/vector
+> engine of the Auspicion Suite and replaces Incanter as the RAG engine
+> Astrographer consumes. Incanter is **ARCHIVED as a prototype lexical system**
+> — its spec is **archived, not deleted**, and **no further contract changes are
+> made to this file**. The canonical engine contract is `docs/specs/gnosis.md`;
+> the shell-side contract is `docs/specs/astrographer.md` (resynced from Incanter
+> to `GNOSIS-ENGINE` on 2026-12-28, unit U2 / reshape R17,
+> `docs/specs/unified-design-guide.md` §1.3). Everything below is the
+> **historical** prototype contract, kept for provenance; do not derive new
+> behavior from it.
+
+- **Status:** DRAFT — per-component contract, 2026-08-31. **ARCHIVED
+  2026-12-28** (superseded by `GNOSIS-ENGINE`; no further contract changes).
 - **Scope:** the top-level architectural contract for **Incanter** as a member of
   the Auspicion Suite. This repo does NOT hold Incanter's source; the contract
   below is the behavior surface the suite (specifically Astrographer, edge #14)
@@ -8,12 +21,20 @@
   (`../Incanter/docs/specs/01..07`) and `../Incanter/Cargo.toml`.
 - **Companion docs:** `docs/architecture-overview.md` (§4.2 registry, §5.2
   layering), `docs/integration-matrix.md` (§3.2 edge #14, §5 D4 parity),
-  `docs/decisions.md` (INCANTER-DISPOSITION, D4-CARVEOUT-SCOPE),
-  `docs/pending.md` (UPSTREAM row, open item #2).
+  `docs/decisions.md` (GNOSIS-ENGINE — the archival decision;
+  INCANTER-DISPOSITION, D4-CARVEOUT-SCOPE), `docs/specs/gnosis.md` (the
+  superseding engine contract), `docs/pending.md` (UPSTREAM row, open item #2).
 
 ---
 
 ## 1. Status
+
+**ARCHIVED — 2026-12-28** (decision `GNOSIS-ENGINE`). This spec was written as
+**DRAFT — per-component contract, 2026-08-31**; it is retained as the archived
+record of the prototype engine and is superseded by `docs/specs/gnosis.md`.
+Incanter is a prototype lexical system, archived, not deleted — no suite
+contract references it as the production engine. Its historical text follows
+unchanged.
 
 **DRAFT — per-component contract, 2026-08-31.** Incanter is IN DEVELOPMENT
 (prototype). This contract is derived from the reviewed proposal and the

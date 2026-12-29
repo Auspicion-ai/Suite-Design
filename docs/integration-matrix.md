@@ -39,16 +39,19 @@ contract from B→A, with its own mechanism and value. Symmetric connections
 | Provident-SSR | `Preempt-Providence` | EXISTING | Zero-dependency, graph-based JS rendering engine; server-side HTML and markdown (agent-use) adapters. Framework substrate. |
 | Provident-Editable | `Provident-Editable` | EXISTING | Extension: parses HTML back into a Provident graph, primarily for `contentEditable` elements. |
 | Provident-Electron | `Provident-Electron` | EXISTING | Foundation template for Electron apps using a Provident UI. Base for all below apps. |
+| Provident-Node | `Provident-Node` | EXISTING | Node-only web host runtime for the Provident framework (`provident-webhost`); runs the foundation as a web-hosted process without Electron. |
 | Astrographer | `Astrographer` | IN DEVELOPMENT | Graphical RAG engine + document store/wiki app. Cross-links/share data embeds between documents. |
-| Incanter | `Incanter` | IN DEVELOPMENT | Prototype Graph RAG engine for Astrographer — likely not the final version. |
+| Gnosis | `Gnosis` | IN DEVELOPMENT | Production graph/vector engine; owns the document store, knowledge graph, fact/citation tracking, consistency enforcement and the RAG/agent-memory retrieval stack. Replaces Incanter. |
+| Incanter | `Incanter` | ARCHIVED | Prototype Graph RAG engine for Astrographer — superseded by Gnosis (decision GNOSIS-ENGINE, 2026-09-08); spec archived, not deleted. |
 | Solomon Protocol | `Solomon-Protocol` | IN DEVELOPMENT | Decentralized peer network building + search algorithm; links/searches across Zodiac, Astral, Astrographer instances. |
+| Astral | `Astral` | IN DEVELOPMENT | Locally-runnable webhost for internal network use. Receives page/app pushes. |
+| Augur | `Augur` | IN DEVELOPMENT | Lightweight, configurable event broker; event backbone + translation layer for outside services. |
+| Emerald | `Emerald` | IN DEVELOPMENT | Web development app for building pages/apps in the Provident framework. |
+| Firmament | `Firmament` | IN DEVELOPMENT | Backend/remote tool; secure bridge to local instances (Astral, Astrographer). |
+| Zodiac | `Zodiac` | IN DEVELOPMENT | Backend/remote companion to Astrographer; graphical RAG engine + web crawlers. |
+| Runestone | `Runestone` | IN DEVELOPMENT | Studio application for creating, configuring, running, and monitoring agent ecosystems — general-purpose and with optional tooling for the Auspicion Suite. |
 | Provident-DSL | — | PLANNED | Package extension of Provident-SSR adding DSL support for handler guardrailing. |
 | Provident-Cordis | — | PLANNED | Extension making the framework compliant with the Cordis meta-framework spec (idempotency, modifiability). |
-| Astral | — | PLANNED | Locally-runnable webhost for internal network use. Receives page/app pushes. |
-| Augur | — | PLANNED | Lightweight, configurable event broker; event backbone + translation layer for outside services. |
-| Emerald | — | PLANNED | Web development app for building pages/apps in the Provident framework. |
-| Firmament | — | PLANNED | Backend/remote tool; secure bridge to local instances (Astral, Astrographer). |
-| Zodiac | — | PLANNED | Backend/remote companion to Astrographer; graphical RAG engine + web crawlers. |
 | Alchemist | — | PLANNED | Searchable repository backend for Provident-Cordis plugins; used in other apps and Astral-hosted web apps. |
 | Mystery | — | PLANNED | Message board application that crosslinks information references from other apps by post topic. |
 | Horoscope | — | PLANNED | Configurable dashboard app collating information from other apps and services for central management. |
@@ -67,7 +70,7 @@ Solomon peer search; `HTTP` = HTTP/REST + SSE API (e.g. the Incanter engine);
 | --- | --- | --- | --- | --- | --- |
 | 1 | Zodiac → Astrographer | data | `MCP` / `AUGUR` | PLANNED | Zodiac answers Astrographer queries with pre-graphed, vector-embedded data crawled from the web (dependency packages, non-local info). Enriches Astrographer's RAG with external, current data. |
 | 2 | Astrographer → Astral | data | `GRAPH` | PLANNED | Astrographer pushes documentation as Provident graphs to Astral for automatic wiki hosting and publishing. |
-| 3 | Astral → Firmament | data | `BRIDGE` | PLANNED | Astral connects to a Firmament remote to gain a static web address linking to the running local host. |
+| 3 | Astral → Firmament | data | `BRIDGE` | IN DEV | Astral connects to a Firmament remote to gain a static web address linking to the running local host. |
 | 4 | Emerald → Astral | data | `GRAPH` / `MCP` | PLANNED | Emerald connects to an existing Astral instance to export new pages or manage existing ones. |
 | 5 | Augur → (all tools) | event | `AUGUR` | PLANNED | Event backbone: automatic event propagation across the suite; translation layer for outside services to provide/receive events. |
 | 6 | (all tools) → Augur | event | `AUGUR` | PLANNED | Every tool publishes/receives events through Augur for coordination. |
@@ -78,11 +81,11 @@ Solomon peer search; `HTTP` = HTTP/REST + SSE API (e.g. the Incanter engine);
 | 11 | Provident-Cordis → Provident-SSR | framework | `FRAMEWORK` | PLANNED | Makes the framework Cordis-meta-framework compliant (idempotency, modifiability). |
 | 12 | Provident-Editable ↔ Provident-SSR | data | `GRAPH` | EXISTING | Editable parses HTML back into a Provident graph (SSR's native form); SSR renders graphs to HTML/markdown. Round-trip. |
 | 13 | Provident-Electron → (all apps) | framework | `FRAMEWORK` | EXISTING | Foundation template; all below apps use it as base. |
-| 14 | Incanter → Astrographer | data | `HTTP` | IN DEV | Prototype Rust Graph-RAG engine (spring-tension chunking) consumed by Astrographer over its HTTP/REST + SSE API; likely superseded by a final engine. |
+| 14 | Gnosis → Astrographer | data | `HTTP` / `IPC` | PLANNED | The production graph/vector engine (faster/multithread-capable language) consumed by Astrographer over the `RagStore` + query/stream/engine-status API. **Supersedes Incanter (edge #14, ARCHIVED 2026-09-08 as a prototype lexical system — decision GNOSIS-ENGINE).** Canonical contract: `docs/specs/gnosis.md`. |
 | 15 | Astrographer → Emerald | data | `GRAPH` / `MCP` | PLANNED | Astrographer documentation graphs are editable/built on in Emerald. |
 | 16 | Emerald → (Auspicion apps) | data | `GRAPH` / `MCP` | PLANNED | Emerald customizes/builds plugins for an existing Auspicion app, including itself (requires Cordis first). |
-| 17 | Firmament → Astral | data | `BRIDGE` | PLANNED | Secure bridge to local Astral instance. |
-| 18 | Firmament → Astrographer | data | `BRIDGE` | PLANNED | Secure bridge to local Astrographer instance. |
+| 17 | Firmament → Astral | data | `BRIDGE` | IN DEV | Secure bridge to local Astral instance. |
+| 18 | Firmament → Astrographer | data | `BRIDGE` | IN DEV | Secure bridge to local Astrographer instance. |
 | 19 | Outside service ↔ Augur | event | `AUGUR` | PLANNED | Augur's translation layer: outside services (e.g. an existing Kafka-based system) provide and receive suite-native events without adopting suite formats. |
 | 20 | Augur ↔ Solomon | event | `AUGUR` / `SOLOMON` | PLANNED | The boundary between event transport (Augur) and cross-instance discovery (Solomon). **RESOLVED (2026-08-31):** Augur is local event transport; Solomon is remote-facing discovery; independent, with Augur as a possible interface point (decision AUGUR-SOLOMON-BOUNDARY). |
 | 21 | Emerald → Astrographer | data | `GRAPH` / `MCP` | PLANNED | Emerald edits/builds on Astrographer documentation graphs (reverse of #15). |
@@ -106,6 +109,7 @@ Solomon peer search; `HTTP` = HTTP/REST + SSE API (e.g. the Incanter engine);
 | 39 | Familiar → Mystery | data | `MCP` / `AUGUR` | DEFERRED | Familiar drafts/reads message-board posts for communication tasks. **DEFERRED** until `docs/specs/mystery.md` exists (decision FAMILIAR-DEFERRED-EDGES). |
 | 40 | Firmament → Familiar | data | `BRIDGE` | DEFERRED | Firmament bridges to a local Familiar instance for remote access. **DEFERRED** (consistent with ASTRAL-MVP-DEPLOYMENT; also a remote-access-to-execution security surface). |
 | 41 | Familiar → Alchemist | data | `MCP` / `HTTP` | DROPPED | Familiar manages Cordis plugins. **DROPPED** — a fifth domain not authorized by the four-domain scope, gated on Provident-Cordis (decision FAMILIAR-DEFERRED-EDGES). |
+| 42 | Familiar → Astrographer (memory store) | data | `MCP` / `AUGUR` | PLANNED | Familiar can **OPTIONALLY** use Astrographer's document store (backed by **Gnosis**) as its memory store, in addition to the default local facts table. When enabled, Familiar's facts table maps to Gnosis's `fact` nodes, the profile summary to Gnosis's derived profile summary, the candidate-fact pipeline to Gnosis's candidate-fact + deterministic validation, and vector search over memory to Gnosis's RAG `vector` mode. **Opt-in** — the local memory store remains the default (decision FAMILIAR-MEMORY-STORE-INTEGRATION; supersedes the MUST-2 "not delegated" clause). |
 
 ### 3.3 Required coverage (from the brief)
 
@@ -210,7 +214,7 @@ that is deliberately not MCP-exposed.
 
 | Integration | GUI surface | MCP surface | Carve-out |
 | --- | --- | --- | --- |
-| Zodiac→Astrographer | Query builder, crawl triggers, result review | Query/crawl MCP tools | Crawler auth config (GUI-only) |
+| Zodiac→Astrographer | Query builder, crawl triggers, result review | Query/crawl MCP tools (present-and-refused when the AI level denies: `AiLevelDenied`) | Crawler auth config (GUI-only); **AI tooling config** — the level, `approvalRequired`, `tierCeiling`, the tier→model mapping, the per-tool override and the audit view (operator-only, `UDG-L17`; 2026-12-29) |
 | Astrographer→Astral | Publish/push UI, wiki page management | Publish MCP tool | — |
 | Astral→Firmament | Bridge status, static-address management | Bridge status MCP tool | Bridge credentials (GUI-only) |
 | Emerald→Astral | Page export/manage UI | Export/manage MCP tools | — |
@@ -229,6 +233,10 @@ This is out of scope for a standalone D4 check on the substrate itself.
 **Rule:** any integration feature that is not a security-configuration feature
 MUST be reachable through both surfaces. A feature reachable only through the
 GUI, or only through MCP, is a D4 violation and a review finding.
+
+**AI-tooling parity note (from `UNIFIED-DESIGN-GUIDE-001`, 2026-12-28).** The rule above is qualified for AI features by `docs/specs/unified-design-guide.md` §4.2.7 and the amended `D4-CARVEOUT-SCOPE`: an app's **AI capability level** (`ai-disabled < non-generative-only < support-only < full`), its `approvalRequired` flag, the tier ceiling, the tier→model mapping and the operator audit view are **GUI-only** (not settable — and not readable — over MCP); the **review decision** (approve / revise / reject) is GUI-only while the review **state** is MCP-readable per `reviewId`; model-provider credentials and endpoints are GUI-only. Because of that, at `ai-disabled` no AI-backed tool is reachable on either surface, and at `non-generative-only` no **generative** AI-backed tool is reachable while embedding/decision tooling stays reachable on both — a **narrowing of D4 for AI features only** and never for the rest: every non-AI feature remains reachable through both surfaces. A tool below its `minLevel` refuses **`AiLevelDenied`** identically on both surfaces (present-and-refused, never delisted from `tools/list`). Per-integration expectations in the table above are unchanged otherwise.
+
+**Shared-module note (from `MODEL-CATALOG-001`, 2026-12-28).** This matrix is **per app**; **a module is not an app**. `@auspicion/provident-model-catalog` (PROPOSED — a generic Provident module, provisioned at build time into a consuming app's `modulesDir`) therefore has **no row above**, and is neither AMEND, EXEMPT nor DEFERRED: it is a dependency the apps that choose to read **MAY** adopt. **The D4 carve-out scope is not re-enumerated here — cite `D4-CARVEOUT-SCOPE` as amended and `docs/specs/unified-design-guide.md` §4.2.8 (`UDG-L17`)**, which now carries the catalog bundle, the credential alias map, each alias's seal state, the vault store configuration and the per-tool default override **in** the carve-out and the catalog's allowed content **out** of it (MCP-readable read-only, never MCP-settable). The parity rule above is qualified for AI features by the AI-tooling parity note (unchanged); the catalog adds no new parity exception. A missing or disabled catalog **degrades** to `ModelTierUnavailable` and is never a boot failure (`UDG-L18`), so no app is required to adopt it — **Runestone is the first consumer**, Emerald second. Parity expectations in the table above are unchanged.
 
 ## 6. Event/data flow examples
 

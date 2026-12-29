@@ -1,0 +1,149 @@
+{
+  "reportId": "06-suite-application",
+  "title": "Property-Based Testing & Bombadil — Suite Application Map",
+  "date": "2026-09-09",
+  "focus": "F6",
+  "angle": "For each web/electron app in the Auspicion Suite, analyze how PBT + a Bombadil-style live-browser explorer (or the equivalent Playwright electron.launch + fast-check model-based harness per report 04) applies, respecting D1-D4 and the EXISTING vs PLANNED gating, with a per-tool recommendation tier (MUST/SHOULD/PARKED/DISCARD) from the suite's viewpoint.",
+  "summary": "PBT + a live-browser explorer is a suite-wide testing backbone, not a per-tool add-on. The suite's contracts already declare Bombadil's three property classes (Astrographer consistency invariant, Astral/Emerald state machines, Astrographer streaming RAG temporal) plus a cross-tool idempotency contract (provident-graph/1, decision GRAPH-PUSH-FORMAT) that is pure PBT gold. Two suite-wide properties thread through every tool: (1) the D4 MCP-GUI parity non-negotiable as a continuously-checkable invariant (run each non-security action through the live GUI and the live MCP endpoint from the same reference state, assert agreement; assert the security carve-out negatively); (2) a single idempotency suite over provident-graph/1 validated once for Astrographer push / Astral ingest / Emerald export (D3). Tooling stance: Bombadil itself is WATCH/PENDING (MIT, D1-compatible, D2 self-hostable, but beta with no Electron main-process bridge); the primary harness is Playwright electron.launch + fast-check model-based. PLANNED tools bake the harness in; the EXISTING Provident-Electron base is retrofitted once so every inheriting app inherits it.",
+  "recommendationTier": "MUST for Provident-Electron (retrofit L1 base), Astrographer, Astral, Emerald; SHOULD for Horoscope, Mystery, Firmament; PARKED for Zodiac, Solomon, Augur (model-level / no live GUI), and Emerald plugin-customization (behind EMERALD-CORDIS-GATE); Bombadil WATCH/PENDING.",
+  "tools": [
+    {
+      "tool": "Provident-Electron",
+      "status": "EXISTING (Layer 1 base)",
+      "tier": "MUST",
+      "gating": "EXISTING -> retrofitted",
+      "propertySurfaces": "Shared live-browser PBT harness embed (Playwright electron.launch + fast-check, launchApp(seed) fixture, mainProcess.evaluate extractor); renderer invariants over Provident-SSR graph render (renderability, render determinism/idempotence, no orphan interactive state); D4 parity command set designed once and inherited.",
+      "d1": "Playwright (Apache-2.0), fast-check (MIT), Bombadil (MIT) all link cleanly under AGPL-3.0.",
+      "d2": "Self-hosted main+renderer+local store on one machine; offline deterministic seeds; no CI cloud required.",
+      "d3": "Shared provident-graph/1 idempotency property + D4 parity command set are the interconnection glue this base enables for all inheriting apps.",
+      "d4": "D4 parity harness (GUI vs MCP agreement) built here once, inherited by Astrographer/Astral/Emerald; security carve-out asserted as a negative invariant."
+    },
+    {
+      "tool": "Astrographer",
+      "status": "IN DEVELOPMENT (Electron shell + RAG/wiki)",
+      "tier": "MUST",
+      "gating": "IN DEVELOPMENT -> bake in NOW (earliest bake-in window)",
+      "propertySurfaces": "Consistency invariant (§4.2.3: fact canonical value single source of truth; every embed reflects canonical; every link resolves live non-stale); reference resolution FRESH/STALE/RESOLVED/BROKEN; delete integrity (§4.2.4 DocumentInUse); publish gate (§4.2.3 UnresolvedReference blocks publish); streaming RAG temporal properties (ragStream SSE settles to done/error within bounded window; engine state machine CONNECTED/CONNECTING/UNAVAILABLE/DISCONNECTED; multi-hop traversal termination: HopLimitExceeded/CycleDetected never hangs); D4 parity over GUI (§4.6) vs MCP (§4.5.1).",
+      "d1": "All permissive tooling.",
+      "d2": "Engine (Gnosis) + document store local; harness seeds local store; ragStream is local SSE; property 'document store + cross-link work with engine UNAVAILABLE' (engine optional, D2).",
+      "d3": "provident-graph/1 push-idempotency property (§4.4.2) is the Astrographer->Astral handoff glue; D4 parity command set is interconnection test.",
+      "d4": "D4 parity harness over wiki/publish/push actions; GUI-only security carve-out (engine/push creds, TLS, Firmament auth §4.5.4) asserted negatively."
+    },
+    {
+      "tool": "Astral",
+      "status": "PLANNED (webhost serving PUBLISHED units)",
+      "tier": "MUST",
+      "gating": "PLANNED -> bake in at first implementation",
+      "propertySurfaces": "Serving invariant (unit served at GET /<slug> iff PUBLISHED, else 404); hosted-unit state machine (DRAFT/PUBLISHED/UNPUBLISHED/DELETED, valid transitions §4.3); slug uniqueness; push idempotency contract (re-push same unitId+contentHash no-op; different hash updates; stale timestamp rejected); content-hash integrity (stored hash == sha256 of canonical graph); schema rejection (SchemaMismatch §6.1); page rendering invariant (served HTML is Provident-SSR render of stored graph); D4 parity of management surface vs astral_* MCP (§4.5).",
+      "d1": "All permissive tooling.",
+      "d2": "Webhost runs local-first with no Firmament dependency (§4.1); harness runs webhost + Playwright against localhost offline.",
+      "d3": "Idempotency suite is the ingest side of the interconnection contract; the purest PBT target in the suite.",
+      "d4": "Management surface parity-tested against MCP; bridge config/creds/mTLS/mirroring keys GUI-only (§4.5, §6.7) asserted negatively."
+    },
+    {
+      "tool": "Emerald",
+      "status": "PLANNED (web-dev app / design studio)",
+      "tier": "MUST",
+      "gating": "PLANNED -> bake in; plugin-customization portion PARKED behind EMERALD-CORDIS-GATE",
+      "propertySurfaces": "Clearest 'property-based designing' home: project state machine (DRAFT/EXPORTED/ARCHIVED, valid transitions §4.1); graph-push idempotency (§4.2 export); preview rendering invariants (Provident-SSR preview local-first, preview-export agreement = 'what you preview is what you export'); design-workflow property capture; Cordis gate negative invariant (no plugin op exposed while CLOSED, §4.3).",
+      "d1": "All permissive tooling.",
+      "d2": "Preview + harness fully local (no Astral/Astrographer needed to author, §4.1).",
+      "d3": "Export idempotency + open/export edges to Astral/Astrographer (#4/#15/#21) are interconnection properties.",
+      "d4": "emerald_* MCP surface (§4.5) parity-tested against GUI; target credentials/TLS GUI-only (§4.5) asserted negatively; no plugin MCP while gate CLOSED."
+    },
+    {
+      "tool": "Horoscope",
+      "status": "PLANNED (configurable dashboard)",
+      "tier": "SHOULD",
+      "gating": "PLANNED -> bake in",
+      "propertySurfaces": "Data-source cache state machine + last-good caching invariant (widget never shows stale data as authoritative without a stale indicator); temporal refresh settle window; D4 parity of MCP dashboard queries vs rendered GUI.",
+      "d1": "Permissive.",
+      "d2": "Collates local data sources.",
+      "d3": "Dashboard collation via Augur/MCP.",
+      "d4": "Data-source creds GUI-only."
+    },
+    {
+      "tool": "Mystery",
+      "status": "PLANNED (message board)",
+      "tier": "SHOULD",
+      "gating": "PLANNED -> bake in",
+      "propertySurfaces": "Topic crosslink reference integrity (every cross-app reference resolves to a live target, mirroring Astrographer link/embed resolution); post/publish idempotency (no duplication); D4 parity of post/draft/read over GUI vs MCP.",
+      "d1": "Permissive.",
+      "d2": "Local-first board.",
+      "d3": "Cross-referencing across apps is the selling point (D3).",
+      "d4": "Parity with security carve-out."
+    },
+    {
+      "tool": "Firmament",
+      "status": "PLANNED (backend/remote bridge)",
+      "tier": "SHOULD",
+      "gating": "PLANNED -> bake in (model-level, no live browser)",
+      "propertySurfaces": "Two literal declared invariants: no-store invariant (§4.1.1, FS-6) and mirroring invariant (§4.3, FS-5) as model-level PBT properties; bridge state machine (DISCONNECTED/CONNECTING/CONNECTED/OFFLINE-CACHED/FAILED); offline-cache staleness marking.",
+      "d1": "Permissive.",
+      "d2": "Bridge is an optional additive tunnel preserving local-first.",
+      "d3": "Enables remote reach of local instances.",
+      "d4": "Bridge auth/mTLS/mirroring keys GUI-only, asserted negatively."
+    },
+    {
+      "tool": "Zodiac",
+      "status": "PLANNED (remote RAG companion)",
+      "tier": "PARKED",
+      "gating": "PLANNED -> capture invariants at design time; no live-browser surface",
+      "propertySurfaces": "Query-degrade invariant (when unreachable, query degrades to local-only results, not error; empty-result is a valid state); crawl/pre-graph idempotency (re-crawl/re-index is idempotent, no duplicate nodes).",
+      "d1": "Permissive.",
+      "d2": "Remote/additive, optional.",
+      "d3": "Feeds Astrographer RAG.",
+      "d4": "N/A (no GUI). Bombadil live-browser not applicable; model-level PBT when it reaches design."
+    },
+    {
+      "tool": "Solomon",
+      "status": "IN DEVELOPMENT (peer-network search)",
+      "tier": "PARKED",
+      "gating": "Capture model-level search determinism invariant at design time",
+      "propertySurfaces": "Search-result consistency/determinism invariant (same query + graph state yields the same result set); peer state machine. No live-browser surface.",
+      "d1": "Permissive.",
+      "d2": "Intranet-first (SOLOMON-TRUST-PHASING).",
+      "d3": "Cross-instance search.",
+      "d4": "N/A (no GUI)."
+    },
+    {
+      "tool": "Emerald plugin-customization",
+      "status": "PLANNED (gated)",
+      "tier": "PARKED",
+      "gating": "BLOCKED behind EMERALD-CORDIS-GATE; not buildable/testable/specified until Provident-Cordis lands (§7.4)",
+      "propertySurfaces": "Once gate OPENS: plugin idempotency/modifiability axioms are PBT-checkable (provident-cordis G1-G8); Cordis 'gate invariant' negative property while CLOSED.",
+      "d1": "Permissive.",
+      "d2": "Local plugin registry eventually (Alchemist).",
+      "d3": "Plugin interop.",
+      "d4": "No plugin MCP while gate CLOSED."
+    }
+  ],
+  "suiteWideProperties": [
+    "D4 parity invariant: every non-security action via live GUI and live MCP from same reference state yields identical state + error set; security carve-out asserted as a negative invariant (all GUI-bearing tools).",
+    "provident-graph/1 idempotency: (unitId, revision, contentHash) no-op-on-repeat / update-on-new-hash / reject-on-stale / integrity-of-stored-hash, validated once for Astrographer push (§4.4.2), Astral ingest (§4.2), Emerald export (§4.2) and inherited by any future producer (D3 / FAMILIAR-F5-ROUTING)."
+  ],
+  "sequencing": [
+    "NOW: retrofit the shared Playwright electron.launch + fast-check harness into Provident-Electron (L1 base) and bake into Astrographer (IN DEV); land the D4 parity command set.",
+    "At Astral/Emerald first implementation: ship the provident-graph/1 idempotency + slug-uniqueness/serving invariants (Astral) and project state machine + preview/export agreement (Emerald) as part of definition-of-done.",
+    "Next: Horoscope / Mystery / Firmament model/state + parity properties.",
+    "At design milestones: Zodiac / Solomon / Augur / Gnosis model-level invariants.",
+    "Park Bombadil as WATCH/PENDING pending maturity (shrinking, custom actions, setup/cleanup hooks, Electron main-process bridge); harness architecture already implements Bombadil's loop, so later adoption is a mechanical swap."
+  ],
+  "toolingStance": {
+    "bombadil": "WATCH/PENDING. MIT (D1), self-hostable live browser (D2), but beta with no login/setup hooks and no first-class Electron main-process bridge in its public API.",
+    "primary": "Playwright electron.launch + fast-check model-based (self-hosted D2; Apache-2.0/MIT D1); mainProcess.evaluate extractor; mockElectronMainProcessArguments for headless/CI.",
+    "secondary": "WebdriverIO electron-service; Loki over Percy for visual regression (Percy cloud SaaS conflicts with D2)."
+  },
+  "keyFindings": [
+    "The suite's contracts already declare Bombadil's three property classes: Astrographer consistency invariant (§4.2.3) and Firmament no-store/mirroring invariants (invariants); Astral DRAFT/PUBLISHED/UNPUBLISHED/DELETED and Emerald DRAFT/EXPORTED/ARCHIVED (state machines); Astrographer streaming ragStream + engine states (temporal).",
+    "The D4 MCP-GUI parity non-negotiable translates into a continuously-checkable property: the 'model once, drive live GUI and live MCP, assert agreement' pattern (report 04/05) — the single highest-value application of the live-browser harness for this suite.",
+    "The provident-graph/1 idempotency contract (decision GRAPH-PUSH-FORMAT) is shared across Astrographer push / Astral ingest / Emerald export, so ONE property suite validates all three producers/consumers (D3 interconnection value).",
+    "Provident-Electron is EXISTING (retrofit) but is the Layer-1 base inherited by every below app, making the one-time harness retrofit the highest-leverage action in the suite.",
+    "Astrographer is IN DEVELOPMENT — the earliest bake-in window of the MUST set; its publish gate + reference resolution are directly expressible as publish-safety invariants.",
+    "Astral is the purest PBT target (self-contained unit state machine + idempotent ingestion, no auth core complexity) and is PLANNED so the suite is cost-free.",
+    "Emerald is the clearest home of 'property-based designing' — project state machine + preview/export agreement ('what you preview is what you export') + Cordis gate negative invariant.",
+    "Security surfaces (D4 carve-out per tool: engine/push creds, bridge auth/mTLS/mirroring keys, target creds/TLS) are asserted as negative invariants (no MCP tool exists); Firmament's no-store and mirroring invariants are literal PBT invariants.",
+    "Bombadil itself remains WATCH/PENDING (beta; no Electron main-process bridge, no login/setup hooks); Playwright electron.launch + fast-check is the primary suite harness and implements Bombadil's loop, so later Bombadil adoption is a mechanical swap."
+  ],
+  "limitations": "Report covers F6 only (per-tool suite-application map), synthesizing the already-pinned contracts (docs/specs/*.md) and the 00-05 companions; it does not re-derive Bombadil API (report 00/02) or Electron/design landscape (report 04/05). Recommendation tiers are directional priorities, not specs or decisions; a per-tool adoption still requires its own proposal->review->spec passage. Tooling maturity (Bombadil beta) may evolve. Zodiac/Solomon/Augur/Gnosis items are PARKED/WATCH, not committed. This repo holds no tool source; tool-change leads map to docs/defects.md + docs/HANDOFF.md, never patched here."
+}

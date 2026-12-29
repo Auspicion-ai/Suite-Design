@@ -267,9 +267,15 @@ DRAFT→PUBLISHED, DRAFT→DELETED, PUBLISHED→UNPUBLISHED, PUBLISHED→DELETED
 UNPUBLISHED→PUBLISHED, UNPUBLISHED→DELETED. Any other transition (e.g.
 PUBLISHED→DRAFT) is invalid and rejected (§7.6). (baseline §4.3)
 
-**Slug uniqueness.** No two non-DELETED units may share a slug. A publish or
-metadata update that would create a duplicate slug is rejected (§7.5).
-(baseline §4.3)
+**Slug uniqueness (served/published surface).** Slug uniqueness is enforced
+exactly where a unit enters the served/published surface: a PUBLISHED unit's slug
+is always unique among all non-DELETED units, and a publish (including a push
+that creates a unit in PUBLISHED state), a metadata slug update, or a
+push-supplied slug change that would give a non-DELETED unit a slug already held
+by another non-DELETED unit is rejected (§7.9). A DRAFT unit may hold a slug that
+duplicates another non-DELETED unit's slug (it is never served), but such a DRAFT
+may not be promoted to PUBLISHED nor renamed onto that occupied slug.
+(baseline §4.3, scoped per §7.9 and `P-IM-004`)
 
 ### 5.4 Serving
 
@@ -378,6 +384,58 @@ with a "not available via MCP" error (§7.8).
 **Parity rule.** Every non-security feature in §5.1–§5.8 has a GUI form and an
 MCP form. A feature reachable through only one surface is a D4 violation and a
 review finding (`docs/integration-matrix.md` §5). (baseline §4.5)
+
+### 5.10 Property register
+
+This subsection is a **NEW enumerable property register** (decision D-GP-PBT-1),
+appended to the §5 behavior block. It enumerates properties the implementation
+must always hold, kept **disjoint from** the F- fail-states in §7 (7.1–7.14) and
+from the §6 integration contract. Each row is a typed property: **IM** =
+invariant, **SM** = legal state-machine transition, **TP** = deterministic
+within-window temporal. Rows marked `deterministic-checkable` are run by the PBT
+generator layer; rows marked `intent/parked` are cataloged intent only and are
+**not** generated against. Every provenance reference resolves to a numbered
+§5.x / §7.x subsection above; none points outside this document.
+
+> **Re-derivation note (2026-09-09):** Row `P-IM-004` below was **re-derived**
+> through the guarded over-strong valve (decision D-GP-PBT-4). Its original
+> always-true prose ("no two non-DELETED units share a slug") was **over-strong**
+> relative to the operative contract: §7.9 scopes slug-uniqueness enforcement to
+> publish / metadata-slug-change, and the implemented store
+> (`src/domain/store.ts`) permits **DRAFT** units to hold a duplicate slug (a
+> DRAFT-create performs no slug-availability check). The row is re-scoped to the
+> served/published-surface invariant (see row text) and §5.3's absolute sentence
+> was reconciled to match §7.9, resolving the §5.3-vs-§7.9 tension. No other row
+> is changed; `P-IM-004` remains `deterministic-checkable`.
+>
+> **Re-derivation note (2026-09-09):** Row `P-IM-005` below was **re-derived**
+> through the guarded over-strong valve (decision D-GP-PBT-4) in the same
+> audit pass. Its original always-true prose ("a request for a DRAFT,
+> UNPUBLISHED, or DELETED unit's slug — or an absent slug — returns a
+> page-not-found response") was **over-strong** relative to the operative
+> contract: per the re-derived `P-IM-004`, a DRAFT unit may hold a slug that
+> duplicates a PUBLISHED unit's slug, and the implemented store's `serve()`
+> (`src/domain/store.ts`) returns the PUBLISHED holder's content for that
+> shared slug — so a slug can *be* a DRAFT unit's slug *and* still return
+> content, literally violating the unconditional DRAFT-slug-404 clause. The
+> row is re-scoped to the served-surface invariant — a slug returns content
+> **if and only if a PUBLISHED unit holds it**, and 404 only for a slug whose
+> **only** holders are non-PUBLISHED or for an absent slug — exactly matching
+> §§5.4 and 7.7 and reconciling with `P-IM-004`'s DRAFT-coexistence allowance.
+> This is a genuine spec-writer re-derivation (preserving M4), not a
+> unilateral dismissal. No other row is changed; `P-IM-005` remains
+> `deterministic-checkable`.
+
+| Stable ID | Class | Always-true prose | Violation-attempt hint | Status |
+| --- | --- | --- | --- | --- |
+| `P-IM-001` | IM | Re-pushing an existing unit id with the same `contentHash` returns a no-op success (`outcome = 'noop'`): it does not change the stored unit's state, graph, `contentHash`, slug, title, or push timestamp, and may only advance the stored revision to a higher value (§5.2). | Push the same `unitId`+`contentHash` again with an equal revision and observe a changed state, graph, `contentHash`, slug, title, or `pushedAt`; or observe an `outcome` other than `noop`. | deterministic-checkable |
+| `P-IM-002` | IM | A hosted unit's stored revision is monotonically non-decreasing over every accepted operation: an accepted push whose revision is ≤ the stored revision either leaves it unchanged (same `contentHash`) or is rejected (different `contentHash`), and no accepted push or management operation ever lowers it (§5.2, §7.3). | A sequence of accepted pushes/operations after which a unit's stored revision is lower than a previously observed value; or an accepted content-changing push with a revision ≤ the stored revision. | deterministic-checkable |
+| `P-IM-003` | IM | A hosted unit is in exactly one of the four states DRAFT, PUBLISHED, UNPUBLISHED, DELETED after every accepted operation (§5.1). | A unit observed in any state outside `{DRAFT, PUBLISHED, UNPUBLISHED, DELETED}`, or in more than one state concurrently (representation-level, type-enforced — parked, not generated). | intent/parked |
+| `P-IM-004` | IM | Slug uniqueness holds exactly on the served/published surface: no two distinct non-DELETED units are ever in PUBLISHED state under the same slug after any sequence of accepted pushes, publishes, or metadata updates; and a unit may not enter PUBLISHED state (via push-create with `state = 'PUBLISHED'` or via `publish()`), nor take a new slug (via a push-supplied slug change or `updateMetadata`), when that slug is already held by another non-DELETED unit — such an operation is rejected with `DuplicateSlugError`. A DRAFT unit may temporarily hold a slug that duplicates another non-DELETED unit's slug (it is never served), but it may then neither be promoted nor renamed onto that occupied slug (§5.3, §7.9). | Create two DRAFT units on the same slug `'x'` (both DRAFT-creates are accepted; since each DRAFT holds `'x'`, publishing *either* one onto the shared slug is rejected with `DuplicateSlugError`, matching the store's `assertSlugAvailable` over all non-DELETED holders — the always-true prose requires no two non-DELETED units ever share a slug in PUBLISHED state); or assert that `publish()` / `updateMetadata`-rename of a DRAFT or UNPUBLISHED unit onto a slug held by any other non-DELETED unit throws `DuplicateSlugError`; or observe two distinct non-DELETED units both in PUBLISHED state under the same slug. | deterministic-checkable |
+| `P-IM-005` | IM | A slug is served content at `GET /<slug>` **if and only if a PUBLISHED unit holds that slug**, in which case that PUBLISHED unit's content is served; a slug whose **only** holders are DRAFT/UNPUBLISHED/DELETED units — or a slug held by no unit (absent) — returns a page-not-found response. A DRAFT unit that shares a slug with a PUBLISHED unit is never itself served on that slug (the PUBLISHED holder's content is served), consistent with a DRAFT never being served (§5.4, §7.7). | `serve()` a slug whose only holder is DRAFT/UNPUBLISHED/DELETED and get content instead of page-not-found; or serve an absent slug and not receive a 404; or assert that a DRAFT unit sharing a slug with a PUBLISHED unit is itself returned as served content. | deterministic-checkable |
+| `P-SM-001` | SM | Every state change performed by an accepted operation is exactly one of the six legal transitions DRAFT→PUBLISHED, DRAFT→DELETED, PUBLISHED→UNPUBLISHED, PUBLISHED→DELETED, UNPUBLISHED→PUBLISHED, UNPUBLISHED→DELETED; any other requested transition (e.g. PUBLISHED→DRAFT) is rejected without changing state (§5.3, §7.10). | Request an illegal transition such as PUBLISHED→DRAFT (or any pair not in the six) and observe the unit's state change instead of a rejection with no state change. | deterministic-checkable |
+| `P-SM-002` | SM | DELETED is terminal: a unit in DELETED state remains DELETED under every management operation (publish/unpublish/delete/update-metadata), each of which returns an error or a no-op rather than changing state, and a push targeting a DELETED unit id is rejected and never resurrects the unit (§5.1, §7.11). | Apply publish/unpublish/delete/update-metadata to a DELETED unit and observe its state leave DELETED; or push to a DELETED unit id and observe a resurrected/updated unit instead of a rejection. | deterministic-checkable |
+| `P-TP-001` | TP | For a push that changes content (different `contentHash`), a revision lower than or equal to the stored revision is rejected as stale and leaves the stored unit unchanged (§7.3); a content-changing push whose revision is strictly greater than the stored revision advances the stored authoritative revision to that higher value (§5.2). | Push a different-`contentHash` payload with revision ≤ stored and observe acceptance or a stored change; or push a content-changing payload with a higher revision and observe the stored revision not advance to the pushed value. | deterministic-checkable |
 
 ---
 
@@ -516,8 +574,10 @@ slug with no PUBLISHED unit (unit is DRAFT, UNPUBLISHED, DELETED, or absent)
 (baseline §6.7)
 
 ### 7.9 Duplicate slug
-**Condition:** a publish or metadata update would give a non-DELETED unit a slug
-already held by another non-DELETED unit (§5.3). (baseline §6.4)
+**Condition:** a publish (including a push that creates a unit in PUBLISHED
+state), a metadata slug update, or a push-supplied slug change would give a
+non-DELETED unit a slug already held by another non-DELETED unit (§5.3).
+(baseline §6.4)
 **Result:** operation rejected; no state change; error returned.
 
 ### 7.10 Invalid state transition
