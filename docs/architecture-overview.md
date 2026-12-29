@@ -336,8 +336,10 @@ bundle, imported and approved per app, the credential entered once per host.
 
 Shared Provident modules that any app may depend on live in the suite repo's **`Provident Modules/`**
 subfolder (not an adjacent project folder): each module in its own subfolder package, its suite
-contract in `docs/specs/`, and its registry row in §4. First occupant: `provident-model-catalog/`
-(cloned 2026-12-29, `git@github.com:Auspicion-ai/provident-model-catalog.git`; units `CAT-M1..M4` owed); future: `provident-hostconfig/` (F4, parked D18).
+contract in `docs/specs/`, and its registry row in §4. Occupants: `provident-model-catalog/`
+(cloned 2026-12-29, `git@github.com:Auspicion-ai/provident-model-catalog.git`; CAT-M1..M3 landed, M4 owed);
+`Medium/` (cloned 2026-12-29, `git@github.com:Auspicion-ai/Medium.git` — the **middleman interface**,
+i.e. the guide §4.7 presentation layer; no spec unit opened yet; `MEDIUM-MODULE`); future: `provident-hostconfig/` (F4, parked D18).
 `PROVIDENT-MODULES-HOME`; `Provident Modules/README.md`.
 
 ---

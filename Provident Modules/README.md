@@ -10,7 +10,8 @@ in `docs/architecture-overview.md` §4. It is **not** an adjacent tool project: 
 
 | Subfolder | Module | Status |
 | --- | --- | --- |
-| `provident-model-catalog/` | `@auspicion/provident-model-catalog` — the shared non-secret model/provider catalog (`MODEL-CATALOG-001`; units `CAT-M1..M4`) | **CAT-M1 + CAT-M2 landed 2026-12-29** (`main`; `src/{manifest,digest,alias,build,document}.ts`; `test/**` **222 green / 11 files**; `dist/` 20 files; `package.json` exports `.` + `./manifest|./digest|./alias|./build|./document`; AGPL-3.0-only) — **M3..M4 owed** |
+| `provident-model-catalog/` | `@auspicion/provident-model-catalog` — the shared non-secret model/provider catalog (`MODEL-CATALOG-001`; units `CAT-M1..M4`) | **CAT-M1 + CAT-M2 + CAT-M3 landed 2026-12-29** (`main`; `src/{manifest,digest,alias,build,document,approval,store}.ts`; `test/**` **367 green / 16 files**; `dist/` 28 files; `package.json` exports `.` + `./manifest|./digest|./alias|./build|./document` — no `./approval`/`./store` subpath yet, F-16; AGPL-3.0-only; the CAT-M3 files are untracked — the commit is owed) — **M4 owed** |
+| `Medium/` | the **middleman interface** — `@auspicion/medium`, the interpreter / presentation-layer agent interface module for the Provident foundation (guide §4.7 UDG-C8..C14; not the catalog's — the catalog covers model management and storage only) | **cloned 2026-12-29** (`git@github.com:Auspicion-ai/Medium.git`, `7932147` — LICENSE + README only; no spec unit opened yet) |
 | *(future)* `provident-hostconfig/` | the host-level shared catalog record (`F4 hostConfig`, parked `D18` / `MODEL-CATALOG-HOST-LEVEL-RECORD`) | parked |
 | *(future)* | any other suite-wide shared module | — |
 

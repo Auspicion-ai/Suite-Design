@@ -1592,6 +1592,14 @@ the `admin-*` family.
 
 ### 4.7 The middleman presentation layer (the standard UI that replaces the chat log)
 
+> **Clarification (2026-12-29, `MEDIUM-MODULE`):** this interface is the **`Medium` module** — a
+> suite-wide shared module in `Provident Modules/Medium/` (interpreter / presentation-layer agent
+> interface for the Provident foundation), **not** the model-catalog module. The catalog covers
+> model management and storage only (its document, store + import-approval machine, bus projection,
+> read alias and settings sections) and is a named reader of the middleman's `tierDefault: fast`.
+> **Register note:** `UDR-31..UDR-37` keep `per-app presentation unit` as their `home` until a
+> `MEDIUM-*` spec unit opens.
+
 The no-context-chatbox rules (§4.4) prohibit an unaddressed free-text landing prompt; this
 section names **what the user sees instead**. The C prefix covers the interaction/presentation
 layer.
@@ -1933,9 +1941,9 @@ or is dismissed here. **Two** dismissals (CPC-22; CMC-27 → GAP-39) plus **one 
   default-mapping clause of ACP-14 (UDR-14) and the shell clause of ACP-16
   (UDR-16), whose deterministic halves are checkable today, and UDR-54, whose
   foundation-grep half (`tier`/`model`/`llm`/`aiLevel`/`provider` → 0 in
-  `Provident-Electron/src` and `Provident-Node/src`) is checkable today. None of
-  these has an
-  owning test anywhere in the suite today; each names its owner repo/unit in the
+  `Provident-Electron/src` and `Provident-Node/src`) is checkable today. UDR-54's catalog-side clause ("the catalog module holds no credentials") IS exercised today by
+  `Provident Modules/provident-model-catalog/test/**`; the foundation grep half still awaits
+  `CAT-F-E1a`/`CAT-F-N1`. UDR-14 and UDR-16 have no owning test anywhere in the suite today (each each names its owner repo/unit in the
   `home` column and is checkable once the named per-app units land. **Every
   catalog-package row is `intent/parked` today with `home =
   @auspicion/provident-model-catalog`** (units `CAT-M1..M4`); the foundation rows
@@ -1959,7 +1967,7 @@ or is dismissed here. **Two** dismissals (CPC-22; CMC-27 → GAP-39) plus **one 
   Phase-3 mandatory-for-new-specs is itself deferred (`docs/pending.md` D11). The register
   is by choice here; **the gate-8 register↔spec↔test mapping check is vacuous until the
   per-app units land**, which is why every row carries a `home`.
-- **CAT-M1 + CAT-M2 landed (2026-12-29):** the ten catalog rows' **catalog-side halves** are exercised by `Provident Modules/provident-model-catalog/test/**` (**222 green**, 11 files, 20 `dist/` files, 22 pack paths; exports `.` + `./manifest|./digest|./alias|./build|./document`) — the digest binding, the alias field, the sweeps, the role refusal, the tier-default closure. **Not yet covered:** UDR-52/UDR-53's **host** halves and UDR-54's foundation grep await `CAT-F-E1a`/`CAT-F-N1`; the app/audit halves of UDR-39/44/58/64 await `CAT-A-R1a`/`CAT-A-E1`; the **status column stays `intent/parked`** until the commit to the repo of record and the remaining units (**CAT-M3..M4**) land (DR-19). The alias **grammar** shipped with `CAT-M1` (`src/alias.ts`); `CAT-M2` exercises it as a document field (DR-15).
+- **CAT-M1 + CAT-M2 + CAT-M3 landed (2026-12-29):** the **fourteen rows whose `home` names the package** (`test/**` cites fifteen register rows — those fourteen plus UDR-46's reason enum) have their **catalog-side halves** exercised by `Provident Modules/provident-model-catalog/test/**` (**367 green**, 16 files, 28 `dist/` files, 30 pack paths — **CAT-M3 landed**: `src/approval.ts` + `src/store.ts`, the store + the import-approval machine; exports `.` + `./manifest|./digest|./alias|./build|./document`; the CAT-M3 commit is owed — DR-11) — the digest binding, the alias field, the sweeps, the role refusal, the tier-default closure. **Not yet covered:** UDR-52/UDR-53's **host** halves and UDR-54's foundation grep await `CAT-F-E1a`/`CAT-F-N1`; the app/audit halves of UDR-39/44/58/64 await `CAT-A-R1a`/`CAT-A-E1`; the **status column stays `intent/parked`** until the repo of record's **CAT-M4** lands (CAT-M1 + CAT-M2 are committed at `7635fab`; CAT-M3 landed 2026-12-29) (DR-19). The alias **grammar** shipped with `CAT-M1` (`src/alias.ts`); `CAT-M2` exercises it as a document field (DR-15).
 - **No `FS-n` duplication.** Where a refusal is reused (`ConflictError`,
   `OversizeInput`, `ValidationError`, `NotAuthorized`, the foundation and
   `admin-*` names), the row cites the owning contract (§6.1) rather than
@@ -2080,7 +2088,7 @@ no-MCP-path record extension point, conditional) — see §1.3 for the table and
 §3.3 for the dependency graph.
 
 **Catalog deferred units (`MODEL-CATALOG-001`, review §5 unit table — re-prefixed
-`CAT-` per C-9 so §1.3 stays one table):** `CAT-M1..M4` (**CAT-M1 + CAT-M2 landed 2026-12-29**; `CAT-M3..M4` owed) (new repo
+`CAT-` per C-9 so §1.3 stays one table):** `CAT-M1..M4` (**CAT-M1 + CAT-M2 + CAT-M3 landed 2026-12-29**; `CAT-M4` owed) (new repo
 `@auspicion/provident-model-catalog` — package + per-host manifest emitters, schema
 + digest + alias grammar, store + approval machine, bus projection + settings
 sections), `CAT-F-E1a` / `CAT-F-E1b` (`../Provident-Electron`, **GAP-37** — the
