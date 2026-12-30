@@ -22,7 +22,7 @@ The count chain reconciled **312 → 333 → 355 (measured) → 367**; the "354"
 
 ## 5. Repo & tracker state
 
-The package: `src/approval.ts`, `src/store.ts`, the five test files, the F-13 citation edits, the `dist.test.ts`/`package.test.ts` MODULES→7 edits were **untracked** at review time → committed at `6041d11`. The suite: the Pass 59–64 edits + `Provident Modules/Medium/` untracked → the **`.gitignore` gained `Provident Modules/Medium/`** (DR-30 — a nested clone would otherwise embed as a gitlink), then committed at `80ab8a1`. Neither repo is pushed (the package ahead of `8929dac`, the suite ahead of `985a7d0`).
+The package: `src/approval.ts`, `src/store.ts`, the five test files, the F-13 citation edits, the `dist.test.ts`/`package.test.ts` MODULES→7 edits were **untracked** at review time → committed at `6041d11`. The suite: the Pass 59–64 edits + `Provident Modules/Medium/` untracked → the **`.gitignore` gained `Provident Modules/Medium/`** (DR-30 — a nested clone would otherwise embed as a gitlink), then committed at `9d62167`. Neither repo is pushed (the package ahead of `8929dac`, the suite ahead of `985a7d0`).
 
 ## 6. Gate status for CAT-M3
 
@@ -48,4 +48,4 @@ Gate 2 spec ✓ → four red→green rounds (**90 → 15 → 22 → 12 → 0**) 
 
 ## 8. Disposition
 
-**CAT-M3 CLOSED** (PASS-WITH-FIXES; DR-25..DR-37 fixed; re-verified 367/367, typecheck clean, build 28 files). Commits: the package `6041d11`; the suite `80ab8a1`. **Next unit: CAT-M4** — the bus projection `module:model-catalog.projection` (`quiet: true`), the read-only `publicTools` alias, the two host-shaped settings sections, the F-16 `./approval`/`./store` exports decision — **no middleman surface** (the `Medium` module owns that, `MEDIUM-MODULE`; its proposal/gate is unopened).
+**CAT-M3 CLOSED** (PASS-WITH-FIXES; DR-25..DR-37 fixed; re-verified 367/367, typecheck clean, build 28 files). Commits: the package `6041d11`; the suite `9d62167`. **Next unit: CAT-M4** — the bus projection `module:model-catalog.projection` (`quiet: true`), the read-only `publicTools` alias, the two host-shaped settings sections, the F-16 `./approval`/`./store` exports decision — **no middleman surface** (the `Medium` module owns that, `MEDIUM-MODULE`; its proposal/gate is unopened).
