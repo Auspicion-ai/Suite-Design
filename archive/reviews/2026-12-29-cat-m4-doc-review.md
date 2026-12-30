@@ -20,7 +20,7 @@ Rows CAT-M4 claims: UDR-38/39/42/44/47/48/49/50/51/54/64; candidates M-01/02/07/
 
 ## 5. Repo & tracker state
 
-The package (ahead of `8929dac`): the CAT-M4 tree (16 paths) → **committed `abde375`**. The suite: 6 modified files + the DR fixes → committed. `.gitignore` covers both `Provident Modules/provident-model-catalog/` and `Provident Modules/Medium/` (the Medium files verified ignored, untracked). Neither repo is pushed.
+The package (ahead of `8929dac`): the CAT-M4 tree (16 paths) → **committed `6b572f8`**. The suite: 6 modified files + the DR fixes → committed. `.gitignore` covers both `Provident Modules/provident-model-catalog/` and `Provident Modules/Medium/` (the Medium files verified ignored, untracked). Neither repo is pushed.
 
 ## 6. Gate status for CAT-M4
 
@@ -45,4 +45,4 @@ Gate 2 spec ✓ → the red→green chain **11 → 12 → 11 → 0** (427 tests 
 
 ## 8. Disposition
 
-**CAT-M4 CLOSED** (PASS-WITH-FIXES; DR-38..DR-49 fixed; the package committed `abde375`, the suite committed). **The catalog is complete: CAT-M1..M4 landed** (458 tests / 21 files / 40 `dist/` / 42 pack; three commits `7635fab`, `6041d11`, `abde375`). **Next:** the `Medium` module's proposal (pending S4 — the middleman interface; its AI-level floor is `support-only`, its `tierDefault: fast` from the catalog's `tierDefaults.fast`).
+**CAT-M4 CLOSED** (PASS-WITH-FIXES; DR-38..DR-49 fixed; the package committed `6b572f8`, the suite committed). **The catalog is complete: CAT-M1..M4 landed** (458 tests / 21 files / 40 `dist/` / 42 pack; three commits `1035cc8`, `4876eb5`, `6b572f8`). **Next:** the `Medium` module's proposal (pending S4 — the middleman interface; its AI-level floor is `support-only`, its `tierDefault: fast` from the catalog's `tierDefaults.fast`).
