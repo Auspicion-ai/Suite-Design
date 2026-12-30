@@ -3,7 +3,7 @@
 - **Document ID**: `MEDIUM-REVIEW-001` (the gate-1 record for `docs/specs/medium-proposal.md`)
 - **Component**: the `Medium` module — the bidirectional middleman (presentation-layer)
   interface, `Provident Modules/Medium/` (`MEDIUM-MODULE`).
-- **Status**: **GATE 1 RE-RUN under the D20–D24 rulings — PAUSED for the remaining 20 prerequisite answers + the go-ahead (2026-12-29).** §10 the rulings (verbatim) → §11 delta architecture review (PROCEED-WITH-RESHAPES) → §12 delta change analysis (PROCEED-WITH-RESHAPES): v1 re-cut to `MED-U1` + `MED-M1..M8` (≈680–980 tests), the guide edits 24 → **27**, the register 64 → **85**, the decision rows 1 → **4**. Errata F-1..F-6 (§11 preamble) are to be fixed inside `MED-U1`.
+- **Status**: **PAUSED for the remaining 12 prerequisite answers (MQ-1..5, 13, 17, 18 · CMQ-1..4) + the go-ahead (2026-12-29)** — the DMQ rulings are §13; the guide edits are now 28. §10 the rulings (verbatim) → §11 delta architecture review (PROCEED-WITH-RESHAPES) → §12 delta change analysis (PROCEED-WITH-RESHAPES): v1 re-cut to `MED-U1` + `MED-M1..M8` (≈680–980 tests), the guide edits 24 → **27**, the register 64 → **85**, the decision rows 1 → **4**. Errata F-1..F-6 (§11 preamble) are to be fixed inside `MED-U1`.
   validity (NOT VALID AS STATED) ∥ critique (REWORK) → architecture review
   (PROCEED-WITH-RESHAPES) → change analysis (PROCEED-WITH-RESHAPES). Verdict of the
   gate: **PROCEED-WITH-RESHAPES** — one prose unit (`MED-U1`) on the go-ahead, four
@@ -1249,3 +1249,142 @@ Retained unchanged: the family **is four** (UDG-L14 `:858-866`); a presented sum
 5. **The new listener / override / anticipation shape** — `approvalRequired` gates **artifact** changes only, never agent-internal workflow; the six directed execution-control duties are v1 and their D4 compliance is the **override presentation** (activity item + closed `presented → overridden|retracted|superseded` machine, overridable on both surfaces, `non-retractable` marked); **Horoscope** becomes a named listener via the hosting app's Augur re-publish under `<hosting-app>.medium.activity` (no free text, no new data-source kind — and no change to UDG-M6/UDR-13 since tiers are **cost**, not authority); **anticipation** becomes an orthogonal Medium-owned user setting with an operator default, gated only on `level ≥ support-only`, out of the carve-out and therefore **MCP-settable**, audited in **Medium's own record** (CMQ-2 reversed); **D22 and D24 stay parked** and **D23 defers to Runestone's custom agent loops**.
 
 *End of §12. Gate 1 closes on the user's answers + go-ahead. Nothing in this section is enacted.*
+---
+
+## 13. User rulings on DMQ-1..DMQ-8 (2026-12-29)
+
+The user answered the eight new questions §11.8 raised under the D20–D24 rulings.
+Recorded verbatim; the design delta each forces is listed under it. **Nothing here is
+a guide edit yet** — `MED-U1` (gate 2) lands it.
+
+### 13.1 DMQ-1 — anticipation's home: the secure window's module settings pane
+
+> Anticipation settings live in the secure window as a module settings pane
+
+**Pins:** the anticipation settings are **operator-origin**, on the **secure window**
+(the GUI-only operator settings surface, UDG-L8/L9), presented as a **Medium module
+settings pane** — i.e. the module's host-shaped settings section (Electron
+`capabilities.settings[]`, Node's `settings` capability, both hosts — the
+`provident-model-catalog` `settings.ts` precedent). It is **not** a user-facing pane
+item and **not** a field of the AI-level record.
+
+**Changes §11.3 S-5:** the "user setting with an operator default, MCP-settable"
+recommendation is **withdrawn**. Being GUI-only, the setting falls **inside the D4
+carve-out** → the closed carve-out list gains it: **UDG-L17 item 1 gains the Medium
+anticipation settings** (the §11.3 S-5 "item 1 gains nothing" is reversed; the dropped
+old item 7 returns, re-worded). **Guide edits: 27 → 28.**
+
+### 13.2 DMQ-2 — no MCP principal sets the anticipation settings
+
+> No (see above)
+
+**Pins:** the anticipation settings are **never MCP-readable and never MCP-settable**;
+no agent-origin call changes them (UDR-68 reverts to its §6.2 wording, re-homed to the
+secure-window settings section). Consistent with DMQ-1: the pane is on the secure
+window, which is GUI-only.
+
+### 13.3 DMQ-3 — per-activity toggles, prerequisite-locked
+
+> have separate toggles for each indicated activity (lock in ones that have disabled
+> prereqs)
+
+**Pins:** the ordered mode set of §11.3 S-5 (`off < draft < assist < auto`) is
+**withdrawn**. Anticipation is a **set of per-activity toggles** — one per activity
+Medium can perform on its own (the activity list is enumerated in the spec: e.g.
+drafting a clarifying question, answering an intercepted question, interjecting on a
+stall/loop, seeding a session, refreshing a session's context, proactive next-steps,
+drafting grounding, behaviour profiling). Each toggle names its **prerequisite**, and
+a toggle whose prerequisite is **disabled is locked** (shown, not enableable). Known
+locks at the gate-2 landing: **D24** (the model call — drafting, answer-research,
+grounding drafting), **D23** (loop/stall interjection), **D22** (profiling), an app's
+declared **Stage** page, and **GAP-33** (the context-menu append).
+
+**Changes MC-5/UDR-67** (a closed per-activity toggle set with prerequisite locks,
+each change audited, no toggle resurrects a dropped or stale item) and the **duty
+table** (MC-27/UDR-81 gains each activity's prerequisite + lock state).
+
+### 13.4 DMQ-4 — the override presentation's timing is set by the anticipation settings
+
+> Depending on anticipation settings
+
+**Pins:** the **override presentation** has **two arms** and the anticipation settings
+select which applies to an activity: **pre-emptive** (the act is presented and *held*
+before it lands) and **post-hoc** (the act lands and is presented for override —
+retract where the owner offers it, or re-issue). The activity item's state machine
+covers both: `held → released | overridden` (pre-emptive) and
+`presented → overridden | retracted | superseded` (post-hoc); terminal states never
+reusable; the `non-retractable` marker stays a property of the record.
+
+**Changes MC-32/UDR-84** and `MED-M8`'s scope (both arms).
+
+### 13.5 DMQ-5 — an MCP principal may perform an override
+
+> Yes
+
+**Pins:** the **override is MCP-exposed** (D4) — an override is not the
+approval-family review decision, which stays GUI-only under the re-worded carve-out
+item 2. The D4 sweep must prove an MCP override tool exists.
+
+### 13.6 DMQ-6 — the execution-ownership clause, as recommended
+
+> As recommended
+
+**Pins:** **no supersession** of `FAMILIAR-AGENT-EXECUTION-OWNERSHIP` — a **dated
+clause** against it: *execution ≠ execution control*; Horoscope owns performance,
+Medium is the user's directed control and owns no run. The deferred suite-wide
+agent-execution contract gains a named consumer and gates `MED-M5` (stop/run-control).
+
+### 13.7 DMQ-7 — the all-stop rule, with the idle report
+
+> Yes. Medium will report on the cleanup state and then idle (since it has nothing to
+> report on)
+
+**Pins MC-23/UDR-77:** an all-stop leaves no AI-bearing component able to act *on an
+agent's behalf*, and **does not stop Medium**; Medium **reports the cleanup state and
+then idles** (it has nothing left to report on), and never interjects afterwards. The
+idle state is itself a presentation state (the summary/activity items read "nothing
+to report").
+
+### 13.8 DMQ-8 — the Horoscope activity leg, as recommended
+
+> As recommended
+
+**Pins MC-36/UDR-85:** the **hosting app** re-publishes Medium's activity on **Augur**
+under **`<hosting-app>.medium.activity`**; the payload carries IDs, duty, state,
+counters and timestamps only — **no free text**, nothing C8-protected; Horoscope
+consumes it as an existing `augur` data source (`horoscope.md` §4.4) — no new
+data-source kind; the module bus is never an inter-app transport (UDR-19).
+
+### 13.9 What this changes in §11/§12
+
+| Item | Change |
+| --- | --- |
+| Guide edits | **27 → 28** — UDG-L17 item 1 gains the Medium anticipation settings (the DMQ-1/2 carve-out entry); the rest of §12.2 stands |
+| S-5 (anticipation) | **rewritten**: operator-origin, secure-window module settings pane, GUI-only, never MCP; **per-activity toggles with prerequisite locks** (not an ordered mode) |
+| MC-5/UDR-67 | re-worded to the toggle set + locks |
+| MC-32/UDR-84 (override) | re-worded: **two arms** (pre-emptive hold / post-hoc), selected by the anticipation settings |
+| MC-35 (anticipation orthogonality) | re-worded: still **orthogonal to the AI-level record**, but now an operator secure-window settings pane (not MCP-settable) |
+| MC-23/UDR-77 (all-stop) | re-worded: report the cleanup state, then idle |
+| `MED-M4` / `MED-M8` scope | carry the settings pane (toggles + locks) and the two-arm override |
+| **CMQ-2 re-opened a third time** | the audit home: now that anticipation is an operator setting, the recommended answer flips back to **the §4.2.3 ring (a fourth new record type)** — **to confirm** (§14.1) |
+| Register | `UDR-65..UDR-85` and `ACP-38..ACP-58` stand; the 15 amendments and 8 dismissals stand except the anticipation wording |
+
+---
+
+## 14. The 12 answers still owed before the go-ahead (2026-12-29)
+
+`MQ-1, 2, 3, 4, 5, 13, 17, 18` · `CMQ-1, 2, 3, 4` — the recommendations stand as given in
+§8.1 / §11.8 except **CMQ-2**, which is re-posed in §14.1.
+
+### 14.1 CMQ-2, re-posed
+
+> **The audit home of the anticipation settings (now an operator setting in the secure
+> window).** §11.3 S-5 answered "Medium's own bounded record" when anticipation was a
+> user setting orthogonal to the AI settings. DMQ-1/DMQ-2 make it an **operator**
+> setting on the GUI-only secure window, so the §4.2.3 ring (UDG-L13, *the* operator
+> settings audit) becomes the natural home again — at the cost of amending UDG-L13's
+> "the ring gains **exactly one more** record type" to admit a fourth (the override is
+> the third). **Recommended: the §4.2.3 ring, a fourth record type** (amending UDG-L13);
+> the alternative is Medium's own bounded record, which keeps UDG-L13 untouched but
+> puts an operator-settings change outside the operator audit view.
+
