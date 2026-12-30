@@ -3,7 +3,7 @@
 - **Document ID**: `MEDIUM-REVIEW-001` (the gate-1 record for `docs/specs/medium-proposal.md`)
 - **Component**: the `Medium` module — the bidirectional middleman (presentation-layer)
   interface, `Provident Modules/Medium/` (`MEDIUM-MODULE`).
-- **Status**: **GATE 1 COMPLETE — PAUSED for the user's go-ahead (2026-12-29).**
+- **Status**: **GATE 1 RE-RUN under the D20–D24 rulings — PAUSED for the remaining 20 prerequisite answers + the go-ahead (2026-12-29).** §10 the rulings (verbatim) → §11 delta architecture review (PROCEED-WITH-RESHAPES) → §12 delta change analysis (PROCEED-WITH-RESHAPES): v1 re-cut to `MED-U1` + `MED-M1..M8` (≈680–980 tests), the guide edits 24 → **27**, the register 64 → **85**, the decision rows 1 → **4**. Errata F-1..F-6 (§11 preamble) are to be fixed inside `MED-U1`.
   validity (NOT VALID AS STATED) ∥ critique (REWORK) → architecture review
   (PROCEED-WITH-RESHAPES) → change analysis (PROCEED-WITH-RESHAPES). Verdict of the
   gate: **PROCEED-WITH-RESHAPES** — one prose unit (`MED-U1`) on the go-ahead, four
@@ -35,7 +35,7 @@ landed a file.
 | 1b | critique | **REWORK** | 2026-12-29 |
 | 2 | architecture review | **PROCEED-WITH-RESHAPES** — the `MEDIUM-001` shape: **a family split four ways**; v1 = the guide §4.7 model-and-store cut (1 prose unit + 4 code units, **no model call, no surface**) | 2026-12-29 |
 | 3 | change analysis | **PROCEED-WITH-RESHAPES** — the gate-1 terminal verdict; the go-ahead authorizes **one prose unit (`MED-U1`)**, not code; register 64 → 83 rows; ≈350–490 tests over 4 code units | 2026-12-29 |
-| — | user go-ahead | **NOT GIVEN — the gate pauses here** (16 prerequisite answers: §8.1) | — |
+| — | user go-ahead | **NOT GIVEN** — the user ruled D20–D24 (§10); the gate re-opens for a delta pass over §9's remaining prerequisites | — |
 
 **Headline:** the module's identity, its home, its catalog-read clause and its
 inherited §4.7 contract are consistent with the ACTIVE records and re-litigate
@@ -765,3 +765,487 @@ any code unit, test, per-app amendment or host-corpus change; and the duty table
 **Next:** the user's answers + go-ahead → **gate 2** (`MED-U1`: `docs/specs/medium.md`
 + the guide amendments + `MEDIUM-001` + the trackers) → the read-only reviewer loop
 to EMPTY → `MED-M1..M4` (TDD).
+
+---
+
+## 10. User rulings on the parked decisions D20–D24 (2026-12-29) — the gate re-opens for a delta pass
+
+The user ruled the five parked decisions of §6.8/§7.6. The rulings **change the gate-1
+shape** (D20 restores the agent-facing set to Medium's purpose; D21 re-homes the
+anticipation setting; D23 corrects a finding's rationale). Recorded verbatim; the
+delta they force is listed under each. **Nothing here is a guide edit yet** — the
+delta pass must re-cut §6/§7 and the amendment set before the go-ahead.
+
+### 10.1 D20 — the agent-facing channel is Medium's point (ruling verbatim)
+
+> Approval-Required only blocks changes to artifacts, not agent-internal workflows. The
+> point of Medium is to be the proxy for execution control, and it presents its actions
+> to the user for override as its D4 compliance. Add Horoscope to the applications that
+> listen in on Medium activity.
+
+**What it overturns / changes:**
+
+| Affected gate-1 item | Effect of the ruling |
+| --- | --- |
+| **C2 / V-2** ("auto-answer and auto-interjection are illegal under `approvalRequired`") | **Overruled.** `approvalRequired` gates **artifact** (output-artifact) changes, not **agent-internal workflows**. The rule's scope must be stated: UDR-06 / UDG-L14's "no AI- or MCP-origin mutation becomes authoritative before a human approve" is scoped to **artifact mutations**; execution-internal control (answer an agent, interject, seed, refresh, stop) is not an artifact change and is not blocked by the flag. |
+| **C3 / V-11 / S-7 / MQ-7** ("no chartered execution owner — cut the five duties") | **Overruled.** **Medium is the proxy for execution control** — stop/run-control, interception-and-answer, interjection, session seeding and context refresh are Medium's duties, in scope, on the user's word; the "request-and-report only" posture is withdrawn as the recommended shape. |
+| **D4 compliance of the channel** | Medium's compliance mechanism is **presenting its actions to the user for override** (it is not a pre-approval gate). So the channel is D4-exposed with an **override presentation** — the carve-out item 2 wording ("the agent-execution authorization those decisions guard") must be read as the pre-approval decision on **staged artifact changes**, not as a blanket GUI-only lock on execution control. |
+| **D4 parity of Medium's surfaces** (V-15, S-9) | The override presentation is the parity story for the execution-control actions; the debug view stays GUI-only (UDG-C8/UDR-31). |
+| **UDG-M6 / UDR-13 ("never changes authority")** | Restated: Medium changes **no artifact authority** and no level/ceiling/approval state; as execution-control proxy it **directs** agents and presents its actions for override. The refusal set stays tier-invariant. |
+| **"Add Horoscope to the applications that listen in on Medium activity"** | **New listener:** **Horoscope** subscribes to Medium's activity (Medium's actions/activity are published for listening). Added to the listener set beside the app that hosts Medium; the publishing channel and the inter-app leg (Augur) must be named. |
+| **D23's loop-detection "force it to address the to-do list"** | Still deferred with D23 (below); Medium's interjection duty is in scope, the forced-TODO variant remains tied to Runestone's agent-loop capability. |
+
+**New questions this ruling raises (for the delta pass):** the exact scope boundary
+of "artifact" vs "agent-internal workflow" as a **guide-level** rule (it is not
+Medium-only — every app's approval family is affected); the override presentation's
+shape (post-hoc for override, or a staged "will do / undo" presentation); whether
+Horoscope's activity feed is an Augur leg (inter-app) or an in-app bus event; and how
+"Medium is the execution-control proxy" sits with `FAMILIAR-AGENT-EXECUTION-OWNERSHIP`
+(which delegated execution to Horoscope).
+
+### 10.2 D21 — anticipation is orthogonal to the AI settings (ruling verbatim)
+
+> Anticipation settings are orthogonal to the general AI settings (as long as Medium is
+> active at all, i.e. level >= Support-only), because Medium doesn't (and should not be
+> allowed to) make direct changes to output artifacts.
+
+**What it overturns / changes:**
+
+| Affected gate-1 item | Effect of the ruling |
+| --- | --- |
+| **S-5 / MQ-6 recommendation** (anticipation lives in the operator AI-policy record; `D4-CARVEOUT-SCOPE` item 1 gains it) | **Withdrawn.** Anticipation is **orthogonal** to the general AI settings: it is **not** part of the `level` / `approvalRequired` / tier record and is **not** an item-1 carve-out entry. Its only gate is **Medium being active at all** — `level ≥ support-only`. |
+| **D21's parked status** | Un-parked in shape: the setting exists beside Medium, gated only on Medium's activity. What the *modes* do (`off < draft < assist < auto` — the closed ordered set of §6.2 S-5) still waits on D24 (a model call) for the drafting rungs and on D20 for the agent-facing ones. |
+| **CMQ-2 (audit home)** | Re-opened: an orthogonal setting is no longer an "operator AI setting", so the §4.2.3 ring (`UDG-L13`) is the wrong home by the same argument; the audit home is Medium's own record/settings section (to be ruled). |
+| **UDR-66 / UDR-67 / UDR-68 wording** | Retained in substance (a mode never lowers an operator gate; the set is closed; no agent-origin change) — re-worded to the orthogonal-setting home. |
+| **V-2 / C17's "no per-user override without a new decision"** | This ruling **is** that decision for anticipation: the setting is Medium's own, orthogonal, and not an AI-configuration override. Whether it is **user**- or **operator**-owned, and whether an MCP principal may set it, is still open. |
+
+### 10.3 D22 — the behaviour profile: review after the other decisions
+
+> review after other decisions
+
+**Status:** **stays parked** (D22). The profile ruling waits until D20/D21/D23/D24 and
+the remaining §8.1 questions are settled.
+
+### 10.4 D23 — loop detection and the tier/authority question (ruling verbatim)
+
+> Runestone has stagnation alerts as a tool that can be added to an agent in a Runestone
+> graph. That does not make them applicable to external applications, at least until
+> Runestone is ready for creating custom agent loops to use as Medium's workflow.
+> Fast/Mid/Heavy are model cost tiers, and while that has implications for what tier
+> should be responsible for what actions, it does not explicitly translate to authority.
+
+**What it overturns / changes:**
+
+| Affected gate-1 item | Effect of the ruling |
+| --- | --- |
+| **C14's rationale** ("a `fast`-tier model forcing a `heavy`-tier run is cross-tier authority — UDG-M6/UDR-13") | **Corrected.** Fast/Mid/Heavy are **model cost tiers**; they imply **which tier should be responsible for which action** (cost-appropriateness), and **do not translate to authority**. UDG-M6/UDR-13 ("a tier never changes authority") is therefore satisfied, not breached, by a tier-differentiated decision. The loop-detection concern is re-stated as cost-appropriateness, not authority. |
+| **C13 / GAP-46** (Runestone's "stagnation alerts") | Clarified: Runestone **has** stagnation alerts as a **tool** that can be added to an agent in a Runestone graph. That does **not** make them applicable to external applications — **until Runestone is ready for creating custom agent loops to use as Medium's workflow**. So the discrepancy is a *scope* boundary, not a missing tool; GAP-46 is re-scoped to a one-line reconciliation in `runestone.md` (the tool exists; outside apps cannot use it yet). |
+| **D23's status** | **Stays parked** — tied to Runestone's custom-agent-loop capability and to `RUNESTONE-GRAPH-CONVERSION`. |
+| **The token/cost signal** (V-6, §6.3 dismissal) | Still the open question: the user's framing makes the cost tier the organising fact, so whether a cost/threshold read is admitted becomes a live question for the delta pass (tier-responsibility, not authority). |
+
+### 10.5 D24 — the provider door: review after the other decisions
+
+> review after other decisions
+
+**Status:** **stays parked** (D24). The provider door / `fast` call / catalog-read
+clause waits for the delta pass.
+
+### 10.6 The delta this forces (the gate re-opens)
+
+1. **Re-cut the v1 shape** under D20 (the agent-facing set is now Medium's purpose,
+   not deferred) and D21 (anticipation is an orthogonal setting, not an AI-policy /
+   carve-out field).
+2. **Re-state the guide amendments** the rulings imply — UDR-06 / UDG-L14's scope
+   ("artifact, not agent-internal workflow"), UDG-M6/UDR-13 (tier ≠ authority; execution
+   control is directed, not authority), the `D4-CARVEOUT-SCOPE` item-2 wording (the
+   override presentation as Medium's D4 compliance), the anticipation setting's home
+   (orthogonal; its audit home re-decided), Horoscope as a listener, and the D23
+   scope note.
+3. **Re-ask the remaining §8.1 questions** (MQ-1..MQ-5, MQ-13, MQ-17, MQ-18, CMQ-1,
+   CMQ-3, CMQ-4) plus the new ones this pass raises, before the go-ahead.
+4. **The decision row `MEDIUM-001`** must be rewritten to the ruled shape.
+
+---
+
+## 11. Delta architecture review — under the D20–D24 rulings (2026-12-29)
+
+> **Errata (from §12.5/§12.2, read before using the paste-ready blocks in §11.6/§11.7):**
+> **F-1** the `MEDIUM-001` row cites *§4.2.8 items 1–2* — item 1 gains nothing; read **§4.2.8 item 2** and add **§1.3**. **F-2** §7.2's G-7 pointer is **§7.1 first list item 3 (`:2016-2019`)**; item 23 must read §5 · **§7.1** · §7.2 · §7.3 · §7.4 · §8. **F-3** the "6a's floor" note belongs to item 14 (UDG-C9 `:1629-1633`); the 27 items are one numbered list in §12.2. **F-4** the test bracket is **≈680–980**, not ≈690–1000. **F-5** the activity-item record shape + its closed state machine move into **M2** (M8 keeps the projection + the override act), so M8 no longer inverts on M5. **F-6** the six new candidates take the ids **MC-32..MC-37**.
+
+- **Verdict of the delta: PROCEED-WITH-RESHAPES.** Step 2 (architecture) re-run over §10's rulings; step 3's §7 shape is re-cut below.
+- **Evidence read this pass (read-only):** §4/§5/§6/§7/§10 of this record; `docs/specs/medium-proposal.md`; guide §1.1 (`:95-128`), §4.2.1.1 (`:598-640`, the document-flow criterion + **UDG-L3**), §4.2.3 **UDG-L8/L9/L10/L12/L13** (`:700-797`), §4.2.4 **UDG-L2** (`:584-596`), §4.2.5 **UDG-L14** (`:858-897` — the four members + the shared minimum), §4.2.6 **UDG-L15**, §4.2.7 **UDG-L16**, §4.2.8 **UDG-L17** (`:946-987` — items 1/2/3 verbatim), §4.3.6 **UDG-M6** (`:1244-1248`), §4.4 **UDG-C2/C7**, §4.7 **UDG-C8..C14** (`:1608-1726`), §6.2 **UDR-01, 06, 07, 08, 10, 13, 19, 20, 31..37** (`:1823-1859`), §6.3 (`:1888-1896`), §6.4 (`:1959-1963`), §7.1 (`:2000-2037`); `docs/decisions.md` (**D1–D4**, `D4-CARVEOUT-SCOPE`, `FAMILIAR-AGENT-EXECUTION-OWNERSHIP`, `MEDIUM-MODULE`, `MODEL-CATALOG-001`, `PROVIDENT-MODULES-HOME`, `RUNESTONE-GRAPH-CONVERSION`); `docs/specs/runestone.md` §2.2 items 1–3 (`:130-158`), §4.5.3 (`:639-683`), §7.3 item 7 (`:1017`), RSC-10 (`:911`); `docs/specs/horoscope.md` §4.3 (`:363-401` — the opt-in carve-out + family-membership), §4.3.4 (`:512-553` — Horoscope's declared document flow), §4.4 (`:635-691` — the data-source model, `source_type:'augur'` + `channels`), §4.6 (`:803-877` — its own middleman layer); `docs/specs/emerald.md` §4.6.3 (`:565-609`); `docs/specs/familiar.md` (`:66-70`, `:463-470`, `:637-650`); `docs/defects.md` (`:821-850`, GAP-33..42 — **GAP-43..46 remain unfiled, as §6.6 only proposed them**); `docs/pending.md` (S4 `:47`, D18 `:87`, D19 `:88`).
+- **Not readable from this scope:** no shell was available, so `../Provident-Electron`, `../Provident-Node`, `../Runestone`, `../Emerald` were **not** re-opened. Every foundation fact below is §6/§7's verified read, carried forward; nothing new is inferred from them.
+
+---
+
+### 11.1 What the `Medium` v1 shape becomes
+
+**One paragraph.** The v1 cut of §6.5/§7.3 — *the guide §4.7 model-and-store, no agent-facing mutation, no model call* — **no longer stands**: D20 makes the agent-facing channel Medium's *point*, so the directed execution-control set (stop/run-control, interception-and-answer, interjection, session seeding, context refresh, the grounding-request) moves **into v1**; it is legal there because `approvalRequired` gates **artifact** changes — a document-flow write (UDG-L3/§4.2.1.1) or a commit that becomes an authoritative project record (UDG-C13 mode 2) — and **not** agent-internal workflow, and because Medium's D4 compliance for those acts is **presentation-for-override** rather than a pre-approval gate. D21 makes anticipation an **orthogonal Medium-owned setting** whose only gate is `level ≥ support-only`, so it leaves the AI-policy record, leaves `D4-CARVEOUT-SCOPE` item 1, and ships in v1 as a setting; D23 makes Fast/Mid/Heavy **cost** tiers (not authority), which withdraws C14's rationale while leaving loop/stall detection **out** of v1 on a *scope* ground (Runestone's stagnation alert is a tool inside a Runestone graph, not an external-app capability, until Runestone can author custom agent loops as Medium's workflow); D22 and D24 stay parked, so **anything needing Medium's own model call** (drafting a clarifying question, researching an answer, drafting pros/cons grounding) **waits on D24**, and the behaviour profile waits on D22. The module **owns no run and no execution** — it is the user's *directed* control proxy over a run its hosting app already authorised — and the landing set grows from 4 code units to **8** (≈690–1000 tests, ≈1.5–2.2× the catalog's 458).
+
+**The re-cut split (what is v1 / what waits, duty by duty):**
+
+| Brief duty (§2.1) | Disposition under the rulings |
+| --- | --- |
+| Reads chat feeds / CoT / actions | **Not v1, unchanged** — reads the app-published *derived work-state event* (S-3); the raw feed stays the debug view's data (UDG-C8) |
+| Maintains the running summary (recent events, to-do/completed, plans) | **v1** — `MED-M1..M4`, unchanged |
+| Anticipates / **drafts** a clarifying question | **waits on D24** (a Medium model call) |
+| Detects stalling / looping | **Runestone, D23** — out of v1; §6.3's counter-only fallback is not revived (no cost surface, §6.3 `:1892`) |
+| Interjects (a bounded directive into a running agent) | **v1** — the *duty*; the "force it to address the to-do list" variant stays with D23 |
+| Presents grounding (pros/cons, motivations) | **the grounding-request: v1** (bounded, MC-25 re-worded); **the drafting of the grounding: D24** |
+| Researches an answer the agent didn't find | **D24** |
+| Intercepted question presented **with the answer** for validation | **v1** — the record; the answer is the user's own (no model call) |
+| Forwards corrections / comments / revision requests / rejections | **v1** |
+| Follows user actions / anticipates next steps | **v1 only as present-on-summary-change** (the brief's own "not Clippy" rule); the gesture-triggered half waits on **GAP-33** |
+| Context refresh (tell an agent to re-read a file) | **v1** |
+| Behaviour profile | **D22, parked** |
+| Seeds a new session's starting context | **v1** |
+| Stop any / all sessions, incl. Medium | **v1** — stop, all-stop, Medium's own explicit stop, the report |
+| Pane · Stage · Context menu · Augur→Familiar | **pane content via the app's declared node only**; Stage with the app's declared page; Context menu **GAP-33**; Augur→Familiar **cut to U7**; **Augur→Horoscope is new** (§11.3 S-9) |
+| Presentation guidelines | **v1** as pinned in S-6/S-10 + the **override** (§11.3 S-6) |
+
+---
+
+### 11.2 What "execution-control proxy" means at the module boundary
+
+**Ruling (four parts, each grounded):**
+1. **The state Medium reads is the hosting app's**, never its own: the app-published derived work-state event (S-3) plus the app's declared named targets. Medium holds **no run record, no session identity of its own** (`sessionRef` is app-published, S-4), and no execution runtime (C3 stands on the *ownership* point; D20 overturns only the *cut*).
+2. **The act Medium issues is a *message or a request*, not a write** — the C19 ruling stands: a forwarded request's *effect* is classified and gated by the receiving app (UDG-L3). Medium thus **neither gains `full` nor launders a `full` write**.
+3. **The delivery path already exists in the guide and needs no new door.** UDG-C11 (`:1663-1665`) makes every summary-item interaction *"visible to the middleman and to the main model — so the user steers through the summary, not through a chat log"*. A directed act is therefore a **named-target interaction on Medium's projection** that the hosting app's main model / sub-agent consumes; the app's own agent tool surface performs it and applies its own gate. `ctx.call` still never leaves the module (UDG-A2) and the module bus stays in-app (UDG-A1) — so **no foundation door is owed for the channel** (no new GAP), and every adopter instead owes a **consumer** unit in its own repo (`MED-A-*`).
+4. **Against whose state, per duty:** stop/run-control → **the app's run-control target** (Runestone's run-control transitions, `runestone.md:151`; Horoscope's opt-in per-widget execution, `horoscope.md` §4.3); interception-and-answer, interjection, forward, refresh, seed, grounding-request → **each app's own agent tool surface**. When the hosting app declares no run-control target, the duty **refuses `ValidationError {field:'target'}`** (the named-target refusal pattern of UDG-C1/C11, extended; mirrors S-4's `ValidationError {field:'sessionRef'}` — **no new refusal name**).
+
+**The `FAMILIAR-AGENT-EXECUTION-OWNERSHIP` tension — flagged, not decided (→ DMQ-6).** That row delegates **execution** to Horoscope's opt-in path and states *"the shared suite-wide agent-execution contract is a DEFERRED question"* (`familiar.md:470`). D20 gives Medium *execution control* — **directing and stopping** — which is not performing. **Recommended reading (no supersession):** a dated clause — *"execution ≠ execution control: `FAMILIAR-AGENT-EXECUTION-OWNERSHIP` governs who **performs** a task; `Medium` is the user's **directed control** over an already-authorised run, owns no execution and no run state."* Two consequences to record: (a) Horoscope is now **both** the execution owner and Medium's named listener — the activity leg is the natural input to its dashboard, which is the reconciliation, not a conflict; (b) the deferred suite-wide contract **acquires a named consumer** and becomes a hard **prerequisite for the stop/run-control and all-stop duties** (`MED-M5`), not a Medium design question. *The guide is silent on who may direct a running agent and on stop semantics* — hence a ruling, not a review decision.
+
+---
+
+### 11.3 The seam rulings, revised (S-5 · S-6 · S-7 · S-8 · S-9 · S-10 · S-11)
+
+**S-5 · Anticipation — re-stated under D21 (supersedes §6.2 S-5).**
+- **Owner/home:** **a user setting with an operator default**, per app, in **Medium's own operator settings section** on both hosts (UDG-L9's home), **not** in the AI-policy record and **not** a `D4-CARVEOUT-SCOPE` item-1 entry. Precedent in terms: UDG-C13's close-out mode is *"a user setting (an operator default applies)"* (`:1700`).
+- **Gate:** **`level ≥ support-only` only** — Medium active at all (D21, verbatim). `approvalRequired` is not consulted (Medium makes no artifact change).
+- **Shape: confirmed** — the closed ordered set **`off < draft < assist < auto`** (§6.2 S-5), unknown mode refuses `ValidationError {field:'anticipationMode'}`; **narrowing only**; raising a mode **resurrects no dropped or stale item** (UDR-08). "Preset" stays reserved (§1.1 `:104`).
+- **MCP reachability: reversed from §6.2 — flag as DMQ-2.** Under D4 the default is exposure; anticipation is no longer AI-tooling configuration, so it is **not** in the carve-out → **an MCP principal MAY set it**, audited, level-gated. The override-presentation argument supports this: every act a mode widens is a **directed** act presented for override, so a mode grants no authority (UDG-M6 as restated below). Refusing MCP here would cost a carve-out addition that contradicts D21's orthogonality.
+- **Audit home: re-opens CMQ-2 and answers it the other way.** Not the §4.2.3 ring (UDG-L13's ring is the **operator AI-settings** audit; `:772-782` closes it at "exactly one more record type" — the catalog's `tier-default-override`). → **Medium's own bounded record** in `ctx.storage('medium')`. This resolves §6.6 item 4 vs §6.7 in favour of item 4.
+- **What v1 ships (recommended, → DMQ-3):** the **setting** with the full closed set pinned, and only the **model-free** behaviours live — `off` (present-and-hold) and `assist`'s *forward-after-the-user-answered* arm. `draft` **waits on D24**; `auto`'s loop-driven arm **waits on D23**; "open the Stage" waits on the app's declared stage page; "build a profile" waits on D22.
+
+**S-6 · The approval family, the artifact boundary, and the override presentation — re-stated under D20 (supersedes §6.2 S-6).**
+
+**(a) The artifact-vs-agent-internal-workflow boundary — a *suite-level* rule (not Medium-only; every member's shared minimum is affected).** The guide's noun for the level boundary is **document flow** (§1.1 `:117` already bans "output artifact" there); the ruling's *scope* noun is new. Proposed edit to **UDG-L14's shared-minimum bullet** and **UDR-06**:
+
+> **Artifact scope (added 2026-12-29 by `MEDIUM-001`, D20).** `approvalRequired` gates **artifact changes** only. An **artifact change** is (i) a write inside the app's declared **document flow** (UDG-L3, §4.2.1.1: `content` nodes, the structural edges `doc-head`/`next-section`/`doc-end`/`doc-child`, document metadata) **or** (ii) a commit that becomes an **authoritative project record** (the managed close-out fact commit, UDG-C13 mode 2 — the one non-document-flow mutation the guide already gates). **Not an artifact change, and never gated by the flag:** an **agent-internal workflow** step — an agent-facing message or request (an answer, an interjection, a forwarded correction/comment/revision/rejection, a context refresh, a session seed, a grounding request) and a **run-control or stop** request. **Checkable:** a per-tool/per-duty classification sweep — every mutation whose effect lands in (i) or (ii) stages under the flag; every agent-facing message or run-control request is executable while the flag is on, with the pre-approval state unchanged in both directions.
+
+Retained unchanged: the family **is four** (UDG-L14 `:858-866`); a presented summary item and an activity item are **not** members — no pending queue entry, no `reviewId`, no `StagedAwaitingApproval`; the `approve | revise | reject` + comment vocabulary is reused (Emerald §4.6.3); attention signals (hover/dwell/focus) **never** satisfy an approval, a close-out commit, an **override**, or any authorization (UDR-06/UDR-36, extended).
+
+**(b) Medium's D4 compliance — the override presentation, a checkable property (new MC-32 → UDR-84).** *"It presents its actions to the user for override."* Pinned as: every Medium-origin execution-control act is recorded as an **activity item** — `{activityId, sessionRef, duty, target, state, at, trigger, userOrigin, retractable}` — in Medium's session-scoped store, **rendered as a named-target item in the presentation layer the app declares** (UDG-C11/C2) **in the same session**, carrying the duty, the target (the agent run or the item), the trigger (`explicit user act | anticipation mode`) and the user-origin record — and **no C8 material** (UDG-C8/UDR-31; MC-14 sweep extended to it). **State machine (closed):** `presented → overridden | retracted | superseded`; terminal states never reusable (`ConflictError`, zero mutation). **The override is a user-origin act, available on both surfaces (D4 — the override is out of the carve-out, §11.3 S-6(d))**; it either **retracts** an act whose effect has not landed, or **re-issues** with a corrected payload as a new forwarded act carrying the corrected user-origin record. Where the receiving owner offers no retraction path, the record is marked **`non-retractable`** — a property of the record, never a promise. **Checkable:** every Medium-origin act has exactly one activity item within the session; a terminal-state override refuses `ConflictError` with zero mutation; an MCP-origin override succeeds while an MCP-origin **review decision** refuses `NotAuthorized`; the activity presentation carries none of the C8 triad. **Is the presentation pre-emptive or post-hoc → DMQ-4.** Recommended **post-hoc**, on the brief's own words — *"it will continue and report on the stop and the current state"* — plus UDG-L15's "an answer, not a hang" and UDG-L11 ("the deterministic gate is not an approval gate").
+
+**(c) The `D4-CARVEOUT-SCOPE` item-2 replacement clause (replaces the bracketed half of the current row and UDG-L17 item 2's second clause):**
+
+> **Item 2 (replaced, 2026-12-29 by `MEDIUM-001`, on D20) — review-action authority = the pre-approval decision on staged *artifact* changes.** Still carved out (GUI-only, never MCP): the **approve / revise / reject** decision and its bulk forms on a staged AI/MCP change **to an artifact** (a document-flow write, §4.2.1.1, or a commit that becomes an authoritative project record, UDG-C13 mode 2); and the **authorization that admits an agent to execute at all** — Horoscope's opt-in per-widget execution scope and its "simple enough" threshold (`horoscope.md` §4.3; `familiar.md` §4.4.1). The review queue's **state** stays MCP-readable; the **decision** does not. **No longer covered, and not carved out:** the **directed** execution-control acts the middleman `Medium` issues against an agent already authorised to run — an answer, an interjection, a forwarded correction/comment/revision/rejection, a context refresh, a session seed, a grounding request, and a stop/run-control request. Those are **messages and requests** whose effect the receiving app classifies and gates (UDG-L3); they are **MCP-exposed** (D4) and their compliance mechanism is the **override presentation** (UDR-84), on both surfaces.
+
+**(d) Surfaces/D4 parity (S-9's table, two rows changed):** the **activity item + override** is **MCP-exposed** (read the activity metadata; perform the override) — a non-carve-out datum; the **debug view** stays GUI-only by carve-out (UDG-C8/UDR-31); the **review decision** on a staged artifact change stays GUI-only. Sweeps: the tool-catalog sweep now proves *no MCP tool performs a review decision and no MCP tool is a debug view*, and **proves an MCP tool DOES exist for the override** (a D4 finding if absent). Horizon: see **S-9** below for the listener leg.
+
+**S-7 · The agent-facing duties — re-stated under D20 (supersedes §6.2 S-7's "none in v1").** All six duties are **v1**, in `MED-M5..M7`, as **directed messages/requests** delivered on the app's own consumption of Medium's projection (§11.2). Retained from §6.2 S-7 and now load-bearing: the **C19 classification** (Medium's own write is session/derived at the app-resolved floor, never a document-flow write; a forwarded request is a message); the **C11 user-origin record** on every Medium-origin message (`{itemId, sessionRef, actorGesture, at}` — MC-12 → UDR-71, now v1); **Medium's own model output is never forwarded as free-text instruction**; the **settle-before-answer barrier extended to stops** (MC-22). **Newly in v1 → needing its own ruling:** the **all-stop rule** (DMQ-7) and the **run-control target declaration** (§11.2.4).
+
+**S-8 · Availability — unchanged.** `requires.modules: []` in both emitters; §2.2's miscitation re-worded; Medium's own absence rule (MC-20 → UDR-76). One addition: a missing run-control target does **not** break the module — the *stop/run-control* duty refuses `ValidationError {field:'target'}` and the rest of v1 is unaffected.
+
+**S-9 · The listener: Horoscope on Medium activity (new).** "Medium activity" as a **datum** is the **activity item** of UDR-84 — `{schemaVersion, appId, sessionRef, activityId, duty, target, state, at, trigger, outcome}`, **no free text of any kind** (the same rule S-3 applied to the work-state event, for the same UDG-C8 reason; the *content* of an override stays in Medium's own store). **The channel is a two-part edge, not a module-level one:** (i) **in-app** — Medium emits an activity projection on the module bus (`quiet: true`); the module bus **MUST NOT** be an inter-app transport (**UDR-19** stands — a module has no Augur door and `ctx.call` never leaves the module); (ii) **inter-app** — the **hosting app** re-publishes the activity on **Augur** under a channel of the form **`<hosting-app>.medium.activity`** (the namespace question V-13 raised; **recommended, → DMQ-8**). **On the Horoscope side no new data-source kind is owed:** `horoscope.md` §4.4 already pins `source_type:'augur'` with a `channels` list consumed by a widget, and §4.2.1/§4.2.2 the per-channel detection rule — so the **Horoscope amendment is content, not a new mechanism**: a named suite channel convention, an activity detection/rendering rule beside the TODO rule, the no-free-text payload clause, and the widget type bound to it. **The owed amendments therefore split:** `horoscope.md` (its collation contract, §4.4/§4.2) + **each adopter** (the relay + the channel) — a `MED-U2` per-app obligation, not a Medium module unit. **Horoscope's own middleman layer (§4.6) is untouched**: it presents *its* work, not Medium's.
+
+**S-10 · The five-state scheme — unchanged.** Semantic enum carried as text in the read answer; the app maps it to its own validated tokens; no palette, no motion, no contrast mandate (UDG-C7). The brief's solid-vs-outline question stays an app-side theming question. The **activity item** carries its own `state` set (§11.3 S-6(b)) — distinct from the five summary states, and likewise legible without colour or motion.
+
+**S-11 · The duty table — extended.** The §6.2 S-11 duty table is still the checkable form of `RUNESTONE-GRAPH-CONVERSION` (no Runestone dependency, no graph runtime in v1; code-shape scoped to contract-level enumerability). Two changes: the table **grows to the agent-facing duties**, and its **approval-status column** now reads *not artifact-gated · presented-for-override* (or *artifact-gated* for the managed close-out commit), with a **new `target` column** naming the receiving owner. The table must also record **which duties have no v1 body** (`draft`, `auto`'s loop arm, the profile) and why — D24, D23, D22.
+
+---
+
+### 11.4 The re-cut unit table (the landing set for gate 2)
+
+**Honest answer to "4, 7 or 10": 8 code units + 1 prose unit**, plus 1 parked conditional and the per-app halves. §7.3's 4-unit cut is **superseded**; the four surviving units are re-scoped, and four agent-facing units are added.
+
+| Unit | Repo | Kind | Scope | Depends | Closes | Cost (vs `CAT-M1..M4` = 458 tests) |
+| --- | --- | --- | --- | --- | --- | --- |
+| **MED-U1** | this repo | **prose** | `docs/specs/medium.md` + the **27** guide edits (§11.6) + `MEDIUM-001` + `APPROVAL-SCOPE-ARTIFACT` + `TIER-IS-COST` + the `D4-CARVEOUT-SCOPE` item-2 replacement + the tracker rows | go-ahead | R1–R25 + the delta's 6 MC rows | 1 full prose pass + the reviewer loop to EMPTY; **+4 items the catalog had no analogue for**: MC-27's enumerable duty table, the artifact boundary, the activity/override model, the listener clause |
+| **MED-M1** | `Provident Modules/Medium/` | **TDD** | Package skeleton, two per-host emitters, capabilities `{settings, storage, tools, publicTools}` + Node `eventSubscriptions`, `requires.modules: []`, the Electron `entry`/`client`/`coeffects`, the Node seven members | MED-U1 | MC-20, MC-3 (half), the UDR-31..37 co-home | ≈0.6–0.8 × `CAT-M1` (~60–90) |
+| **MED-M2** | `"` | **TDD** | The presentation-item model: UDG-C11's four kinds + members, schema, the state enum, the closed interaction machine, the attention record, the **user-origin record** (now load-bearing) | MED-M1 | MC-7, MC-8, MC-9, MC-12, MC-18, MC-26, MC-33 (the item half) | ≈1.0–1.3 × `CAT-M2` (~110–150) |
+| **MED-M3** | `"` | **TDD** | `ctx.storage('medium')` keyed by `sessionRef`; three wrap modes; archival guardrails; retention/wipe; `storage-unknown` to a sibling; **+ the Medium-owned anticipation + activity audit record** | MED-M2 | MC-11, MC-13, MC-16, MC-22 | ≈0.8–1.0 × `CAT-M3` (~100–140). **Gated on MQ-5** |
+| **MED-M4** | `"` | **TDD** | Bus projection emitter (`quiet: true`) + read-only `publicTools` leaf + the two host-shaped settings sections **+ the anticipation setting** (closed set, refusal, level gate, both surfaces) + the boundary schema sweep | MED-M3 | MC-1, MC-14, MC-19, MC-21, MC-28, MC-35; the D4 parity sweep | ≈1.0–1.2 × `CAT-M4` (~90–130) |
+| **MED-M5** | `"` | **TDD** | **Session/run-control + stop**: the stop and all-stop rules, Medium's own explicit stop, the run-control request shape, the `ValidationError {field:'target'}` refusal, the stopped-state report, MC-22's barrier extended to stops | MED-M2, MED-M3 | MC-22, MC-23 (→UDR-77), MC-37 | ≈0.7–0.9 × `CAT-M2` (~80–120). **Gated on DMQ-6/DMQ-7 + the run-control target declaration** |
+| **MED-M6** | `"` | **TDD** | **Interception-and-answer + interjection + the grounding-request**: the `open-question` interception path, the present-with-answer record, the forward-without-waiting arm, the bounded interjection, the bounded grounding-request (per item, per session) | MED-M2, MED-M5 | MC-4, MC-25 (re-worded), MC-26, MC-12 | **≈1.0–1.2 × `CAT-M2` (~110–150) — the largest new unit** |
+| **MED-M7** | `"` | **TDD** | **Forward / refresh / seed**: corrections, comments, revision requests, rejections → the appropriate agent; context refresh; session seeding. Each a message with a user-origin record, classified by the receiver | MED-M6 | MC-12, MC-17 (the directed half) | ≈0.6–0.8 × `CAT-M3` (~60–100) |
+| **MED-M8** | `"` | **TDD** | **The override presentation + the activity projection**: the activity item, its closed state machine, the override act on both surfaces, the `non-retractable` marker, the in-app activity projection (`quiet: true`), the C8-free payload sweep | MED-M2, MED-M5 | **MC-32 (→UDR-84)**, MC-36 (→UDR-85), MC-9 (override half) | ≈0.8–1.0 × `CAT-M4` (~70–100) |
+| **MED-M9** | `"` | **deferred code** | **The provider door** — catalog reader, `fast` tier declaration, per-call record. **D24**; gates `draft`, "research the answer", the grounding drafting | MQ-2, GAP-43, D24 | MC-15 | parked `MEDIUM-MODEL-CALL` (D24) |
+| **MED-U2** | this repo | **prose, deferred** | The per-app amendments: declared pane/stage ids + census delta + fallback nodes + the work-state event + `sessionRef`/wrap + **the run-control target declaration + the Augur activity relay** | MED-U1 | MC-19, MC-36 per-app | 6 contracts (now each with a *consumer* duty) |
+| **MED-A-R1 / -E1 / -A1 / -H1** | `../Runestone`, `../Emerald`, `../Astrographer`, `../Horoscope` | **deferred code** | The consumer halves — **`-H1` is new** (the activity collation source in Horoscope) | MED-U2 | — | each on its own app unit |
+| **MED-F1 / F2** | hosts | **deferred code** | GAP-43 (operator-policy read door), GAP-45 (session id) | — | MC-2, MC-13 half | unchanged |
+
+**Critical path:** `MED-U1 → MED-M1 → MED-M2 → MED-M3 → MED-M5 → {MED-M6 → MED-M7 ∥ MED-M8} → MED-M4` — i.e. **M5 moves onto the critical path** (it was absent from §6.5's path and behind §7.3's correction of it). **Gates inside it:** (1) **MQ-5** (`sessionRef` — at M3, as before); (2) **the execution-control seam** — the hosting app's run-control target declaration and the relay (§11.2.4; at M5, and it is a **per-app** gate so M5 lands against a test double); (3) **D24** — not on the critical path, it gates M9 and the three `draft` duties. `MED-F1` ∥ any time. **Nothing in v1 is blocked on a foundation change — still true**, and no new foundation GAP is opened: the channel rides the app's own consumption of the presentation layer.
+
+**Honest total:** v1 ≈ **690–1000 tests over 8 code units**, ≈**1.5–2.2×** the catalog's 458 — a *doubling*, not an order of magnitude. **The brief as dictated (the family) was ~3–4× that** (§7.3); the rulings recover the middle, because they remove the provider door *and* the model-call duties while restoring the model-free agent channel. **Fallback cut if the context budget binds (RCA-5, per unit only, never before a red set):** merge M6+M7 (one message envelope, two duty tables) → 7 code units.
+
+---
+
+### 11.5 The merged candidate set delta
+
+**Rows from §6.3 that change** (31 → 37 MC rows; 41 → 47 candidates):
+
+| MC | Disposition under the rulings |
+| --- | --- |
+| **MC-2 → UDR-65** | **Re-worded** — the policy record carries `{level, approvalRequired, debugViewOn}`; **anticipation is not in it** (D21) |
+| **MC-4 → UDR-66** | **Re-worded** — "anticipation never lowers an operator gate" → **"no anticipation mode can produce an artifact change** (document flow or authoritative-record commit); a mode only widens or bounds *directed* acts, each presented for override"; narrowing-only and no-resurrection kept |
+| **MC-5 → UDR-67** | **Re-worded** — the closed set `off<draft<assist<auto>` in the **orthogonal Medium-owned settings section** (user setting, operator default), refused below `support-only`, audited in Medium's own record |
+| **MC-6 → UDR-68** | **Re-purposed** (id kept, claim replaced) — the original "no MCP surface may read or raise it" is **withdrawn under DMQ-2**; its surviving half (no agent-origin change to an AI setting) is already UDR-01/UDG-L16; **UDR-68 now carries MC-33 (below)**. *Alternative if the register prefers a clean trail: drop UDR-68 and end at 86 — same rules, one reserved id* |
+| **MC-7 → UDR-69** | **Re-worded** — family stays four; **neither** a summary item **nor an activity item** is a member; the override is not a family decision |
+| **MC-9** | **Extended** — attention signals never satisfy an approval, a close-out commit, **an override**, or any authorization |
+| **MC-12 → UDR-71** | **Promoted into v1** (was deferred) — the user-origin record on every Medium-origin message |
+| **MC-14 → UDR-72** | **Extended** — the sweep now covers the **activity projection** and the **inter-app activity datum** |
+| **MC-17** | **Re-worded** — "never changes **artifact** authority; as execution-control proxy it **directs** agents and presents its actions for override"; the refusal set stays tier-invariant |
+| **MC-23 → UDR-77** | **Reinstated into v1** (was deferred with D20) — the all-stop rule, wording subject to **DMQ-7** |
+| **MC-24 → UDR-78** | **Stays deferred** — re-scoped: Runestone's stagnation alert is a tool inside a Runestone graph, not available to external apps until Runestone can author custom agent loops as Medium's workflow (D23). GAP-46 re-scoped to a one-line reconciliation in `runestone.md` |
+| **MC-25 → UDR-79** | **Re-worded + promoted** — the grounding-request is **not** staged under `approvalRequired` (not an artifact change); bounded per item and per session, recorded, presented for override |
+| **MC-26 → UDR-80** | **Promoted into v1** — the bounded record of every Medium→agent act (now also the activity item's substrate) |
+| **MC-28 → UDR-82** | **Re-worded** — one `Medium` per app instance stands; **the listener is an app-level Augur leg**, never the module bus (UDR-19); Horoscope named as the listener |
+| **MC-29 → UDR-83** | **Unchanged** — deferred (D22) |
+| **MC-31** | **Re-worded** — out-of-scope list shrinks: the agent-facing duties, the all-stop, the override and the anticipation setting leave it; GAP-33/34/35, the Familiar centralization, the provider door and the graph conversion stay |
+
+**New MC rows the rulings add (6 → 37 MC rows):**
+
+| MC | Claim (always-true, one line) | Tag | Disposition |
+| --- | --- | --- | --- |
+| **MC-32** | Every Medium-origin execution-control act is recorded as an **activity item** (`{activityId, sessionRef, duty, target, state, at, trigger, userOrigin, retractable}`), presented to the user in the same session in a declared named-target node, and **overridable on both surfaces**; its state machine is closed (`presented → overridden \| retracted \| superseded`); a `non-retractable` act says so; no C8 datum rides it. | SM/TP | **net-new UDR-84** (the **override presentation** — Medium's D4 compliance) |
+| **MC-33** | `approvalRequired` gates **artifact changes only** — a document-flow write (UDG-L3) or a commit that becomes an authoritative project record (UDG-C13 mode 2) — and **never** an agent-internal workflow step: an agent-facing message (answer, interjection, forwarded correction, context refresh, session seed, grounding request) or a run-control/stop request. | IM | **net-new UDR-68 (re-purposed)** + **amends UDG-L14 / UDR-06** for all four family members |
+| **MC-34** | `fast`/`mid`/`heavy`/`ultra` are **model cost tiers**: a tier is selected for cost-appropriateness (what it *should* be responsible for) and **confers or removes no authority** — a decision at `fast` is as authoritative as the same decision at `heavy`; execution control is **directed**, not authority; the refusal set stays tier-invariant. | IM | **amendment to UDG-M6 + UDR-13, no new row** (the `MODEL-CATALOG-001` clause-amendment precedent, UDR-14/UDR-28). Corrects **C14**'s rationale |
+| **MC-35** | Anticipation is **orthogonal to the AI settings** — its own Medium-owned setting, a user setting with an operator default, gated only on `level ≥ support-only`, never a `D4-CARVEOUT-SCOPE` item-1 entry, reachable on both surfaces and audited in Medium's record; raising it confers no authority and makes no artifact change. | IM | **amendment to UDG-L8 / UDG-L17 item 1 / UDR-67, no new row**; **withdraws** the §6.3.2 dismissal of anticipation as an autonomy lever |
+| **MC-36** | The hosting app **re-publishes Medium's activity on Augur** for listening apps (Horoscope); the payload is the activity datum with **no free text** and nothing C8-protected; the module bus is **never** an inter-app transport (UDR-19); Horoscope consumes it as an existing `augur` data source — no new data-source kind. | IM | **net-new UDR-85** (the **Horoscope listener**) |
+| **MC-37** | `Medium` **owns no run and no execution**: `FAMILIAR-AGENT-EXECUTION-OWNERSHIP` governs who *performs* a task; Medium is the user's **directed control** over an already-authorised run, refuses `ValidationError {field:'target'}` where the app declares no run-control target, and its acts are messages whose effect the receiving app classifies and gates (UDG-L3). | IM | **amendment to UDR-32 + a dated clause against `FAMILIAR-AGENT-EXECUTION-OWNERSHIP`, no new row** (DMQ-6) |
+
+**Register arithmetic (the new tally).** **47 candidates → 37 MC rows → 21 net-new rows (`UDR-65..UDR-85`) + 15 amended existing rows + 2 out-of-scope rows + 8 dismissals.** Guide today **64 rows** (`:1959-1963`: 52 `intent/parked` · 3 part-parked · 9 `deterministic-checkable`) → **85 rows**, growth **37 → 64 → 85**; **ACP-38..ACP-58** (21) reserved. Amended: **UDR-01, 06, 07, 08, 10, 13, 19, 20, 31, 32, 33, 34, 35, 36, 37** (was 13; **UDR-10** gains "the anticipation mode is *not* GUI-only", **UDR-20** gains the artifact pointer). Dismissals: 3 dismissed (a Medium-owned palette/token set — UDG-C7; a module-declared pane/stage as the v1 route; the Augur→Familiar interface as a *Medium* obligation) + **5 dismissed-with-rationale** — a fifth approval-family member (stays); **anticipation as an AI-configuration field / a carve-out item-1 entry** (re-worded by D21); **the loop-breaker's forced interjection** (the *authority* ground is withdrawn by D23, the duty stays out on a *scope* ground); token/cost accounting (re-uses §6.3 `:1892`, pending DMQ-10); **Medium as an execution owner** (new). Co-homes: 7 (UDR-31..37, two-part home unchanged). Expected split is the SpecWriter's to set; the rows that should carry a part-parked deterministic half grow by **UDR-84** (the override sweep) and **UDR-85** (the no-free-text payload sweep). **No candidate left unmapped.**
+
+---
+
+### 11.6 The guide-amendment delta (from §7.2's 24 edits to **27**)
+
+**Changed in place (content, not count):** item 1 §1.1 vocabulary — gains **artifact change** (the `approvalRequired` scope noun; "output artifact" stays banned for the *level* boundary, §1.1 `:117`), **activity item**, **override**, **directed execution control**, **listener app**; item 2 UDG-L8 — the effective-policy seam carries `{level, approvalRequired, debugViewOn}` and **explicitly not** anticipation; item 3 UDG-L9 — Medium's own settings section carries the close-out mode, the guardrail config **and the anticipation mode (user setting, operator default)**; item 4 UDG-L13 — **no new ring record type**, and the Medium activity/anticipation audit lives in Medium's own store (CMQ-2 closed, §6.7's "audited in the §4.2.3 ring" **corrected to match item 4**); item 11 UDG-C8 — the boundary sweep extends to the activity projection and the inter-app activity datum; item 12 UDG-C9 — "writes only session/derived state" gains *"its agent-facing acts are **messages**, not writes"* and *"directed, not authority"*; item 14 UDG-C11 — the presentation layer also renders the **activity item** (a declared named-target control); item 16 new UDG-C16 — gains **the activity state machine and the override act**; item 18 new UDG-C18 — the duty table grows and gains a **`target`** column and the *not artifact-gated · presented-for-override* status; item 19 §6.2 — the 21 new rows, the 15 amendments, the 8 dismissals, the 85 tally; item 20 — counts and the `MED-` units.
+
+**Dropped (−1):** **old item 7** — *"UDG-L17 item 1 gains the anticipation mode"*. D21 makes anticipation **not** AI-tooling configuration; the item-1 carve-out gain is withdrawn.
+
+**Added (+4):**
+1. **§4.2.8 UDG-L17 item 2 — the replacement clause** (§11.3 S-6(c)): the pre-approval decision on staged **artifact** changes + the execution **authorization** stay carved out; the **directed** execution-control acts are **not** carved out and are MCP-exposed with the override as their compliance.
+2. **§4.2.5 UDG-L14 — split from old item 6** into *(6a)* the family stays four, neither a summary nor an activity item is a member, the override is not a family decision; and *(6b)* **the artifact scope of the shared minimum's "no authority mutation before approve"** (§11.3 S-6(a)).
+3. **§4.3.6 UDG-M6** — the cost-tier clause: a tier is a *cost* tier with responsibility implications and **no** authority; execution control is *directed*.
+4. **New §4.7 UDG-C19 — the listener clause**: the middleman's activity is published in-app and **re-published by the hosting app on Augur** for listening apps (Horoscope); the module bus is never an inter-app transport (UDR-19); the datum carries no free text.
+
+**Unchanged:** M-1 (status line + `Companion docs`), M-2 (§1.3 `MED-` rows), M-3 (§4.7 register note / the two-part home), M-4 (UDG-C9's read sentence staging — now staged **as** "the read is the app-published derived work-state event; the raw feed is the debug view's"), items 5, 6a's floor, 8, 9, 10, 13, 15, 17.
+
+**Corrected total: 24 − 1 + 4 = 27 guide edits.** The `MEDIUM-001` row must state **27** (G-2's rule: the row's number equals the final edit total). `docs/decisions.md`: `MEDIUM-001` + **`APPROVAL-SCOPE-ARTIFACT`** + **`TIER-IS-COST`** + the `D4-CARVEOUT-SCOPE` item-2 replacement; `docs/pending.md`: **D20/D21/D23 recorded as RULED**, **D22 and D24 stay parked**, the loop-detection item parked with a Runestone dependency; **GAP-46 re-scoped** (one-line reconciliation); `docs/specs/horoscope.md` gains the activity collation source; `docs/specs/runestone.md` gains the node/census/`sessionRef` amendment **and** the D23 scope note; `docs/specs/familiar.md` U7 keeps the Augur-side centralization **and** gains the execution≠execution-control clause.
+
+---
+
+### 11.7 The rewritten paste-ready decision block
+
+```
+| **DECIDED: MEDIUM-001 — the `Medium` module v1 is the guide §4.7 presentation layer *plus* the directed execution-control proxy: the presentation-item model, the session-scoped mini-wiki, the three wrap modes, the archival guardrails, the derived work-state channel, the bus projection, the operator settings section with the orthogonal anticipation setting, the six agent-facing duties (stop/run-control, interception-and-answer, interjection, session seeding, context refresh, the grounding-request) and the override presentation** | 2026-12-29 | **Amends `UNIFIED-DESIGN-GUIDE-001` (27 changes — guide §1.1, §4.2.3, §4.2.4, §4.2.5, §4.2.8 items 1–2, §4.3.2, §4.3.6, §4.4, §4.4.3, §4.7, §5, §6, §7, §8 + status line + `Companion docs`), and `D4-CARVEOUT-SCOPE` item 2 (item 1 is NOT amended); it records `APPROVAL-SCOPE-ARTIFACT` and `TIER-IS-COST`, adds a dated clause against `FAMILIAR-AGENT-EXECUTION-OWNERSHIP`, and does NOT supersede the guide — the guide remains the contract of record for the AI setting, the document-flow criterion, the tiers, the approval family and the §4.7 middleman.** **The module:** `@auspicion/provident-medium` in `Provident Modules/Medium/` (`MEDIUM-MODULE`, `PROVIDENT-MODULES-HOME`), one package, two per-host manifest emitters, capabilities `{settings, storage, tools, publicTools}` + Node `eventSubscriptions`, `requires.modules: []` (absence degrades, UDG-C17), AGPL-3.0-only (D1), local-first (D2), no credentials. **v1 makes no model call and ships no surface:** the summary is app-derived via the app-published derived work-state event `{schemaVersion, sessionRef, itemKind, itemId, state, status, seq?, counters?}` (never the conversation log, the primary model output or reasoning — UDG-C8 at the module boundary); the app declares the pane/stage node and renders Medium's projection; `ctx.storage('medium')` is the second module-owned no-MCP-path store, `storage-unknown` to a sibling, keyed by the app-published `sessionRef` (without one it refuses `ValidationError {field:'sessionRef'}`). **D20 (the agent-facing channel is the point):** `approvalRequired` gates **artifact** changes only — a document-flow write (UDG-L3) or a commit to an authoritative project record (UDG-C13 mode 2) — never an agent-internal workflow step; Medium's six duties are **directed messages and requests** delivered through the app's own consumption of the presentation layer (UDG-C11), each carrying a user-origin record, each a **named-target interaction** the receiving app classifies and gates; Medium **owns no run and no execution** (`FAMILIAR-AGENT-EXECUTION-OWNERSHIP` governs performance), refuses `ValidationError {field:'target'}` where the app declares no run-control target, and its D4 compliance is the **override presentation**: an activity item `{activityId, sessionRef, duty, target, state, at, trigger, userOrigin, retractable}`, closed state machine `presented → overridden | retracted | superseded`, overridable on both surfaces, never C8 material. **D21:** the anticipation mode (`off < draft < assist < auto`, user setting with an operator default, Medium's own settings section) is **orthogonal** to the AI settings and gated only on `level ≥ support-only`; it is **not** a `D4-CARVEOUT-SCOPE` item-1 entry, is settable on both surfaces, is audited in Medium's own record (not the §4.2.3 ring), and no mode makes an artifact change; v1 ships the setting and the model-free modes (`draft` waits on D24, `auto`'s loop arm on D23). **D23:** `fast`/`mid`/`heavy` are **cost** tiers, not authority; loop/stall detection stays out of v1 — Runestone's stagnation alert is a tool inside a Runestone graph, not available to external apps until Runestone can author custom agent loops as Medium's workflow; the token/cost signal stays dismissed (§6.3). **D22/D24:** the behaviour profile stays parked; the provider door, the `fast` call and the catalog-read clause are parked as `MEDIUM-MODEL-CALL`, gating the drafting/drafting-grounding/research duties (`MED-M9`). **Horoscope:** the hosting app **re-publishes Medium's activity on Augur** (`<hosting-app>.medium.activity`) for listening apps; Horoscope consumes it as an existing `augur` data source; the module bus is never an inter-app transport (UDR-19); the datum carries no free text. **Register:** 47 candidates → 37 MC rows → **21 net-new rows (UDR-65..UDR-85, UDR-68 re-purposed to the artifact boundary)** + 15 amended (UDR-01, 06, 07, 08, 10, 13, 19, 20, 31..37) + 2 out-of-scope + 8 dismissals; **64 → 85 rows**, ACP-38..ACP-58; UDR-31..37 keep `per-app presentation unit` as their `home` with `@auspicion/provident-medium` as the shared implementation. **v1 unit cut: `MED-U1` + 8 TDD code units (`MED-M1..M8`) + 1 parked (`MED-M9`), ≈690–1000 tests (≈1.5–2.2× `CAT-M1..M4`'s 458)**; critical path `MED-U1 → M1 → M2 → M3 → M5 → {M6 → M7 ∥ M8} → M4`, gated at MQ-5, the execution-control seam, and D24. **The go-ahead authorizes `MED-U1` only, not code.** | user rulings D20–D24 (2026-12-29, verbatim `docs/specs/medium-review.md` §10); `docs/specs/medium-review.md` §11 (this delta), §6.2 S-5..S-11, §6.7, §7.2; guide §4.2.1.1 UDG-L3, §4.2.5 UDG-L14, §4.2.8 UDG-L17, §4.3.6 UDG-M6, §4.7 UDG-C8..C14; `D4-CARVEOUT-SCOPE`; `FAMILIAR-AGENT-EXECUTION-OWNERSHIP`; `horoscope.md` §4.3/§4.4/§4.6 |
+```
+
+**Two new `DECIDED:` rows the rulings imply (both recommended for their own row, not folded in):**
+
+```
+| **DECIDED: APPROVAL-SCOPE-ARTIFACT — `approvalRequired` gates artifact changes only, never agent-internal workflow** | 2026-12-29 | A **suite-level** rule binding every approval-family member and every AI-bearing app (UGD-L14's shared minimum + UDR-06): **an artifact change** is a write inside the app's declared document flow (UDG-L3, §4.2.1.1: `content` nodes, the structural edges `doc-head`/`next-section`/`doc-end`/`doc-child`, document metadata) **or** a commit that becomes an authoritative project record (UDG-C13 mode 2); it stages under `approvalRequired` and is decided GUI-only. **Not an artifact change, and never gated by the flag:** an agent-internal workflow step — an agent-facing message or request (an answer, an interjection, a forwarded correction/comment/revision/rejection, a context refresh, a session seed, a grounding request) or a run-control/stop request. Those are **directed** acts, whose effect the receiving app classifies and gates (UDG-L3) and whose compliance mechanism is the **presentation-for-override** (a closed-set activity item overridable on both surfaces, D4). The approval family **stays four**; neither a summary item nor an activity item is a member; attention signals never satisfy an approval, a close-out commit, an override or an authorization. | user ruling D20 (2026-12-29, verbatim); `docs/specs/medium-review.md` §11.3 S-6(a)/S-6(b); guide §4.2.5 UDG-L14, §4.2.1.1 UDG-L3, §6.2 UDR-06 |
+```
+
+```
+| **DECIDED: TIER-IS-COST — `fast`/`mid`/`heavy`/`ultra` are *cost* tiers with responsibility implications, not authority** | 2026-12-29 | A model tier is selected for **cost-appropriateness** — which tier *should* be responsible for which action — and **confers or removes no authority**: a decision taken at `fast` is as authoritative as the same decision taken at `heavy`, and no tier may be used as a proxy for permission. The `fast`-tier middleman's **execution control** is therefore **directed, not authority**, and UDG-M6/UDR-13 ("a tier never changes authority; the refusal set is tier-invariant") is satisfied by tier-differentiated responsibility rather than breached by it. **Corrects the gate-1 rationale** (the Medium review's C14: "a `fast`-tier model forcing a `heavy`-tier run is cross-tier authority") — that objection is withdrawn; what remains of C14 is cost-appropriateness and D23's scope (loop/stall detection belongs to Runestone). No register row is added: the clause amends UDG-M6 and UDR-13 in place (the `MODEL-CATALOG-001` clause-amendment precedent); no per-tier measurement or accounting surface is created (§6.3's token/cost dismissal stands). | user ruling D23 (2026-12-29, verbatim); `docs/specs/medium-review.md` §11.3 S-6/S-11, §11.5 MC-34; guide §4.3.6 UDG-M6, §6.2 UDR-13, §6.3 |
+```
+
+**The `D4-CARVEOUT-SCOPE` replacement row** — item 1 **gains nothing** (the §6.7 clause is withdrawn); the row's amendment is **item 2 only**, per §11.3 S-6(c). Items 1 and 3 are unchanged by `MEDIUM-001`.
+
+---
+
+### 11.8 Questions still owed before the go-ahead
+
+**§8.1 prerequisites, re-checked against the rulings (12 of 16 still stand; 4 are re-scoped):**
+
+| # | Status after the rulings |
+| --- | --- |
+| **MQ-1** | **Stands, sharpened.** Per app instance — D20's Horoscope listener makes the point: cross-app visibility is **Augur → Horoscope**, never a shared Medium. **Prerequisite** (writes UDG-C15/MC-28) |
+| **MQ-2** | **Stands, now load-bearing.** v1 still needs no provider door (the six duties are model-free), **but** `draft`, the answer-research and the grounding-drafting are now *named v1-scope duties* parked on D24 — the answer shapes how the spec writes them. **Prerequisite** |
+| **MQ-3** | **Stands, sharpened.** The app declares the node — **the activity item and the override render in that same declared node**. **Prerequisite** |
+| **MQ-4** | **Stands, more load-bearing.** The level is now the *only* gate anticipation has (D21) and the gate on every agent-facing duty — so the module must read the effective policy. GAP-43 stands; not a v1 code gate (the UDG-L12 default arm is written). **Prerequisite** |
+| **MQ-5** | **Stands.** `sessionRef` gates `MED-M3` **and** the activity/override record (session-scoped). Negative answer still folds M3 into M4. **Prerequisite** |
+| **MQ-13** | **Stands, de-urgentised.** No v1 model call, so the egress bound is a row wording (UDR-73), not a v1 code gate. **Prerequisite for the row**; a gate only for `MED-M9` |
+| **MQ-17** | **Changed — must be re-asked.** The cut is **8 code units**, not 4; the cost is ≈690–1000 tests. **Prerequisite** |
+| **MQ-18** | **Shrinks.** D20–D24 are **ruled**, so `pending.md` records rulings (D22/D24 stay parked) rather than creating D-rows; only the `MED-` prefix and the `MED-M1..M9` naming remain. **Prerequisite (trivial)** |
+| **CMQ-1** | **Stands.** One prose unit, all at once — now **27** guide edits + 3 decision rows. **Prerequisite** |
+| **CMQ-2** | **Re-opened and re-answered** (§11.3 S-5): **no** ring record — Medium's own bounded record. **Prerequisite** |
+| **CMQ-3** | **Stands, re-worded.** v1 reads nothing from the model — the read **is** the app-published work-state event; UDG-C9's read sentence and its tier/catalog clause carry one dated staging note. **Prerequisite** |
+| **CMQ-4** | **Stands, unchanged.** `@auspicion/provident-medium`; fix the README row. **Prerequisite** |
+
+*(MQ-8, MQ-11, MQ-12, MQ-15, MQ-16 were "answerable later"; **MQ-8 is now in scope** → DMQ-7; the other four stay confirmations.)*
+
+**The new questions the rulings raise (`DMQ-1..DMQ-10`):**
+
+| # | Question | Recommended answer | Leans on |
+| --- | --- | --- | --- |
+| **DMQ-1** | **Anticipation's home, owner and audit.** Medium's own settings section, or a Medium-owned store? Operator- or user-owned? Which audit home? | **Medium's own settings section on both hosts (UGD-L9), a *user* setting with an *operator default*, per app; audited in Medium's own bounded record — NOT the §4.2.3 ring** (closes CMQ-2). **Prerequisite** | UDG-L9; UDG-C13 `:1700` ("a user setting (an operator default applies)"); UDG-L13 `:779-782`; D21 |
+| **DMQ-2** | **May an MCP principal set the anticipation mode?** (D4 parity default vs the override-presentation argument) | **Yes** — audited, level-gated; it is not AI-tooling configuration, so it is not carved out; every act a mode widens is a *directed* act presented for override, so a mode grants no authority. Refusing costs a carve-out addition that contradicts D21. **Prerequisite** | D4; UDG-L17's closed list ("gains **exactly**"); MC-34 |
+| **DMQ-3** | **Which anticipation modes are live in v1?** | The closed set `off < draft < assist < auto` is pinned; v1 ships **`off` and `assist`'s forward-after-the-user-answered arm** only. `draft` → D24; the loop arm of `auto` → D23; "open the Stage" → the app's declared page; "build a profile" → D22. **Prerequisite** | D21, D23, D24; UDG-C2; UDG-C13; brief §2.1 |
+| **DMQ-4** | **Is the override presentation pre-emptive (a hold window) or post-hoc?** | **Post-hoc** — the act lands, the activity item is presented in the same session, the override retracts (where the owner offers it) or re-issues. The brief's own *"it will continue and report on the stop and the current state"*. **Prerequisite** | brief §2.1; UDG-L15 ("an answer, not a hang"); UDG-L11 |
+| **DMQ-5** | **May an MCP principal perform an override?** | **Yes (D4)** — an override is not the approval-family review decision; that stays GUI-only under the re-worded item 2. **Prerequisite** | D4; UDG-L15; §11.3 S-6(c) |
+| **DMQ-6** | **Does `MEDIUM-001` supersede `FAMILIAR-AGENT-EXECUTION-OWNERSHIP`?** | **No supersession — a dated clause**: execution ≠ execution control; Horoscope owns performance, Medium owns the user's *directed* control and no run; the deferred suite-wide contract gains a named consumer and becomes the prerequisite for the stop/all-stop duties. **Prerequisite** | `FAMILIAR-AGENT-EXECUTION-OWNERSHIP`; `familiar.md:463-470`; `horoscope.md` §4.3 |
+| **DMQ-7** | **Adopt "all-stop does not stop Medium" now?** | **Yes**, with the invariant: an all-stop leaves no AI-bearing component able to act *on an agent's behalf*; Medium's exemption is a licence to **report**, never to interject afterwards. **Prerequisite** | brief §2.1; the guide is silent; MC-23 → UDR-77 |
+| **DMQ-8** | **Horoscope's leg: channel, namespace, payload — and does Horoscope get free text?** | The hosting app re-publishes on Augur under **`<hosting-app>.medium.activity`**; Horoscope consumes it as an existing `augur` source (§4.4 `channels`), **no new data-source kind**; the payload carries **IDs, duty, state, counters, timestamps only — no free text** (the same rule as the work-state event, for the same UDG-C8 reason). **Prerequisite** | `horoscope.md` §4.2.1/§4.2.2/§4.4; UDG-A1/A3; UDR-19; UDG-C8 |
+| **DMQ-9** | **Does loop/stall detection return to Medium once Runestone can author custom agent loops?** | **No commitment now** — a post-V1 re-open tied to `RUNESTONE-GRAPH-CONVERSION`; GAP-46 is re-scoped to a one-line reconciliation in `runestone.md` (the tool exists; outside apps cannot use it yet). **Answerable later** | D23; `RUNESTONE-GRAPH-CONVERSION`; `runestone.md` (0 `stagnat\|loop` hits) |
+| **DMQ-10** | **Does the token/cost signal become admissible now that tiers are cost tiers?** | **No** without a cost surface — the §6.3 dismissal (`:1892`) stands; D23 makes a *responsibility* question live, not a *measurement* surface. **Answerable later** | §6.3 `:1892`; D23 |
+
+**Prerequisites for the go-ahead (now 20):** **MQ-1, 2, 3, 4, 5, 13, 17, 18** · **CMQ-1, 2, 3, 4** · **DMQ-1..DMQ-8**. Answerable later: **DMQ-9, DMQ-10**, plus the four confirmations **MQ-11, MQ-12, MQ-15, MQ-16**.
+
+**Nothing in this delta is enacted.** Not: `MEDIUM-001`, `APPROVAL-SCOPE-ARTIFACT`, `TIER-IS-COST`, the `D4-CARVEOUT-SCOPE` item-2 replacement, any of the 27 guide edits, `docs/specs/medium.md`, UDR-65..UDR-85, the 15 amendments, the 8 dismissals, the 85 tally, S4 → LANDED, GAP-43..46, Round 12, any `MED-` code unit or test, any per-app amendment (incl. the Horoscope collation source and the Augur activity relay), or any host-corpus change.
+
+---
+
+## 12. Delta change analysis — under the D20–D24 rulings (2026-12-29)
+
+- **Step:** gate 1, re-run — **step 3 (change analysis)** over `docs/specs/medium-review.md` §10–§11 (`MEDIUM-REVIEW-001`). Read-only; **nothing enacted by this section.**
+- **Verdict of this delta: PROCEED-WITH-RESHAPES** — reconciles with §11's step-2 verdict of the same name (validity NOT VALID AS STATED ∥ critique REWORK → architecture **PROCEED-WITH-RESHAPES** → change analysis **PROCEED-WITH-RESHAPES**).
+- **Verified by direct read this pass:** every clause id, row id, count, D/GAP/Round/Pass number below; guide `:1-48`, `:95-128`, `:514-820`, `:856-893`, `:944-988`, `:1242-1248`, `:1594-1778`, `:1819-1980`, `:2000-2037`; `docs/decisions.md` (whole); `docs/pending.md` (whole); `docs/defects.md` tail; `docs/HANDOFF.md` `:265-270`; `docs/next-steps.md` `:530-561`; `docs/architecture-overview.md` `:203-210, :335-345`; `docs/integration-matrix.md` §5; `Provident Modules/README.md`; `horoscope.md` §4.2.1/§4.2.2/§4.3/§4.3.4/§4.4; `runestone.md` `:639-660`, RSC-10 `:911`; `familiar.md` `:463-471`; `emerald.md` `:565-609`.
+- **Limits:** no host corpus was opened (`read-only`, no build). Every foundation fact is §6/§7's verified read, carried forward; none is re-inferred.
+
+**Verdict, in one paragraph.** The delta **holds**. D20 restores six duties to Medium's purpose, and §11.2–§11.3 ground them at the module boundary without a new door (the act is a *message* delivered on the app's own consumption of the UDG-C11 presentation layer, `:1663-1665`), without granting `full` (UDG-L3 `:635-640`), and without a fifth approval-family member (UDG-L14 `:858-866`); D21's orthogonality argument is forced by D21's own words and correctly withdraws the item-1 carve-out gain; D23's cost-tier ruling is satisfied by UDG-M6's existing text (`:1244-1248`), so it costs an amendment, not a row; D22/D24 stay parked and gate `MED-M9`. The register arithmetic **closes exactly** (47 → 37 MC → 21 net-new + 15 amended + 2 out-of-scope + 8 dismissals; 64 → 85 rows), the guide's own tally verifies at `:1959-1963` (52/3/9), and the 27-edit count reconciles (24 − 1 + 4). **What blocks a clean paste is prose-level, not structural:** seven defects (F-1..F-7, §12.3/§12.4/§12.5 below) — one mis-cited clause range in the decision row, one mis-cited pointer, a mis-summed test bracket, an M8→M5 ordering inversion, an unassigned per-app amendment split, unnamed candidate ids, and two stale tracker locators. **Gate 1 is ready to close on the user's remaining answers + go-ahead**, provided F-1..F-7 are fixed inside `MED-U1` and the **CMQ-2 reversal** is put back to the user (it is one of the 20 prerequisites and its recommended answer has flipped).
+
+---
+
+### 12.1 The delta change inventory (what the landing now touches)
+
+| File | Delta change | P/C | Gate |
+| --- | --- | --- | --- |
+| `docs/specs/medium.md` **(NEW)** | `MEDIUM-001`, the ruled shape: §1 status; §2 cite the brief; §3 feasibility; **§4 the contract** — the S-11 **duty table** now with **`target`** (the receiving owner) and **approval-status** (*not artifact-gated · presented-for-override* / *artifact-gated*) columns + "no ambient reads", the **artifact-boundary clause** (UDG-L3 + UDG-C13 mode 2, the two-branch definition), the presentation-item model, the **activity/override model** (activity item `{activityId, sessionRef, duty, target, state, at, trigger, userOrigin, retractable}`, closed `presented → overridden\|retracted\|superseded`, `non-retractable` marker), the **anticipation setting** (Medium-owned, orthogonal, `off<draft<assist<auto`, gated on `level ≥ support-only`), the **listener clause** (in-app activity projection `quiet:true` + the hosting app's Augur re-publish), the effective-policy seam, the per-app floor, the vocabulary, **the duties with no v1 body named as such** (`draft`, `auto`'s loop arm, the profile — D24/D23/D22); §5 the amendment matrix; **§6 the fail-state table + the Property register**: **UDR-65..UDR-85** (21 net-new) + the 15 amended rows + the 8 dismissals, **ACP-38..ACP-58**, no `FS-n` duplication; §7 gaps/costs (GAP-43..46, `MED-M9`, D22/D24); §8 citations. **+4 items the catalog had no analogue for**: MC-27's enumerable duty table, the artifact boundary, the activity/override model, the listener clause | P | **MED-U1** |
+| `docs/specs/unified-design-guide.md` | **27 edits** — verified count and itemisation in §12.3 | P | MED-U1 |
+| `docs/decisions.md` | **four** rows: **`MEDIUM-001`** rewritten (§11.7), **`APPROVAL-SCOPE-ARTIFACT`**, **`TIER-IS-COST`**, the **`D4-CARVEOUT-SCOPE` item-2 replacement** (§11.3 S-6(c)); **item 1 gains nothing** — the §6.7 item-1 clause is withdrawn; plus the **retirement of the §SPECULATIVE / IN GATE listing** (now `:63-88`, **not** `:63-70` as §7.1 `:550` says) | P | MED-U1 |
+| `docs/pending.md` | S4 (`:47`) → **LANDED**; **D22 `MEDIUM-BEHAVIOUR-PROFILE` + D24 `MEDIUM-MODEL-CALL` as PARKED rows** (D18 `:87` / D19 `:88` shape; last D-number is **D19**, so D20..D24 are free). **Recommendation on the "RULED" recording:** keep **D20/D21/D23** as rows in the DEFERRED table stamped **RULED**, *not* deleted — the table already carries resolved rows (D5 "SUPERSEDED 2026-09-08", D12 "RESOLVED — the go-ahead was recorded"), and their *substance* lives in the three decision rows, which is where a reader must be sent; **D23's residual** (loop/stall detection blocked on Runestone's custom-agent-loop capability) is the one genuinely parked half and is the D23 row's real content | P | MED-U1 |
+| `docs/defects.md` + `docs/HANDOFF.md` | new heading group after GAP-42 (`:892-898`): **GAP-43** (no operator-policy read door — `MainHalfCtx` 11 keys, no policy/AI member), **GAP-44** (module-surface admission parity, SHOULD), **GAP-45** (no working-session id on the envelope), **GAP-46** **re-scoped** — a one-line reconciliation: Runestone *has* stagnation alerts as a **tool inside a Runestone graph**; external apps cannot use them until Runestone can author custom agent loops as Medium's workflow. **Next free GAP = 43** (highest filed is 42). **HANDOFF: Round 12** (last is Round 11, `:267`) | P | MED-U1 |
+| `docs/architecture-overview.md` | §4.3 PLANNED row beside the catalog (`:153`) for `@auspicion/provident-medium`; §6.7 (`:340-342`) occupant line → spec + decision pointer (it now reads "no spec unit opened yet") | P | MED-U1 |
+| `docs/integration-matrix.md` §5 | one Medium paragraph after the shared-module note: a module is not an app; **v1 ships no surface**; each adopter owes a declared pane/stage node + the work-state event + `sessionRef` + **the run-control target declaration + the Augur activity relay**; absence degrades; **new Horoscope↔Medium activity edge** (the hosting app re-publishes `<hosting-app>.medium.activity`; Horoscope consumes it as an existing `augur` source — no new data-source kind, `horoscope.md` §4.4); cite `UDG-L17`, never re-enumerate | P | MED-U1 |
+| `docs/next-steps.md` | **Pass 81** record (last is **Pass 80**, `:221`); the OPEN table's Medium row is **`:539`** (not `:537`; the "blank line at `:536`" §7.1 flagged no longer exists — `:536` is the per-component-specs row); a `MED-U1` DONE row in the **7-column** shape (`:543`), `n/a (prose unit)` where the columns do not apply | P | MED-U1 |
+| `Provident Modules/README.md` | the `Medium/` row (`:14`) → spec unit + deferred units; **package name reconciled `@auspicion/medium` → `@auspicion/provident-medium`** (CMQ-4; the row reads `@auspicion/medium` today); a contract-obligations paragraph beside the catalog's; the `Medium/` row's "no spec unit opened yet" removed | P | MED-U1 |
+| **Per-app contracts (6)** | **v1 landing vs `MED-U2` — resolve the split, §12.4 F-6.** §11.4 puts all six in **`MED-U2` (deferred)** and §11.8 says no per-app amendment is enacted; but §11.6's landing paragraph names three as part of the delta. **Recommended:** `MED-U1` lands only **suite-side** words — `defects.md` GAP-46's re-scope + `MEDIUM-001`'s dated clause **against** `FAMILIAR-AGENT-EXECUTION-OWNERSHIP` (execution ≠ execution-control) and its D23 scope sentence. **`MED-U2` (deferred)** carries every app-contract edit: `runestone.md` (node ids + RSC-10's 8/1 census delta + `sessionRef`/wrap + the D23 scope note + §4.5.3's floor re-confirmed `full`, `:655-657`), `horoscope.md` (the activity collation source — content, not a new mechanism: §4.2.1 `:265` / §4.2.2 `:281` detection rule + §4.4 `:635` `channels` + the widget type + the no-free-text payload clause), `familiar.md` (U7 keeps the Augur-side centralization **and** mirrors the execution≠execution-control clause; 0 "middleman" hits today), `emerald.md` (the `approve\|revise\|reject`+comment precedent, §4.6.3 `:565`; its nodes + work-state event), `astrographer.md` / `zodiac.md` (bare MAY adopt; absence degrades — Zodiac authors no editorial document flow, UDG-L7) | P | **MED-U2** (deferred) |
+
+---
+
+### 12.2 The 27 guide edits, itemised (the count verified)
+
+**Arithmetic: 24 (§7.2's 20 + M-1..M-4) − 1 dropped + 4 added = 27. It closes.** 11 items change in place, 12 are unchanged, 1 dropped, 4 added (11+12+1 = 24). Verified: §6.6's **old item 7** (`medium-review.md:450`) reads verbatim *"§4.2.8 UDG-L17 item 1 — add the anticipation mode to the AI-tooling-configuration group"* — the drop is correct, because UDG-L17 item 1's closed list (`:949-954`) names the level, flag, `tierCeiling`, mapping, audit view and debug view and **not** anticipation, and D21 keeps it out.
+
+| # | Guide clause (corrected id) | Delta |
+| --- | --- | --- |
+| 1 | §1.1 vocabulary (`:95-128`) | **in place** — gains **artifact change**, **activity item**, **override**, **directed execution control**, **listener app**; "output artifact" stays banned for the *level* boundary (`:117`); **preset** stays reserved (`:104`) |
+| 2 | §4.2.3 **UDG-L8** (`:700-715`) | in place — the effective-policy seam carries `{level, approvalRequired, debugViewOn}` and **explicitly not** anticipation |
+| 3 | §4.2.3 **UDG-L9** (`:717-752`) | in place — Medium's own settings section carries the close-out mode, the guardrail config **and the anticipation mode** (user setting, operator default) |
+| 4 | §4.2.3 **UDG-L13** (`:772-797`) | in place — **no new ring record type** (the ring closes at "exactly one more", `:779-782`); Medium's activity/anticipation audit is Medium's own record |
+| 5 | §4.2.4 **UDG-L2(d)** (`:589-590`) | unchanged — "the app's **or the module's** declared tool catalog" |
+| 6 | §4.2.5 **UDG-L14** (`:858-866`) **= 6a** | unchanged half — the family **stays four**; neither a summary item nor an activity item is a member |
+| 7 | §4.2.5 **UDG-L14** shared minimum + §6.2 **UDR-06** **= 6b (ADDED)** | the artifact scope, on the "No authority mutation before approve" bullet (`:885-887`) |
+| 8 | §4.2.8 **UDG-L17 item 2** (`:955-958`) **(ADDED)** | the replacement clause — review-action authority = the pre-approval decision on staged **artifact** changes; directed execution-control acts **not** carved out |
+| 9 | §4.3.2 **UDG-M12** + §4.7 **UDG-C9** catalog clause (`:1635-1641`) | unchanged — the tier/catalog staging note |
+| 10 | §4.3.6 **UDG-M6** (`:1244-1248`) **(ADDED)** | the cost-tier clause (no new row; the `MODEL-CATALOG-001` clause-amendment precedent) |
+| 11 | §4.4 **UDG-C2** (`:1384-1392`) | unchanged — the app declares the node |
+| 12 | §4.4.3 **UDG-C7** (`:1454-1463`) | unchanged — semantic enum, no palette/motion |
+| 13 | §4.7 **UDG-C8** (`:1608-1620`) | in place — the boundary sweep extends to the activity projection and the inter-app datum |
+| 14 | §4.7 **UDG-C9** (`:1622-1647`) | in place — *"its agent-facing acts are **messages**, not writes"* + *"directed, not authority"* (note: the §6.6 item-12 floor sentence also lands here; one item, two sentences) |
+| 15 | §4.7 **UDG-C10** (`:1649-1657`) | unchanged — the named scoped read |
+| 16 | §4.7 **UDG-C11** (`:1659-1671`) | in place — the presentation layer also renders the **activity item** |
+| 17 | new §4.7 **UDG-C15** | unchanged — work-state channel + `sessionRef` + the wrap gesture |
+| 18 | new §4.7 **UDG-C16** | in place — gains the **activity state machine and the override act** |
+| 19 | new §4.7 **UDG-C17** | unchanged — Medium's availability |
+| 20 | new §4.7 **UDG-C18** | in place — the duty table grows, gains the **`target`** column and the *not artifact-gated · presented-for-override* status |
+| 21 | **new §4.7 UDG-C19** **(ADDED)** | the listener clause (in-app publish + the hosting app's Augur re-publish; UDR-19 stands; no free text) |
+| 22 | §6.2 register | in place — **21** new rows, **15** amendments, **8** dismissals (§6.3.2 Medium block), the **85** tally |
+| 23 | **§5 note · §7.2 · §7.3 · §7.4 · §8** | in place — counts, the `MED-` units, GAP-43..46, `MEDIUM-001` citations |
+| 24 | status line (`:6`) + `Companion docs` (`:8-44`) **= M-1** | unchanged |
+| 25 | **§1.3** `MED-` deferred unit rows **= M-2** | unchanged |
+| 26 | §4.7 register note (`:1596-1602`, the two-part `home`) **= M-3** | unchanged |
+| 27 | **UDG-C9's read sentence** (`:1623`) staging **= M-4** | unchanged — the read *is* the app-published work-state event |
+
+**Where §11.6's own wording is wrong (fix before pasting):**
+- **F-1 (clause range).** The §11.7 `MEDIUM-001` row cites *"guide … §4.2.8 items **1–2**"*. Item 1 gains **nothing** (the drop, above). The row's own note (`:1053`) says *"item 2 only"*. Correct the row to **`§4.2.8 item 2`**, and add **`§1.3`** (M-2) to its section list — §1.3 is in the 27 but absent from the row's parenthetical, as is the new `UDG-C19` (the list says "§4.7" generically, which covers it).
+- **F-2 (locator).** §7.2's **G-7** cites *"§7.1 (**second list**) item 3 … `:2018-2020`"*. The middleman floor sentence is **§7.1 first list item 3, `:2016-2019`**; the second list's item 3 (`:2032-2033`) is the `approvalRequired` gating of the managed close-out commit. Under the delta §7.1 needs **two** one-line pointers (the floor pointer, and the new artifact-scope pointer to that same second-list item 3) — and neither has a numbered home: item 23 bundles §5/§7.2/§7.3/§7.4/§8, **not §7.1**. Fix: read item 23 as **§5 · §7.1 · §7.2 · §7.3 · §7.4 · §8** (count stays 27) — otherwise the true count is 29.
+- **F-3 (wording slips).** §11.6's unchanged list says "**6a's floor**" — 6a is the *family-stays-four* half; the floor sentence is item 14 (UDG-C9 `:1629-1633`). And §11.6 heads its "changed in place" list with *"item 1 §1.1 … item 16 new UDG-C16"* — item **16** is the *new UDG-C16* clause (correct) but "item 19 §6.2" and "item 20" are cited by their §6.6 numbers, while items 21–27 have no numbers at all; the spec must carry one consistent numbered list (the 27 above).
+- Guide headroom confirmed: highest `UDG-C` is **C14** (`:1710-1726`) → **C15..C19 free**; `UDR-65+` free (highest 64); `ACP-38+` free (highest `ACP-37`, `:1912-1913`).
+
+---
+
+### 12.3 The unit table, verified
+
+**The count is right: 8 code units + 1 prose + `MED-M9` parked.** §7.3's 4-unit cut is superseded; with the agent-facing channel in v1 the added surface is genuine work, not padding. **Keep 8**; adopt the fallback merge (M6+M7, one message envelope, two duty tables → 7) only if a TestWriter's red set shows it (RCA-5).
+
+| Unit | Verified | Notes |
+| --- | --- | --- |
+| `MED-U1` (prose) | ✓ | `docs/specs/medium.md` + 27 guide edits + 4 decision rows + trackers |
+| `MED-M1` | ✓ | ≈60–90 (`~0.6–0.8 × CAT-M1`) |
+| `MED-M2` | ✓ | ≈110–150 — the largest MED unit; now also load-bearing (user-origin record) |
+| `MED-M3` | ✓ | ≈100–140; **gated on MQ-5**; negative answer merges it into M4 |
+| `MED-M4` | ✓ | ≈90–130; written to the **UDG-L12 default arm** — **not** blocked on GAP-43 |
+| `MED-M5` (stop/run-control) | ✓ | ≈80–120; **blocked** — see below |
+| `MED-M6` (interception/interjection/grounding) | ✓ | ≈110–150 |
+| `MED-M7` (forward/refresh/seed) | ✓ | ≈60–100 |
+| `MED-M8` (override + activity projection) | ✓ | ≈70–100 |
+| `MED-M9` (provider door) | ✓ | parked `MEDIUM-MODEL-CALL` (D24) |
+
+- **Cost — one correction (F-4).** The brackets sum to **680–980** (60+110+100+90+80+110+60+70 / 90+150+140+130+120+150+100+100), not §11.4's "≈690–1000". The multiple holds either way (**1.48–2.14×** vs the catalog's 458; "≈1.5–2.2×" is right); state the bracket as `≈680–980` and let the red sets re-bracket.
+- **Critical path — confirm as *sequencing*, correct as *dependency*.** `MED-U1 → M1 → M2 → M3 → M5 → {M6 → M7 ∥ M8} → M4` is a valid *schedule*, and M5 does move onto the serial chain. But it is **not** the dependency longest path: M4's only listed dependency is **M3**, so from M3 onward the true longest chain is `… M3 → M5 → M6 → M7` and **M4 floats** (it could land right after M3 and retire the D4 parity sweep early). Say so, or M4's placement will read as an error. **Gates inside the path:** MQ-5 (at M3); the run-control target declaration + the deferred suite-wide contract (at M5, a *per-app* gate — M5 lands against a test double); D24 (off the path, at M9).
+- **Ordering defect (F-5).** The table makes **M8 depend on M5**, yet M5, M6 and M7 each produce the **activity item** whose record shape, closed state machine and C8-free sweep are M8's scope (MC-32 → UDR-84; MC-26 → UDR-80 "now also the activity item's substrate"). The substrate is a **precondition**, not a successor. **Fix:** move the **activity-item record shape + its closed state machine** into **M2** (the presentation-item model), leaving M8 the *activity projection* and the *override act on both surfaces*; M5/M6/M7 then depend on M2 and M8 on M2+M5, with no inversion, and the unit count stays 8.
+- **Blocked vs writable:** **writable now (default arm)** — M1, M2, M3, M4, M7, and M6 (its duties are messages to each app's own agent tool surface; nothing needs a run-control target). **Blocked** — **M5** (the run-control target declaration, DMQ-6's dated clause, DMQ-7's all-stop rule, and the deferred suite-wide agent-execution contract that now has a named consumer) and **M9** (D24). **GAP-43 blocks nothing in v1** — M4 is written to the UDG-L12 default.
+- **Deferred seams named:** **GAP-43** (operator-policy read door — not a v1 code gate; `MED-F1` ∥ any time); the **run-control target declaration** (a per-app obligation, `MED-U2`; absent ⇒ `ValidationError {field:'target'}`, a reused name under UDG-C11's named-target refusal); the **suite-wide agent-execution contract** (familiar.md `:470`, `FAMILIAR-AGENT-EXECUTION-OWNERSHIP`, decisions.md `:35`) — now a hard prerequisite for M5's stop/all-stop duties, and **no new foundation GAP is opened** for the channel (verified: the delivery path is UDG-C11 `:1663-1665`).
+
+---
+
+### 12.4 The register arithmetic, verified
+
+**It closes, exactly.** 41 candidates + 6 = **47**; 31 MC rows + 6 (MC-32..MC-37) = **37**; net-new rows **19 (UDR-65..UDR-83) + UDR-84 (MC-32) + UDR-85 (MC-36) = 21** (`UDR-65..UDR-85` = 21 ids ✓, no collision — highest today is UDR-64); **15** amended; **2** out-of-scope (MC-30, MC-31); **7 + 1 = 8** dismissals. **64 → 85 rows**; `ACP-38..ACP-58` = 21 ✓ (guide reserves one-to-one at `:1912-1913`). Guide today: **64 rows · 52 `intent/parked` · 3 part-parked (UDR-14/16/54) · 9 `deterministic-checkable` (UDR-01/02/03/04/06/07/15/19/22)**, growth **28 → 29 → 30 → 35 → 37 → 64** — **verified verbatim at `:1959-1963` and `:1920-1923`.**
+
+- **The 21 net-new**: MC-2→65, MC-4→66, MC-5→67, **MC-6→68 (re-purposed — the one re-used id; its original claim is withdrawn under DMQ-2 and the id now carries MC-33)**, MC-7→69, MC-8→70, MC-12→71, MC-14→72, MC-15→73, MC-18→74, MC-19→75, MC-20→76, MC-23→77, MC-24→78, MC-25→79, MC-26→80, MC-27→81, MC-28→82, MC-29→83, **MC-32→84**, **MC-36→85**. Every id verified distinct; nothing collides.
+- **The 15 amended**, each checked against the guide's actual row: **UDR-01** (`:1823`, "read **only** from operator-maintained settings" — gains that the anticipation mode is not in that record), **UDR-06** (`:1828`, "no AI- or MCP-origin mutation becomes authoritative" — takes the artifact scope), **UDR-07** (`:1829`), **UDR-08** (`:1830`), **UDR-10** (`:1832`, GUI-only list — gains *anticipation is **not** GUI-only*), **UDR-13** (`:1835`, cost-tier restatement), **UDR-19** (`:1841`, the listener never rides the module bus), **UDR-20** (`:1842`, gains the artifact pointer), **UDR-31..UDR-37** (`:1853-1859`, the two-part `home` + the activity/override clauses). All 15 exist and say what the amendment assumes. **No mis-citation found.**
+- **One gap (F-6):** the six new **candidates** have no candidate ids — §11.5 records six new *MC rows* (MC-32..MC-37) and the candidate count 41 → 47 without naming the six candidates. Per GW-PBT-R1/R12 the mapping must be enumerable: record one candidate id per new row (i.e. the six candidate ids *are* MC-32..MC-37) or name them.
+- **Dismissals: 8 = 3 dismissed** (a Medium-owned palette/token set — UDG-C7; a module-declared pane/stage as the v1 route; the Augur→Familiar interface as a *Medium* obligation) **+ 5 dismissed-with-rationale** (a fifth family member; anticipation as an **AI-configuration field / carve-out item-1 entry**; the loop-breaker's forced interjection — the *authority* ground withdrawn by D23, the duty out on a *scope* ground; token/cost accounting — re-uses §6.3 `:1892`; **Medium as an execution owner**, new). The token/cost dismissal **does** stand (`:1892`, "no cost surface exists in any corpus"), and DMQ-10 keeps it parked. ✓
+- §6.4's `home` changes: the **seven** co-homes are unchanged in count (UDR-31..37, the three spellings each gain the second half), and the §4.7 register note (`:1601-1602`, "until a `MEDIUM-*` spec unit opens") is superseded by a dated note — gate 2 **is** that unit.
+
+---
+
+### 12.5 Risks, and what slips
+
+1. **The bigger v1 (8 units, ≈680–980 tests, ≈1.5–2.2× the catalog).** A *doubling*, not an order of magnitude, and the rulings recover the middle — but this is now the largest unit set the suite has attempted, and `MED-M1` is still every downstream unit's precondition (second-occupant risk, §7.5 R-1, unchanged). **Slips:** M1 → nothing starts.
+2. **Second-occupant behaviour is still unproven.** The toolchain is copyable from the catalog; a *second* package in one app's `modulesDir` and a *second* co-existing bus projection are not. **Mitigation:** the catalog is the template (same folder, 11-key exports map, two emitters, GAP-41's ruling inherited).
+3. **The execution-control seam — the deferred suite-wide contract.** Medium owns no run and no execution (MC-37 → UDR-32 clause); it is the user's *directed* control over a run its hosting app authorised. The **run-control target declaration** is a per-app obligation that does not exist; when absent, the duty refuses `ValidationError {field:'target'}`. **The `FAMILIAR-AGENT-EXECUTION-OWNERSHIP` tension is flagged, not decided (DMQ-6)** and must be a **dated clause, not a supersession** — otherwise M5's stop/all-stop duties rest on an unruled seam. **Slips:** M5.
+4. **The override presentation is a new compliance surface to build and test.** UDR-84 is the *whole* D4 story for the execution-control channel: one activity item per act, a closed state machine, an override on **both** surfaces, a `non-retractable` marker that is a property of the record and never a promise, and a tool-catalog sweep that must *prove an MCP override tool exists* (a D4 finding if absent) while proving no MCP tool performs a review decision and none is a debug view. Pre-emptive vs post-hoc is **DMQ-4 (recommended post-hoc)**; if the ruling flips to a hold window, M8's state machine changes shape after M5/M6 have landed.
+5. **The Horoscope relay: every adopter must re-publish on Augur.** A module has no Augur door (UDR-19 stands), so the edge is two-part — in-app projection + a **hosting-app** re-publish under `<hosting-app>.medium.activity` (DMQ-8). The failure mode is silent: adopt Medium without the relay and Horoscope sees nothing, with no refusal anywhere. `horoscope.md` owes **content, not a mechanism** (§4.4 `:635` already admits `source_type:'augur'` + `channels`; §4.2.1/§4.2.2 the per-channel detection rule) — and Horoscope's own middleman layer (§4.6) is untouched: it presents *its* work, not Medium's.
+6. **D24's park: the duty table must write the bodiless duties honestly.** `draft`, the answer-research and the grounding **drafting** are named v1-scope duties with **no body in v1**; the interjection's loop arm waits on D23; the profile waits on D22. If `docs/specs/medium.md` lists them as obligations, gate 8 finds an unimplementable checkable; if it omits them, the brief is silently truncated. S-11 requires the table to carry a *"no v1 body — D24/D23/D22"* column value.
+7. **The anticipation setting ships with one mode live.** The closed set `off < draft < assist < auto` is pinned but v1 ships `off` and `assist`'s forward-after-the-user-answered arm only (DMQ-3). A setting whose upper three quarters are inert is a UX and an audit question — and **DMQ-2** (`an MCP principal MAY set it`) is the one place the delta's D4 reasoning carries real privilege weight: a mode widens what Medium does *on its own*, and the only thing standing between that and authority is the override presentation.
+8. **The CMQ-2 reversal, audited in Medium's own record.** §8.1 asked the user for a **fourth ring record type**; §11.3 S-5 now answers the other way — **not** the §4.2.3 ring (UDG-L13 closes at "exactly one more", `:779-782`), but **Medium's own bounded record** in `ctx.storage('medium')`. That is the right answer under D21's orthogonality, but it **contradicts the recommended answer the user was given** and it resolves §6.6 item 4 vs §6.7's "audited in the §4.2.3 ring" in favour of item 4. Record the reversal *in* `MEDIUM-001` with its reason, and re-ask CMQ-2 explicitly (it is already one of the 20 prerequisites).
+
+---
+
+### 12.6 The go-ahead's blast radius, restated — and the close-out checklist
+
+**The go-ahead authorizes:** gate 2 — **one prose unit, `MED-U1`**: `docs/specs/medium.md`, the **27** guide edits (§12.2), **four** decision rows (`MEDIUM-001` rewritten + `APPROVAL-SCOPE-ARTIFACT` + `TIER-IS-COST` + the `D4-CARVEOUT-SCOPE` **item-2** replacement) and the retirement of the §SPECULATIVE / IN GATE listing, the trackers (pending S4 → LANDED + the D22/D24 parked rows + D20/D21/D23 RULED rows; GAP-43..46; Round 12; Pass 81; the overview §4 row + §6.7; the matrix §5 note; the README row), and the **v1 landing-set amendments** of §12.1 — which, on the recommended split, is suite-side prose only.
+**It does not authorize:** any `MED-` **code** unit; by the delegation gate `MED-M1` is not delegable until `docs/specs/medium.md` exists **and** the read-only reviewer loop returns **EMPTY**; **no** per-app contract amendment (`MED-U2`: runestone/horoscope/familiar/emerald/astrographer/zodiac); **no** host-corpus change (`MED-F1`/`MED-F2` are their own host units); no `MED-M9`.
+
+**Prerequisites — verified identical to §11.8, and complete: 20.** **MQ-1, 2, 3, 4, 5, 13, 17, 18** · **CMQ-1, 2, 3, 4** · **DMQ-1..DMQ-8** (8+4+8 = 20 ✓). Answerable later: **DMQ-9, DMQ-10** and the four confirmations **MQ-11, MQ-12, MQ-15, MQ-16**. Nothing else is owed — with one note: **CMQ-2's recommended answer has reversed** (§12.5 #8), so its answer must be taken afresh, not assumed from §8.1.
+
+**Gate-1 close-out checklist** (all must be true before gate 2 opens):
+
+1. The §8.1 prerequisite set **as re-cut by §11.8** (20 items) is answered in this record, in the `MODEL-CATALOG-001` §7.7 form — CMQ-2 answered *to the reversal*.
+2. **F-1..F-6 fixed in the paste-ready blocks**: the row's `§4.2.8 item 2` + `§1.3`; G-7's `§7.1 first list item 3, :2016-2019`; item 23 read as §5 · **§7.1** · §7.2 · §7.3 · §7.4 · §8; the test bracket `≈680–980`; the M8/M5 substrate moved into M2; the six new candidate ids named.
+3. The **27-item guide list** carried as one numbered list (`MEDIUM-001`'s "27" equals the final total — G-2's rule).
+4. The **register reserve** fixed: `UDR-65..UDR-85` and `ACP-38..ACP-58`, with UDR-68's re-purposing stated in the register note, not only in this review.
+5. The **per-app amendment split** decided (§12.1 row 10) so §11.4 and §11.6 stop disagreeing; §11.8's "no per-app amendment enacted" governs.
+6. The **trackers ready**: `pending.md` S4 records the delta pass and the pause; `next-steps.md` carries **Pass 80** and the Medium OPEN row (`:539`) as gate-1-complete; `decisions.md` §SPECULATIVE / IN GATE still reads "IN GATE 1" until the go-ahead; the `:63-70` locator corrected to `:63-88`.
+7. The **go-ahead recorded**, then gate 2's entry condition stated: `MED-U1` only; `MED-M1` not delegable until the spec exists and the loop is EMPTY.
+
+**Explicitly not enacted by this section:** `MEDIUM-001`; `APPROVAL-SCOPE-ARTIFACT`; `TIER-IS-COST`; the `D4-CARVEOUT-SCOPE` item-2 replacement; any of the 27 guide edits; `docs/specs/medium.md`; `UDG-C19`; UDR-65..UDR-85, the 15 amendments, the 8 dismissals or the 85 tally; S4 → LANDED; the D20..D24 rows; GAP-43..46; Round 12; Pass 81; the overview/matrix/README edits; **any `MED-` code unit or test; any per-app amendment; any host-corpus change.**
+
+---
+
+### 12.7 What changed since §7 — the trackers' pass record (five bullets)
+
+1. **The v1 cut: 4 → 8 code units** (`MED-M1..M8` + the parked `MED-M9`), ≈350–490 → **≈680–980 tests** (≈1.5–2.1× the catalog's 458); the critical path becomes `MED-U1 → M1 → M2 → M3 → M5 → {M6 → M7 ∥ M8}` with **M4 floating** and **M5 newly serial**; the deferred set shrinks to `MED-M9` + `MED-U2` + `MED-A-*` + `MED-F1/F2`.
+2. **The guide edits: 24 → 27** (one dropped — old item 7, UDG-L17 item 1 gains nothing; four added — UDG-L17 item 2's replacement, the UDG-L14 6b artifact scope, the UDG-M6 cost-tier clause, the new **UDG-C19** listener clause); **UDG-C15..C19** now used, `MEDIUM-001` states **27**.
+3. **The register: 83 → 85 rows** (`UDR-65..UDR-85`; UDR-68 re-purposed, UDR-84 the override, UDR-85 the listener); amendments **13 → 15** (UDR-10, UDR-20 join); dismissals **7 → 8** (anticipation re-worded, the loop-breaker re-grounded on *scope*, "Medium as an execution owner" added); `ACP-38..ACP-56` → **`ACP-38..ACP-58`**; §6.4's tally re-stated 64 → 85.
+4. **The decision rows: 1 → 4** — `MEDIUM-001` rewritten to the ruled shape, **`APPROVAL-SCOPE-ARTIFACT`** (a suite-level rule binding every approval-family member), **`TIER-IS-COST`** (corrects C14's rationale; no register row — the clause lands in UDG-M6/UDR-13), and the **`D4-CARVEOUT-SCOPE` item-2 replacement**; **item 1 gains nothing** and the §6.7 item-1 clause is withdrawn.
+5. **The new listener / override / anticipation shape** — `approvalRequired` gates **artifact** changes only, never agent-internal workflow; the six directed execution-control duties are v1 and their D4 compliance is the **override presentation** (activity item + closed `presented → overridden|retracted|superseded` machine, overridable on both surfaces, `non-retractable` marked); **Horoscope** becomes a named listener via the hosting app's Augur re-publish under `<hosting-app>.medium.activity` (no free text, no new data-source kind — and no change to UDG-M6/UDR-13 since tiers are **cost**, not authority); **anticipation** becomes an orthogonal Medium-owned user setting with an operator default, gated only on `level ≥ support-only`, out of the carve-out and therefore **MCP-settable**, audited in **Medium's own record** (CMQ-2 reversed); **D22 and D24 stay parked** and **D23 defers to Runestone's custom agent loops**.
+
+*End of §12. Gate 1 closes on the user's answers + go-ahead. Nothing in this section is enacted.*

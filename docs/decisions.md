@@ -75,8 +75,14 @@ call**), the agent-facing duties, anticipation, the behaviour profile and loop
 detection are split out as parked decisions with named owners (`MEDIUM-AGENT-CHANNEL`
 D20, `MEDIUM-ANTICIPATION` D21, `MEDIUM-BEHAVIOUR-PROFILE` D22, `MEDIUM-LOOP-DETECTION`
 D23, `MEDIUM-MODEL-CALL` D24), and the landing set is `MED-U1` (prose) + `MED-M1..M4`
-(TDD). **Owed:** the user's answers to review §8.1 (16 prerequisite questions) + the
-go-ahead, which authorizes `MED-U1` only. **Not enacted:** no decision row for
+(TDD). **Re-opened 2026-12-29 — the user ruled the parked decisions D20–D24 (review §10):**
+`approvalRequired` blocks **artifact** changes only, not **agent-internal workflows**;
+Medium is the **execution-control proxy** presenting its actions **for override** as its
+D4 compliance; **Horoscope** is added as a listener on Medium activity; anticipation is
+**orthogonal to the general AI settings** (gated only on Medium being active); **Fast/Mid/
+Heavy are model cost tiers, not authority**; loop detection defers to Runestone's custom
+agent loops; D22 and D24 are reviewed after the other decisions. A **delta pass** (review
+§11) re-cuts the shape before the go-ahead. **Delta pass (review §11–§12, both PROCEED-WITH-RESHAPES):** the v1 cut is re-cut to `MED-U1` + **8 code units** (`MED-M1..M8`) + the parked `MED-M9`; the guide edits 24 → **27**; the register 64 → **85** (UDR-65..UDR-85); **four** decision rows are drafted — `MEDIUM-001` (rewritten), `APPROVAL-SCOPE-ARTIFACT`, `TIER-IS-COST`, and the `D4-CARVEOUT-SCOPE` **item-2** replacement (item 1 gains nothing). **Owed:** the remaining 20 prerequisite answers (MQ-1..5, 13, 17, 18 · CMQ-1..4 with **CMQ-2 reversed** · DMQ-1..DMQ-8) + the go-ahead. **Not enacted:** no decision row for
 Medium, no guide amendment, no GAP — `MEDIUM-MODULE`, `RUNESTONE-GRAPH-CONVERSION` and
 guide §4.7 (UDG-C8..C14) stand as the only records of the middleman until the gate
 passes and the user gives go-ahead.
