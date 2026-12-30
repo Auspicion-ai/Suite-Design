@@ -3,7 +3,7 @@
 - **Document ID**: `MEDIUM-REVIEW-001` (the gate-1 record for `docs/specs/medium-proposal.md`)
 - **Component**: the `Medium` module — the bidirectional middleman (presentation-layer)
   interface, `Provident Modules/Medium/` (`MEDIUM-MODULE`).
-- **Status**: **PAUSED for 2 answers (MQ-13 the egress bound, DMQ-11 the egress seam) + the go-ahead (2026-12-29)** — D24 ruled open (§15), the `fast`-tier model call is **in v1**; architecture §16, change analysis §17 (both PROCEED-WITH-RESHAPES); guide edits **29**; the v1 cut is `MED-U1` + **10 code units** (≈840–1200 tests); register 85 rows / 16 amendments; GAP-47. Errata F-8..F-13 at §16's head. §10 the rulings (verbatim) → §11 delta architecture review (PROCEED-WITH-RESHAPES) → §12 delta change analysis (PROCEED-WITH-RESHAPES): v1 re-cut to `MED-U1` + `MED-M1..M8` (≈680–980 tests), the guide edits 24 → **27**, the register 64 → **85**, the decision rows 1 → **4**. Errata F-1..F-6 (§11 preamble) are to be fixed inside `MED-U1`.
+- **Status**: **GATE 1 CLOSED — all 13 prerequisites answered (2026-12-29); PAUSED for the explicit go-ahead for gate 2 (`MED-U1`)** — D24 ruled open (§15), the `fast`-tier model call is **in v1**; architecture §16, change analysis §17 (both PROCEED-WITH-RESHAPES); guide edits **29**; the v1 cut is `MED-U1` + **10 code units** (≈840–1200 tests); register 85 rows / 16 amendments; GAP-47. Errata F-8..F-13 at §16's head. §10 the rulings (verbatim) → §11 delta architecture review (PROCEED-WITH-RESHAPES) → §12 delta change analysis (PROCEED-WITH-RESHAPES): v1 re-cut to `MED-U1` + `MED-M1..M8` (≈680–980 tests), the guide edits 24 → **27**, the register 64 → **85**, the decision rows 1 → **4**. Errata F-1..F-6 (§11 preamble) are to be fixed inside `MED-U1`.
   validity (NOT VALID AS STATED) ∥ critique (REWORK) → architecture review
   (PROCEED-WITH-RESHAPES) → change analysis (PROCEED-WITH-RESHAPES). Verdict of the
   gate: **PROCEED-WITH-RESHAPES** — one prose unit (`MED-U1`) on the go-ahead, four
@@ -1772,3 +1772,42 @@ Both are elaborated in the reply; they stay open (not recorded as answered here)
 **Two, and only two, are still owed before the go-ahead:** **MQ-13** (the egress bound, §16.4 — confirm the bound as recommended: the declared input set, the per-call cap with recorded truncation, the pre-egress triad/secret sweep, the hosted-opt-in gate with zero provider requests absent it) and **DMQ-11** (the egress seam — the host's declared-service door, `GAP-47`'s twin-host composition as a parallel deferred pair, and the module shipping to the refusal arm). Everything else folds in as ruled. **Two items are not questions but red-set facts for `MED-M1`/`MED-M4`** and are flagged, not decided: whether a pane naming one of the foundation's four zones paints when the app's authored forest has no node for it (§19.2), and whether a shared module can register the stage-builder action the template's `stage` name must resolve to (§19.2, GAP-42). If the user wants a say on one more thing it is this: **whether Medium's Node half ships surface-less in v1** — recommended **yes** (Electron surfaces in v1, the Node emitter declares no `panes`/`templates` flags, and the surfaces arrive with `MED-F4`/GAP-44), which keeps the v1 cut at 10 units and opens no new unit.
 
 *End of §19. Nothing in this section is enacted: no `MEDIUM-001` edit, no guide edit, no GAP row, no `MED-` code, no host-corpus change.*
+
+---
+
+## 20. Final answers and the foundation filing (2026-12-29)
+
+**The last two prerequisites, as recommended.** The user answered *"Take recommended"* — **MQ-13** and
+**DMQ-11** confirmed per recommendation (and the optional Node-surface-less line with them):
+
+| # | Answer recorded |
+| --- | --- |
+| **MQ-13** | **The egress bound as §16.4, with option B of the elaboration for what may travel under the recorded opt-in**: the payload is the duty's declared input set under a declared cap (over-cap truncates deterministically and is recorded), swept before egress for the `UDG-C8` triad and secret shapes; a non-loopback endpoint resolves **only** after the operator's recorded hosted opt-in, and with none **zero provider requests** appear on the wire. Under the opt-in the derived work-state items **and the addressed mini-wiki documents** may travel; the raw triad never (Medium never holds it). |
+| **DMQ-11** | **(a) the host's declared-service door (`ctx.service`)**, with **GAP-47**'s twin-host pair (`MED-F3-E`/`MED-F3-N`) as a parallel deferred pair; `MED-M10` lands against the deterministic provider (`fake-deterministic`) and the refusal arm (`ModelTierUnavailable {reason:'no-provider-configured'}`). |
+| (optional line) | **Medium's Node half ships surface-less in v1** — Electron surfaces in v1 (`capabilities.panes[]` + `capabilities.templates[]`); the Node emitter declares no `panes`/`templates` flags until **GAP-44**. |
+
+**Gate-1 close-out.** All 13 prerequisites are answered (§11.8/§12.6/§14.1 as amended by §13/§18/§20); the review
+loop's record is this document; the paste-ready blocks carry their errata (F-1..F-13, at §11's and §16's heads).
+**The gate pauses at the explicit go-ahead for gate 2 (`MED-U1`).**
+
+**The foundation filing (user direction, 2026-12-29).** The user directed: *"gather any outstanding gap/foundation
+requests for Provident-Electron and file directly to the repo. Local implementation will wait on that."* The
+outstanding Provident-Electron-directed requests were gathered from this record (§16.7, §19.4, §19.7) and
+`docs/defects.md` and filed **directly in the Provident-Electron repo**:
+
+- `../Provident-Electron/strata/records/suite-gap-requests-2026-12-29.md` — the **nine** requests, each with the suite
+  id, priority, the symptom measured at 0.7.0 (`012821a`), the fix shape and the suite unit: **GAP-37** (MUST;
+  `CAT-F-E1a`/`CAT-F-E1b`), **GAP-42** (MUST), **GAP-47** (MUST for the live hosted call; `MED-F3-E`), **GAP-43** (MUST
+  for the deferred units; `MED-F1`), **GAP-33** (SHOULD), **GAP-48** (SHOULD; `MED-F4-E`), **GAP-45** (optional;
+  `MED-F2`), **GAP-10** and **GAP-13** (research).
+- `../Provident-Electron/strata/decisions.md` **D-648** — the filing row (requests only; no unit opened).
+- Commit **`88b00ff`** (`CH-383`). The Electron strata lint: the new record passes ceiling 34/40, citations, exemplar
+  and provenance; the repo's pre-existing 219 failing checks are unchanged.
+
+**GAP-44 needs no Electron action** (Node admits only the boolean flags; Electron already admits the declarations);
+GAP-38/39/41/46 belong to other owners. **The suite's own `docs/defects.md` rows GAP-43..48 still land at `MED-U1`**.
+
+**What waits on what.** The **local implementation** (`MED-M1..M10`, `Provident Modules/Medium/`) waits on the filed
+foundation requests — most concretely **GAP-47** for the live hosted call, **GAP-42** for the stage on Electron, and
+**GAP-44** for the Node surfaces. `MED-U1` (the prose spec + the 29 guide edits + the 4 decision rows + the trackers)
+is ready to open on the go-ahead.
