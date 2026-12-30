@@ -1,3 +1,4 @@
 # The shared-module package repos are their own git repositories (cloned inside this folder)
 Provident Modules/provident-model-catalog/
 Provident Modules/Medium/
+node_modules/
